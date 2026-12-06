@@ -1,0 +1,634 @@
+{
+  "$schema": "./runtime-config.schema.json",
+  "version": "1.0",
+  "binaries": {
+    "caddy": {
+      "versions": [
+        {
+          "id": "caddy-2.11.9",
+          "version": "2.11.9",
+          "selected": true,
+          "display_name": "Caddy 2.11.9 (Latest)",
+          "checksums": {
+            "windowsX64": "ad93112d335ee687100c4c9f11bced16ca590377976b7fe7883882b9e797e472",
+            "windowsArm64": "bdf5fa34e7f3646ee04f59634d66cbcbfa39516f08108d8661ff3ceb3913a0c7",
+            "linuxX64": "5b8cb7faf8726a2028ad96a66e54e6e81e8f361bc6175e5d22bbd997cc5177fb",
+            "macOSX64": "22af256a2cc45606f6bfa8786cd89130529331319665926f4e972234a658fb30",
+            "macOSArm64": "d075afc620376679a77b453399bf7ada264cab3280b2833e4ed1372abc0c1c13"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_amd64.zip",
+            "windowsArm64": "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_arm64.zip",
+            "linuxX64": "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.tar.gz",
+            "macOSX64": "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_mac_amd64.tar.gz",
+            "macOSArm64": "https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_mac_arm64.tar.gz"
+          }
+        },
+        {
+          "id": "caddy-2.11.7",
+          "version": "2.11.7",
+          "selected": false,
+          "display_name": "Caddy 2.11.7",
+          "checksums": {
+            "windowsX64": "0a1edc0b799512051c57071ce0e798d3f2cf67dc98171366f1d2b326072e3b06",
+            "windowsArm64": "34804a5e61106fa6718682f5be6c9edc4cceec9601ba7e25beec1e176cfc3b47",
+            "linuxX64": "727b91701a392de6ebc5027509f548bf39979e5216340d0faed8fa5e69c84f8b",
+            "macOSX64": "110c53e5c093e4cfce6eda787f94f23bef913c309f620fab26b4f678031841ad",
+            "macOSArm64": "cda3030e5d5b13eb9f0b6fb541037f633bddd958c070c5f561d7a5cccb581665"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/caddyserver/caddy/releases/download/v2.11.7/caddy_2.11.7_windows_amd64.zip",
+            "windowsArm64": "https://github.com/caddyserver/caddy/releases/download/v2.11.7/caddy_2.11.7_windows_arm64.zip",
+            "linuxX64": "https://github.com/caddyserver/caddy/releases/download/v2.11.7/caddy_2.11.7_linux_amd64.tar.gz",
+            "macOSX64": "https://github.com/caddyserver/caddy/releases/download/v2.11.7/caddy_2.11.7_mac_amd64.tar.gz",
+            "macOSArm64": "https://github.com/caddyserver/caddy/releases/download/v2.11.7/caddy_2.11.7_mac_arm64.tar.gz"
+          }
+        },
+        {
+          "id": "caddy-2.11.4",
+          "version": "2.11.4",
+          "selected": false,
+          "display_name": "Caddy 2.11.4 (Previous)",
+          "checksums": {
+            "windowsX64": "1708333f79e274c7697285afe6d592ab39314e0b131e9ec6bea08ad27df62ebf",
+            "windowsArm64": "c7f16da93728f61455f77c04eac1ff4de06a38da281ed6d3dcbfae795be2a936",
+            "linuxX64": "527fbf917c39189a1e3b31d34fa955601680b2d5c8055d2a87b8b9588dec7bb9",
+            "macOSX64": "34bc9e5cceee8d67844ef51da624f5b79e8d070f27236e050c3f0066a2dba534",
+            "macOSArm64": "9efb0af2d6cf09cfb5053c0e51721b9b3d4956d346234f39368d943d25a3c9a7"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/caddyserver/caddy/releases/download/v2.11.4/caddy_2.11.4_windows_amd64.zip",
+            "windowsArm64": "https://github.com/caddyserver/caddy/releases/download/v2.11.4/caddy_2.11.4_windows_arm64.zip",
+            "linuxX64": "https://github.com/caddyserver/caddy/releases/download/v2.11.4/caddy_2.11.4_linux_amd64.tar.gz",
+            "macOSX64": "https://github.com/caddyserver/caddy/releases/download/v2.11.4/caddy_2.11.4_mac_amd64.tar.gz",
+            "macOSArm64": "https://github.com/caddyserver/caddy/releases/download/v2.11.4/caddy_2.11.4_mac_arm64.tar.gz"
+          }
+        }
+      ]
+    },
+    "php": {
+      "versions": [
+        {
+          "id": "php-8.5",
+          "version": "8.5.13",
+          "selected": true,
+          "display_name": "PHP 8.5.13 (Latest)",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "792fe1553895ee98f9bc3c9d50c539910f7d0066676a6523207ca91429d4d475",
+            "windowsArm64": "792fe1553895ee98f9bc3c9d50c539910f7d0066676a6523207ca91429d4d475",
+            "linuxX64": "d2a5c031ae23a72b97ed5ab739bd5b8fe75dd09754d2f406a9216b7d7c8311d8",
+            "linuxArm64": "4bd94d191f1f8f620a1ca76236f679d2e2491ecfa987036fc6d7a7c08e663f3b",
+            "macOSX64": "57cdce953a8392e655a800908eb5e8fa61e2b7d795b8e7d3f354b3d81939563d",
+            "macOSArm64": "1d994fbc4e49015a7cd4ad4fcb7c03e7e219f65fdb14e5e33ef1c44d928368e9"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.13/php-8.5.13-Win32-vs17-x64.zip",
+            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.13/php-8.5.13-Win32-vs17-x64.zip",
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-linux-x86_64.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-linux-aarch64.tar.gz",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-macos-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://downloads.php.net/~windows/releases/php-8.5.13-Win32-vs17-x64.zip",
+            "windowsArm64": "https://downloads.php.net/~windows/releases/php-8.5.13-Win32-vs17-x64.zip"
+          }
+        },
+        {
+          "id": "php-8.4",
+          "version": "8.4.28",
+          "selected": false,
+          "display_name": "PHP 8.4.28 (Active Support)",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "59ccaa095d0f0c3fbb9f7e2bfd86713ebac032d5783cc22bc8934e2285629999",
+            "linuxX64": "40e341db82e5e90450122462aa6038fe653b63da951c1da1f10b15d0da4a26a0",
+            "linuxArm64": "8ca6b8d44f12f981cdd96b5aa31f6bf5373a89d201a4a49ed0feb5f242631dec",
+            "macOSX64": "67bbb7f2b2543d45c8a4ab0e4759fbd956530e87fba47a00505c06f09c9b9950",
+            "macOSArm64": "1a417db44f0eb0b40a9f8cd862f24ecfabdea87f85863f30d218c4876bb688ef"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.28/php-8.4.28-Win32-vs17-x64.zip",
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.25/php-8.4.23-fpm-linux-x86_64.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.25/php-8.4.23-fpm-linux-aarch64.tar.gz",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.25/php-8.4.23-fpm-macos-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.25/php-8.4.23-fpm-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://downloads.php.net/~windows/releases/php-8.4.28-Win32-vs17-x64.zip"
+          }
+        },
+        {
+          "id": "php-8.3",
+          "version": "8.3.37",
+          "selected": false,
+          "display_name": "PHP 8.3.37 (Security Fixes)",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "07984bdcfd4391888954c2e73b1cf2c0d403cfa5fd8cb32ad60ddcd854c6b7de",
+            "linuxX64": "02964d89c54810471c35bbd3877e1a420693305cb2e33aab18636d0db29ff7bc",
+            "linuxArm64": "f0d50fa3d8c5114a93cef02b44a1c01642018bc1dab96644d29ef2d1034eb624",
+            "macOSX64": "aac3ec085e1d72cfecfeea75981a5301b92f8555655d0997a1875c14669b5dd5",
+            "macOSArm64": "0ceed30f5bd9e54f8a8046c3d28fad549f10220736e15dc16e15855d829fbd81"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.37/php-8.3.37-Win32-vs16-x64.zip",
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.33/php-8.3.32-fpm-linux-x86_64.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.33/php-8.3.32-fpm-linux-aarch64.tar.gz",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.33/php-8.3.32-fpm-macos-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.33/php-8.3.32-fpm-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://downloads.php.net/~windows/releases/php-8.3.37-Win32-vs16-x64.zip"
+          }
+        },
+        {
+          "id": "php-8.2",
+          "version": "8.2.36",
+          "selected": false,
+          "display_name": "PHP 8.2.36 (Security Fixes)",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "324a5d297a82e2d8f3748c8a30b61247cb70fa1fc54927f6ccb5d9272ee437f7",
+            "linuxX64": "e324b63d961bedb7273c1a3585f9b209cc1e057016056ed34b8bb1b32526db3e",
+            "linuxArm64": "d16bd173d30d8d8d663146bddc785d4350f584d5ce105c52f0a0c85305ba5e51",
+            "macOSX64": "7d7f21caa31670fa7198bd21fd5fb6178ecedf2a8b90ef59b2af539587fa0dd7",
+            "macOSArm64": "dadddf9b6528f7344ba1f4cdc220bc7e26d2c8402d018f743fe0316d06e4ba77"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.36/php-8.2.36-Win32-vs16-x64.zip",
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.33/php-8.2.32-fpm-linux-x86_64.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.33/php-8.2.32-fpm-linux-aarch64.tar.gz",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.33/php-8.2.32-fpm-macos-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.33/php-8.2.32-fpm-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://downloads.php.net/~windows/releases/php-8.2.36-Win32-vs16-x64.zip"
+          }
+        },
+        {
+          "id": "php-7.4",
+          "version": "7.4.33",
+          "selected": false,
+          "display_name": "PHP 7.4.33 (Legacy)",
+          "eol": true,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "cdbb85b45f38f282f05764ca08648b5f92db99c75b2fb3848eb4a559f6553b48",
+            "windowsX86": "6adcf02c02634f258f6b6b2bb666f22916c9bd986db2ccae05acb9868a35f847"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-7.4.33/php-7.4.33-Win32-vc15-x64.zip",
+            "windowsX86": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-7.4.33/php-7.4.33-Win32-vc15-x86.zip"
+          }
+        }
+      ]
+    },
+    "mysql": {
+      "versions": [
+        {
+          "id": "mysql-8.4",
+          "version": "8.4.13",
+          "selected": true,
+          "display_name": "MySQL 8.4.13 LTS (Recommended)",
+          "eol": false,
+          "lts": true,
+          "checksums": {
+            "windowsX64": "e9cd98b1d23f122987b1afca26ad942efec5891481103d48ae3cde237fa3ea54",
+            "windowsArm64": "e9cd98b1d23f122987b1afca26ad942efec5891481103d48ae3cde237fa3ea54",
+            "macOSX64": "90e8aea10698d01b978f0179e72e8d5e2cbe9f9bd5771e88b0b75d7c82244d3f",
+            "macOSArm64": "f324f8950e24d4147470bbc6a6ef0b90ef93b91d3fc74154b3d2ba085b44912a"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mysql-8.4.13/mysql-8.4.13-winx64.zip",
+            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mysql-8.4.13/mysql-8.4.13-winx64.zip",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mysql-8.4.11/mysql-8.4.11-macos15-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mysql-8.4.13/mysql-8.4.13-macos15-arm64.tar.gz"
+          }
+        },
+        {
+          "id": "mysql-8.0",
+          "version": "8.0.46",
+          "selected": false,
+          "display_name": "MySQL 8.0.46 (Legacy)",
+          "eol": true,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "28e9eda019d88eff4478d811ea2110b83f02a3966be157fe91cc55def3ab0d4d",
+            "windowsArm64": "28e9eda019d88eff4478d811ea2110b83f02a3966be157fe91cc55def3ab0d4d",
+            "macOSX64": "8590bc6c3203fe17f51f757dc9132fb755d1b73cbdad9d12a67f85025a3c3b8f",
+            "macOSArm64": "6ca4a361a45f5019fbf6d500997986b4aaf6f0e30ff9c41179d1e8ecd635f3db"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mysql-8.0.46/mysql-8.0.46-winx64.zip",
+            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mysql-8.0.46/mysql-8.0.46-winx64.zip",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mysql-8.0.46/mysql-8.0.46-macos15-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mysql-8.0.46/mysql-8.0.46-macos15-arm64.tar.gz"
+          }
+        }
+      ]
+    },
+    "mariadb": {
+      "versions": [
+        {
+          "id": "mariadb-12.3",
+          "version": "12.3.4",
+          "selected": true,
+          "display_name": "MariaDB 12.3.4 LTS (Latest)",
+          "eol": false,
+          "lts": true,
+          "checksums": {
+            "linuxX64": "26868ab54e3fffa822ffe433537e9c6dde0bdaa45f45a83ef43bd72e29b58baa",
+            "windowsX64": "178020ae8ff7d0caf77b5a3ad7e33e574e13001352d31b02503f97224e4b1f77",
+            "windowsArm64": "178020ae8ff7d0caf77b5a3ad7e33e574e13001352d31b02503f97224e4b1f77"
+          },
+          "urls": {
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-12.3.4/mariadb-12.3.4-linux-systemd-x86_64.tar.gz",
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-12.3.4/mariadb-12.3.4-winx64.zip",
+            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-12.3.4/mariadb-12.3.4-winx64.zip"
+          },
+          "fallback_urls": {
+            "linuxX64": "https://archive.mariadb.org/mariadb-12.3.4/bintar-linux-systemd-x86_64/mariadb-12.3.4-linux-systemd-x86_64.tar.gz",
+            "windowsX64": "https://archive.mariadb.org/mariadb-12.3.4/winx64-packages/mariadb-12.3.4-winx64.zip",
+            "windowsArm64": "https://archive.mariadb.org/mariadb-12.3.4/winx64-packages/mariadb-12.3.4-winx64.zip"
+          }
+        },
+        {
+          "id": "mariadb-11.8",
+          "version": "11.8.10",
+          "selected": false,
+          "display_name": "MariaDB 11.8.10 LTS",
+          "eol": false,
+          "lts": true,
+          "checksums": {
+            "linuxX64": "15ca40274597af84fa8f89f8248b37740c5a712c003df80b4c7b32a4486e2027",
+            "windowsX64": "05d04b46763ea3dc9111bfc82dc061e0a158c682a73d31ba34b13f2653c88d17",
+            "windowsArm64": "05d04b46763ea3dc9111bfc82dc061e0a158c682a73d31ba34b13f2653c88d17"
+          },
+          "urls": {
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-11.8.10/mariadb-11.8.10-linux-systemd-x86_64.tar.gz",
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-11.8.10/mariadb-11.8.10-winx64.zip",
+            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-11.8.10/mariadb-11.8.10-winx64.zip"
+          },
+          "fallback_urls": {
+            "linuxX64": "https://archive.mariadb.org/mariadb-11.8.10/bintar-linux-systemd-x86_64/mariadb-11.8.10-linux-systemd-x86_64.tar.gz",
+            "windowsX64": "https://archive.mariadb.org/mariadb-11.8.10/winx64-packages/mariadb-11.8.10-winx64.zip",
+            "windowsArm64": "https://archive.mariadb.org/mariadb-11.8.10/winx64-packages/mariadb-11.8.10-winx64.zip"
+          }
+        },
+        {
+          "id": "mariadb-11.4",
+          "version": "11.4.14",
+          "selected": false,
+          "display_name": "MariaDB 11.4.14 LTS",
+          "eol": false,
+          "lts": true,
+          "checksums": {
+            "linuxX64": "6fa13ea11d07a53ae4795c8c3736dc5aa99c2ef22ece754cff07363dc1faba0d",
+            "windowsX64": "9d9b410eb7b65f6616f29d933d76ee90cf7af4ba179a2d437e0f09f5bf6650df",
+            "windowsArm64": "9d9b410eb7b65f6616f29d933d76ee90cf7af4ba179a2d437e0f09f5bf6650df"
+          },
+          "urls": {
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-11.4.14/mariadb-11.4.14-linux-systemd-x86_64.tar.gz",
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-11.4.14/mariadb-11.4.14-winx64.zip",
+            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-11.4.14/mariadb-11.4.14-winx64.zip"
+          },
+          "fallback_urls": {
+            "linuxX64": "https://archive.mariadb.org/mariadb-11.4.14/bintar-linux-systemd-x86_64/mariadb-11.4.14-linux-systemd-x86_64.tar.gz",
+            "windowsX64": "https://archive.mariadb.org/mariadb-11.4.14/winx64-packages/mariadb-11.4.14-winx64.zip",
+            "windowsArm64": "https://archive.mariadb.org/mariadb-11.4.14/winx64-packages/mariadb-11.4.14-winx64.zip"
+          }
+        },
+        {
+          "id": "mariadb-10.11",
+          "version": "10.11.20",
+          "selected": false,
+          "display_name": "MariaDB 10.11.20 LTS",
+          "eol": false,
+          "lts": true,
+          "checksums": {
+            "linuxX64": "3e28539f79de3ca9df72f4a4b93f9092eb4f05a9648391ddf37c44fb4ed84727",
+            "windowsX64": "aad30008fd9ce30c12366edc6414920d8596e69d7db94de50c63642a6e2982c3",
+            "windowsArm64": "aad30008fd9ce30c12366edc6414920d8596e69d7db94de50c63642a6e2982c3"
+          },
+          "urls": {
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-10.11.20/mariadb-10.11.20-linux-systemd-x86_64.tar.gz",
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-10.11.20/mariadb-10.11.20-winx64.zip",
+            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/mariadb-10.11.20/mariadb-10.11.20-winx64.zip"
+          },
+          "fallback_urls": {
+            "linuxX64": "https://archive.mariadb.org/mariadb-10.11.20/bintar-linux-systemd-x86_64/mariadb-10.11.20-linux-systemd-x86_64.tar.gz",
+            "windowsX64": "https://archive.mariadb.org/mariadb-10.11.20/winx64-packages/mariadb-10.11.20-winx64.zip",
+            "windowsArm64": "https://archive.mariadb.org/mariadb-10.11.20/winx64-packages/mariadb-10.11.20-winx64.zip"
+          }
+        }
+      ]
+    },
+    "phpmyadmin": {
+      "versions": [
+        {
+          "id": "phpmyadmin-5.2",
+          "version": "5.2.3",
+          "selected": true,
+          "display_name": "phpMyAdmin 5.2.3 (Latest)",
+          "eol": false,
+          "lts": false,
+          "checksum": "2d2e13c735366d318425c78e4ee2cc8fc648d77faba3ddea2cd516e43885733f",
+          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/phpmyadmin-5.2.3/phpMyAdmin-5.2.3-all-languages.zip"
+        }
+      ]
+    },
+    "postgresql": {
+      "versions": [
+        {
+          "id": "postgresql-18.3",
+          "version": "18.7.0",
+          "selected": true,
+          "display_name": "PostgreSQL 18.7.0 (Latest)",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "64948bd862b2f9c253067d3476e971b8b31291376fb004c5c7d5d016509401f7",
+            "macOSX64": "9cd649259d6bf4af60a235e772c83853df215b63f4c1967c2eed7f9376aefb89",
+            "macOSArm64": "86456c0ed99d2466524eaa074db6580cf7d748b91042e252c83eaca9a9d216e7",
+            "linuxX64": "bb3d09f876b2383e25a8c9ce09e32d185a03656a23d074f5195542b1b1b3ca61",
+            "linuxArm64": "5d2b5e8be9e96bfc3d7f22090057a836ec36d5d092542d8d3b93cc145cf4ee13"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-18.7.0/postgresql-18.7.0-x86_64-pc-windows-msvc.zip",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-18.7.0/postgresql-18.7.0-x86_64-apple-darwin.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-18.7.0/postgresql-18.7.0-aarch64-apple-darwin.tar.gz",
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-18.7.0/postgresql-18.6.0-x86_64-unknown-linux-gnu.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-18.7.0/postgresql-18.6.0-aarch64-unknown-linux-gnu.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/18.7.0/postgresql-18.7.0-x86_64-pc-windows-msvc.zip",
+            "macOSX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/18.7.0/postgresql-18.7.0-x86_64-apple-darwin.tar.gz",
+            "macOSArm64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/18.7.0/postgresql-18.7.0-aarch64-apple-darwin.tar.gz",
+            "linuxX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/18.6.0/postgresql-18.6.0-x86_64-unknown-linux-gnu.tar.gz",
+            "linuxArm64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/18.6.0/postgresql-18.6.0-aarch64-unknown-linux-gnu.tar.gz"
+          }
+        },
+        {
+          "id": "postgresql-17",
+          "version": "17.12.0",
+          "selected": false,
+          "display_name": "PostgreSQL 17.12.0",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "e45909100dd4d7309981054d5625e70612150999d106741d1c01a5443be918bf",
+            "macOSX64": "34ba0eca0f15776b4ab9a07b2decc6fb0b1910a57870ad7d7dacb7399b43c9bd",
+            "macOSArm64": "2f752033b208f9a6a12ef64a9ee23bf19149cff160841980db1e221bf7d24809",
+            "linuxX64": "b7a1ba6bae6499d8296e3e81b0171eecfd1766ca9aaa0057e41ad3e844e5e2e0",
+            "linuxArm64": "abffda09209280ec1502b73720dc4d254fb7fff9a072e324926c600a5b16c221"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-17.12.0/postgresql-17.12.0-x86_64-pc-windows-msvc.zip",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-17.12.0/postgresql-17.12.0-x86_64-apple-darwin.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-17.12.0/postgresql-17.12.0-aarch64-apple-darwin.tar.gz",
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-17.12.0/postgresql-17.11.0-x86_64-unknown-linux-gnu.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-17.12.0/postgresql-17.11.0-aarch64-unknown-linux-gnu.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/17.12.0/postgresql-17.12.0-x86_64-pc-windows-msvc.zip",
+            "macOSX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/17.12.0/postgresql-17.12.0-x86_64-apple-darwin.tar.gz",
+            "macOSArm64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/17.12.0/postgresql-17.12.0-aarch64-apple-darwin.tar.gz",
+            "linuxX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/17.11.0/postgresql-17.11.0-x86_64-unknown-linux-gnu.tar.gz",
+            "linuxArm64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/17.11.0/postgresql-17.11.0-aarch64-unknown-linux-gnu.tar.gz"
+          }
+        },
+        {
+          "id": "postgresql-16",
+          "version": "16.16.0",
+          "selected": false,
+          "display_name": "PostgreSQL 16.16.0",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "9bd12299e754ff546cc4ceafb284c39fc65722cb1d930ded114077517a6ed855",
+            "macOSX64": "6bcc3f98c76fdb4b52bf4e59781308ea996058941566579a0961b3a25626b6bb",
+            "macOSArm64": "b7f002d554cd8a916d189e24b8f885d088b7909bb6d2de092f82c10274cb8251",
+            "linuxX64": "77dd669eda3985ea8be26256f6af28d3c8414152ada713797555bb7423b4486a",
+            "linuxArm64": "f6d49ffbaea28cf8732785b18afb75bded905667d4ec8e2308a13a30fe0a24d1"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-16.16.0/postgresql-16.16.0-x86_64-pc-windows-msvc.zip",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-16.16.0/postgresql-16.16.0-x86_64-apple-darwin.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-16.16.0/postgresql-16.16.0-aarch64-apple-darwin.tar.gz",
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-16.16.0/postgresql-16.15.0-x86_64-unknown-linux-gnu.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-16.16.0/postgresql-16.15.0-aarch64-unknown-linux-gnu.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/16.16.0/postgresql-16.16.0-x86_64-pc-windows-msvc.zip",
+            "macOSX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/16.16.0/postgresql-16.16.0-x86_64-apple-darwin.tar.gz",
+            "macOSArm64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/16.16.0/postgresql-16.16.0-aarch64-apple-darwin.tar.gz",
+            "linuxX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/16.15.0/postgresql-16.15.0-x86_64-unknown-linux-gnu.tar.gz",
+            "linuxArm64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/16.15.0/postgresql-16.15.0-aarch64-unknown-linux-gnu.tar.gz"
+          }
+        },
+        {
+          "id": "postgresql-15",
+          "version": "15.20.0",
+          "selected": false,
+          "display_name": "PostgreSQL 15.20.0",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "d60356c5d111a953a0b69d98e2f009a987323ec1dca6b0bde77488fb32202f1f",
+            "macOSX64": "271f3cd94dedd576a6c4a48bb8da02382cffcca3f8112984facf79596aaaf68a",
+            "macOSArm64": "b4f28bbbcb5f195df3f84b5ad9ab8ee60d0fab44e60fdf4b1036f0c7e1451a79",
+            "linuxX64": "556ad48b5e59fec8fd7c732cb86a8b6606eb4890cb1ce4266e7487a51f2ed971",
+            "linuxArm64": "50d20ffbd7d864eecc6eab8f854ba5f2e8a4f3e50645753fbf0e5929765e76be"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-15.20.0/postgresql-15.20.0-x86_64-pc-windows-msvc.zip",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-15.20.0/postgresql-15.20.0-x86_64-apple-darwin.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-15.20.0/postgresql-15.20.0-aarch64-apple-darwin.tar.gz",
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-15.20.0/postgresql-15.19.0-x86_64-unknown-linux-gnu.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/postgresql-15.20.0/postgresql-15.19.0-aarch64-unknown-linux-gnu.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/15.20.0/postgresql-15.20.0-x86_64-pc-windows-msvc.zip",
+            "macOSX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/15.20.0/postgresql-15.20.0-x86_64-apple-darwin.tar.gz",
+            "macOSArm64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/15.20.0/postgresql-15.20.0-aarch64-apple-darwin.tar.gz",
+            "linuxX64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/15.19.0/postgresql-15.19.0-x86_64-unknown-linux-gnu.tar.gz",
+            "linuxArm64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/15.19.0/postgresql-15.19.0-aarch64-unknown-linux-gnu.tar.gz"
+          }
+        }
+      ]
+    },
+    "adminer": {
+      "versions": [
+        {
+          "id": "adminer-5.4",
+          "version": "5.5.1",
+          "selected": true,
+          "display_name": "Adminer 5.5.1 (Latest)",
+          "eol": false,
+          "lts": false,
+          "checksum": "a0bb7d4ef753dd2161f8ac3dc1712d084dc124b92a34f391125fb2bd15d03d9f",
+          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/adminer-5.5.1/adminer-5.5.1-en.php",
+          "fallback_url": "https://github.com/vrana/adminer/releases/download/v5.5.1/adminer-5.5.1-en.php"
+        },
+        {
+          "id": "adminer-6.1",
+          "version": "6.3.2",
+          "selected": false,
+          "display_name": "Adminer 6.3.2",
+          "eol": false,
+          "lts": false,
+          "checksum": "818b2f21c0a7b230e6cf30899a941ad858d2d0209d186350247197f4c0929f28",
+          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/adminer-6.3.2/adminer-6.3.2-en.php",
+          "fallback_url": "https://github.com/vrana/adminer/releases/download/v6.3.2/adminer-6.3.2-en.php"
+        }
+      ]
+    },
+    "ngrok": {
+      "versions": [
+        {
+          "id": "ngrok-3",
+          "version": "3.39.13",
+          "selected": true,
+          "display_name": "ngrok 3.39.13",
+          "urls": {
+            "windowsX64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-windows-amd64.zip",
+            "windowsArm64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-windows-arm64.zip",
+            "linuxX64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz",
+            "linuxArm64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-linux-arm64.tgz",
+            "macOSX64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-darwin-amd64.tgz",
+            "macOSArm64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-darwin-arm64.tgz"
+          }
+        }
+      ]
+    },
+    "composer": {
+      "versions": [
+        {
+          "id": "composer-2",
+          "version": "2.11.3",
+          "selected": true,
+          "display_name": "Composer 2.11.3 (Latest)",
+          "eol": false,
+          "lts": false,
+          "checksum": "04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec",
+          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/composer-2.11.3/composer.phar",
+          "fallback_url": "https://getcomposer.org/download/2.11.3/composer.phar"
+        }
+      ]
+    },
+    "php_cli": {
+      "versions": [
+        {
+          "id": "php-8.5",
+          "version": "8.5.8",
+          "selected": true,
+          "display_name": "PHP 8.5.8 CLI",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "linuxX64": "bfaa12e0f6f5788259bc20d0d3f08e1e851bce7f05d43e38fb77041e12a32663",
+            "linuxArm64": "86ea1fe2f6d2415eff78c2e0bcb479b221d5637c89d72e19809b65c4c0527c27",
+            "macOSX64": "d5a9a505ebce66c7f6b4f4e16629c36f385f2d360df915875722d67fe8bb2161",
+            "macOSArm64": "5e5032e8244a2367b1e8a9c70ff6f793dee7433966c9291da85fadf2167cd55f"
+          },
+          "urls": {
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.5.8/php-8.5.8-cli-linux-x86_64.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.5.8/php-8.5.8-cli-linux-aarch64.tar.gz",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.5.8/php-8.5.8-cli-macos-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.5.8/php-8.5.8-cli-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "linuxX64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.5.8-cli-linux-x86_64.tar.gz",
+            "linuxArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.5.8-cli-linux-aarch64.tar.gz",
+            "macOSX64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.5.8-cli-macos-x86_64.tar.gz",
+            "macOSArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.5.8-cli-macos-aarch64.tar.gz"
+          }
+        },
+        {
+          "id": "php-8.4",
+          "version": "8.4.23",
+          "selected": false,
+          "display_name": "PHP 8.4.23 CLI",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "linuxX64": "5fa2b5f1cc9d7f79b19718926b4f4f0bb6949db52073b2fabf8ae52de3993af5",
+            "linuxArm64": "1faabbea9c500daab9ba202cb75ea9876191a2a8f902244e9d0464addb9b55b1",
+            "macOSX64": "be88a71134d43e8800946f8372da931ee1796c400a1fb4cf2afd718644251ffc",
+            "macOSArm64": "4a5dca6df0211f7fb21425cf1c867968b2dfb7c079f98cf37770c5728e0bf709"
+          },
+          "urls": {
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.4.23/php-8.4.23-cli-linux-x86_64.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.4.23/php-8.4.23-cli-linux-aarch64.tar.gz",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.4.23/php-8.4.23-cli-macos-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.4.23/php-8.4.23-cli-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "linuxX64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.4.23-cli-linux-x86_64.tar.gz",
+            "linuxArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.4.23-cli-linux-aarch64.tar.gz",
+            "macOSX64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.4.23-cli-macos-x86_64.tar.gz",
+            "macOSArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.4.23-cli-macos-aarch64.tar.gz"
+          }
+        },
+        {
+          "id": "php-8.3",
+          "version": "8.3.32",
+          "selected": false,
+          "display_name": "PHP 8.3.32 CLI",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "linuxX64": "7928396c17aabcd5bb074fe82e07b4cb693c6d04360a4415799a143a9f9686c6",
+            "linuxArm64": "4c29858ecfa30d93e854d17494f422b593afa6da8ec80ae979191e69604dc955",
+            "macOSX64": "6e059d66d149f2faa1d216e494a660752ef7e5769f2d4fded9a0e089574949a2",
+            "macOSArm64": "ac297da5c45c525c660b8d0c73f5aa478ad9005d7c85096dc841220aa9c192e4"
+          },
+          "urls": {
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.3.32/php-8.3.32-cli-linux-x86_64.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.3.32/php-8.3.32-cli-linux-aarch64.tar.gz",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.3.32/php-8.3.32-cli-macos-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.3.32/php-8.3.32-cli-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "linuxX64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.3.32-cli-linux-x86_64.tar.gz",
+            "linuxArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.3.32-cli-linux-aarch64.tar.gz",
+            "macOSX64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.3.32-cli-macos-x86_64.tar.gz",
+            "macOSArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.3.32-cli-macos-aarch64.tar.gz"
+          }
+        },
+        {
+          "id": "php-8.2",
+          "version": "8.2.32",
+          "selected": false,
+          "display_name": "PHP 8.2.32 CLI",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "linuxX64": "866532d2b463ff256d063432d529e966cc53e4a039109ccbfc4ee4dc51d649f1",
+            "linuxArm64": "e94cc88f535f4e20a931093bbd36aa74b1b48f4121954aa6d7310912a8aad26e",
+            "macOSX64": "6af04840b043391716ec15020d14147bae4aadcdf3608e8ddbfcf46558f82257",
+            "macOSArm64": "3c1c359fe943aaaeb1168933b8e4b1597120c106d33bd66395fac403b6ab3ace"
+          },
+          "urls": {
+            "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.2.32/php-8.2.32-cli-linux-x86_64.tar.gz",
+            "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.2.32/php-8.2.32-cli-linux-aarch64.tar.gz",
+            "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.2.32/php-8.2.32-cli-macos-x86_64.tar.gz",
+            "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php_cli-8.2.32/php-8.2.32-cli-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "linuxX64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.2.32-cli-linux-x86_64.tar.gz",
+            "linuxArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.2.32-cli-linux-aarch64.tar.gz",
+            "macOSX64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.2.32-cli-macos-x86_64.tar.gz",
+            "macOSArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.2.32-cli-macos-aarch64.tar.gz"
+          }
+        }
+      ]
+    }
+  }
+}

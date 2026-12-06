@@ -254,6 +254,9 @@ pub struct VersionInfo {
     /// Upstream URLs tried when the (mirrored) `urls` download fails. Same file, same checksum.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fallback_urls: Option<Urls>,
+    /// Lowest CAMPP version that may offer this entry (spec 007); older apps hide it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub min_app_version: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -301,6 +304,9 @@ pub struct VersionInfoSingleUrl {
     /// Upstream URL tried when the (mirrored) `url` download fails.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fallback_url: Option<String>,
+    /// Lowest CAMPP version that may offer this entry (spec 007); older apps hide it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub min_app_version: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -337,8 +343,22 @@ impl Urls {
 /// Global runtime config cache
 static RUNTIME_CONFIG: RwLock<Option<RuntimeConfig>> = RwLock::new(None);
 
-/// Load runtime configuration from file
+/// Swap the in-memory catalog (spec 007: a verified online catalog).
+pub fn set_runtime_config(cfg: RuntimeConfig) {
+    *RUNTIME_CONFIG.write().unwrap() = Some(cfg);
+}
+
+/// Parse a bundled runtime-config.json and apply the app-version filter.
+fn parse_bundled(content: &str) -> Result<RuntimeConfig, serde_json::Error> {
+    serde_json::from_str::<RuntimeConfig>(content).map(super::catalog::compat)
+}
+
+/// Load runtime configuration: the verified cached online catalog first (spec 007),
+/// then the bundled file from the known locations.
 pub fn load_runtime_config_from_file() -> Option<RuntimeConfig> {
+    if let Some(cfg) = super::catalog::load_cached() {
+        return Some(cfg);
+    }
     // Try to load from various locations
     let mut paths_to_try = vec![
         "runtime-config.json".to_string(),
@@ -402,7 +422,7 @@ pub fn load_runtime_config_from_file() -> Option<RuntimeConfig> {
 
     for path in paths_to_try {
         if let Ok(content) = fs::read_to_string(&path) {
-            match serde_json::from_str::<RuntimeConfig>(&content) {
+            match parse_bundled(&content) {
                 Ok(config) => {
                     tracing::info!("Loaded runtime configuration from {}", path);
                     return Some(config);
@@ -666,6 +686,11 @@ pub fn reload_runtime_config() {
 
 /// Load runtime config from an explicit resource directory path (e.g. Tauri's resource_dir)
 pub fn load_config_from_resource_dir(resource_dir: &std::path::Path) {
+    // A verified cached online catalog wins over the bundled copy (spec 007).
+    if let Some(cfg) = super::catalog::load_cached() {
+        set_runtime_config(cfg);
+        return;
+    }
     let config_path = resource_dir.join("runtime-config.json");
     tracing::info!("Trying to load runtime config from resource dir: {}", config_path.display());
 
@@ -689,7 +714,7 @@ pub fn load_config_from_resource_dir(resource_dir: &std::path::Path) {
     }
 
     if let Ok(content) = fs::read_to_string(&config_path) {
-        match serde_json::from_str::<RuntimeConfig>(&content) {
+        match parse_bundled(&content) {
             Ok(config) => {
                 tracing::info!("Loaded runtime configuration from {}", config_path.display());
                 let mut guard = RUNTIME_CONFIG.write().unwrap();

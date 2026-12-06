@@ -6,6 +6,7 @@ import { listen } from "@tauri-apps/api/event";
 import {
   DownloadProgress as DownloadProgressType,
   PackageSelection,
+  PackagesConfig,
   DependencyCheckResult,
   getDatabaseDisplayName,
   dbKeyFor,
@@ -35,35 +36,15 @@ interface ExistingComponent {
   isExisting: boolean;
 }
 
-// Package versions for display
-const packages = {
-  php: [
-    { id: "php-8.5", version: "8.5.13" },
-    { id: "php-8.4", version: "8.4.28" },
-    { id: "php-8.3", version: "8.3.37" },
-    { id: "php-8.2", version: "8.2.36" },
-    { id: "php-7.4", version: "7.4.33" },
-  ],
-  mysql: [
-    { id: "mysql-8.4", version: "8.4.11" },
-    { id: "mysql-8.0", version: "8.0.46" },
-  ],
-  mariadb: [
-    { id: "mariadb-12.3", version: "12.3.3" },
-  ],
-  phpmyadmin: [
-    { id: "phpmyadmin-5.2", version: "5.2.3" },
-  ],
-  postgresql: [
-    { id: "postgresql-18.3", version: "18.6.1" },
-  ],
-  adminer: [
-    { id: "adminer-5.1", version: "5.1.0" },
-  ],
-  ngrok: [
-    { id: "ngrok-3", version: "3.19.2" },
-  ],
-};
+/** Version label for the selected package id, from the loaded runtime catalog (spec 007). */
+export function catalogVersion(
+  catalog: PackagesConfig | null,
+  key: string,
+  id: string | undefined,
+): string | undefined {
+  const list = catalog?.[key as keyof PackagesConfig] as { id: string; version: string }[] | undefined;
+  return list?.find((p) => p.id === id)?.version;
+}
 
 export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
   const caddyVersion = useCaddyVersion();
@@ -95,6 +76,11 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
     composer: "composer-2",
     db_engine: "mysql",
   });
+  // Version labels come from the loaded runtime catalog, never a built-in list (spec 007).
+  const [catalog, setCatalog] = useState<PackagesConfig | null>(null);
+  useEffect(() => {
+    invoke<PackagesConfig>("get_available_packages_cmd").then(setCatalog).catch(() => setCatalog(null));
+  }, []);
   // Keep every database label in sync with the engine picked here (Windows).
   useEffect(() => setActiveDbEngine(packageSelection.db_engine), [packageSelection.db_engine]);
   const dbKey = dbKeyFor(currentPlatform, packageSelection.db_engine);
@@ -470,7 +456,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
   const versionOf = (key: string): string | undefined => {
     if (key === "caddy") return caddyVersion;
     const id = packageSelection[key as keyof PackageSelection];
-    return packages[key as keyof typeof packages]?.find((p) => p.id === id)?.version;
+    return catalogVersion(catalog, key, id);
   };
 
   const errorBox = (dismissable: boolean) =>

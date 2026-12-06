@@ -87,6 +87,8 @@ src-tauri/src/
 
 **Config Generation**: Mustache templates in `templates/` are rendered by `config/generator.rs` to produce service configs.
 
+**Runtime catalog** (spec 007, `src-tauri/src/runtime/catalog.rs`): the list of downloadable runtimes comes from the signed `campp-runtime-binaries/runtime-config.json`. Load order: verified cache in the config dir → bundled `src-tauri/runtime-config.json` → built-in defaults; the GUI then fetches the catalog + `.minisig` in the background (10 s timeout) and swaps `RUNTIME_CONFIG` on a valid signature. Entries with `min_app_version` above this build are hidden (`apply_compat`). Never edit the bundled copy by hand: `update_runtimes.py --sync-bundle`.
+
 **Runtime Binaries**: Downloaded on first run into `<base>/runtime/`. The base folder (`runtime::locator::base_dir()`) is the install folder (next to `CAMPP.exe`) on Windows, and `<data_local_dir>/campp` on macOS (`~/Library/Application Support/campp`) and Linux (`~/.local/share/campp`). Settings live in `<data_local_dir>/campp/config/settings.json` on every OS.
 
 **`CAMPP_HOME`** (dev/testing only, constitution §I): an absolute path that roots everything (settings, runtime, data, logs, projects, bin) in one folder and turns off the single-instance lock, so a source build can run beside an installed CAMPP. Unset = normal behaviour.

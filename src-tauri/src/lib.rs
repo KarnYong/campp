@@ -189,6 +189,8 @@ pub fn run() {
             if let Ok(resource_dir) = app.path().resource_dir() {
                 crate::runtime::packages::load_config_from_resource_dir(&resource_dir);
             }
+            // Newer runtime catalog in the background (spec 007); never blocks or fails setup.
+            crate::runtime::catalog::spawn_refresh();
 
             #[cfg(debug_assertions)]
             {

@@ -100,6 +100,11 @@ impl AppSettings {
         settings_path_for(crate::runtime::locator::home_override())
     }
 
+    /// Folder holding settings.json (follows CAMPP_HOME); also caches the online runtime catalog.
+    pub fn config_dir() -> Option<PathBuf> {
+        Self::settings_path().and_then(|p| p.parent().map(|d| d.to_path_buf()))
+    }
+
     /// Load settings from file, or return defaults if file doesn't exist
     pub fn load() -> Self {
         let path = match Self::settings_path() {

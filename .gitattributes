@@ -1,0 +1,2 @@
+# Signed test fixtures: bytes must match their signatures (spec 007)
+src-tauri/src/runtime/testdata/** -text

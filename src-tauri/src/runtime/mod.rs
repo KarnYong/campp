@@ -1,3 +1,4 @@
+pub mod catalog;
 pub mod deps;
 pub mod downloader;
 pub mod locator;
