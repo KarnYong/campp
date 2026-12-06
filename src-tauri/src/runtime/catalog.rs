@@ -6,7 +6,7 @@
 //! ever fatal: any failure keeps the catalog already in use.
 
 use std::path::{Path, PathBuf};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use minisign_verify::{PublicKey, Signature};
 
@@ -111,8 +111,13 @@ fn save_cache(dir: &Path, bytes: &[u8], sig: &str) -> std::io::Result<()> {
     Ok(())
 }
 
-async fn get(client: &reqwest::Client, url: &str) -> Result<Vec<u8>, String> {
-    let resp = client.get(url).send().await.map_err(|e| e.to_string())?;
+/// One GET with whatever is left of the shared deadline (the request timeout covers the body).
+async fn get(client: &reqwest::Client, url: &str, deadline: Instant) -> Result<Vec<u8>, String> {
+    let left = deadline.saturating_duration_since(Instant::now());
+    if left.is_zero() {
+        return Err("timed out".to_string());
+    }
+    let resp = client.get(url).timeout(left).send().await.map_err(|e| e.to_string())?;
     let status = resp.status();
     if !status.is_success() {
         return Err(format!("{url}: HTTP {status}"));
@@ -120,34 +125,42 @@ async fn get(client: &reqwest::Client, url: &str) -> Result<Vec<u8>, String> {
     Ok(resp.bytes().await.map_err(|e| e.to_string())?.to_vec())
 }
 
-/// Fetch + verify + parse a catalog pair. Returns the raw pair and the parsed config.
+/// Fetch + verify + parse a catalog pair, both requests within one FETCH_TIMEOUT (FR-003).
 async fn fetch(catalog_url: &str, sig_url: &str, public_key: &str) -> Result<(Vec<u8>, String, RuntimeConfig), String> {
+    let deadline = Instant::now() + FETCH_TIMEOUT;
     let client = reqwest::Client::builder()
-        .timeout(FETCH_TIMEOUT)
         .connect_timeout(FETCH_TIMEOUT)
         .user_agent(concat!("CAMPP/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|e| e.to_string())?;
-    let bytes = get(&client, catalog_url).await?;
-    let sig = String::from_utf8(get(&client, sig_url).await?).map_err(|_| "signature is not text".to_string())?;
+    let bytes = get(&client, catalog_url, deadline).await?;
+    let sig = String::from_utf8(get(&client, sig_url, deadline).await?).map_err(|_| "signature is not text".to_string())?;
     let cfg = verify_and_parse_with(&bytes, &sig, public_key)?;
     Ok((bytes, sig, cfg))
+}
+
+/// Fetch a verified pair and, only then, cache it in `dir`. A cache write failure is
+/// logged and the catalog is still returned for this session. Anything rejected
+/// never reaches `save_cache` (FR-007).
+async fn refresh_into(dir: Option<&Path>, catalog_url: &str, sig_url: &str, public_key: &str) -> Result<RuntimeConfig, String> {
+    let (bytes, sig, cfg) = fetch(catalog_url, sig_url, public_key).await?;
+    match dir {
+        Some(dir) => {
+            if let Err(e) = save_cache(dir, &bytes, &sig) {
+                tracing::warn!("catalog cache not saved ({}): {e}", dir.display());
+            }
+        }
+        None => tracing::warn!("catalog cache not saved: no config folder"),
+    }
+    Ok(compat(cfg))
 }
 
 /// Background refresh, once per GUI start (FR-003..FR-005). Never blocks, never fatal.
 pub fn spawn_refresh() {
     tauri::async_runtime::spawn(async {
-        match fetch(CATALOG_URL, SIGNATURE_URL, PUBLIC_KEY).await {
-            Ok((bytes, sig, cfg)) => {
-                match cache_dir() {
-                    Some(dir) => {
-                        if let Err(e) = save_cache(&dir, &bytes, &sig) {
-                            tracing::warn!("catalog cache not saved ({}): {e}", dir.display());
-                        }
-                    }
-                    None => tracing::warn!("catalog cache not saved: no config folder"),
-                }
-                packages::set_runtime_config(compat(cfg));
+        match refresh_into(cache_dir().as_deref(), CATALOG_URL, SIGNATURE_URL, PUBLIC_KEY).await {
+            Ok(cfg) => {
+                packages::set_runtime_config(cfg);
                 tracing::info!("catalog refreshed");
             }
             Err(e) => tracing::warn!("catalog refresh failed: {e}"),
@@ -219,6 +232,65 @@ mod tests {
         let r = tauri::async_runtime::block_on(fetch("http://127.0.0.1:9/c.json", "http://127.0.0.1:9/c.minisig", key()));
         assert!(r.is_err());
         assert!(start.elapsed() <= FETCH_TIMEOUT + Duration::from_secs(2));
+    }
+
+    /// Serves `routes` (path -> body) over plain HTTP on 127.0.0.1, one connection each.
+    fn serve(routes: Vec<(&'static str, Vec<u8>)>) -> String {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        std::thread::spawn(move || {
+            for stream in listener.incoming().take(routes.len()) {
+                let mut s = stream.unwrap();
+                let mut buf = [0u8; 2048];
+                let n = s.read(&mut buf).unwrap_or(0);
+                let req = String::from_utf8_lossy(&buf[..n]);
+                let path = req.split_whitespace().nth(1).unwrap_or("").to_string();
+                let body = routes.iter().find(|(p, _)| *p == path).map(|(_, b)| b.clone());
+                let (status, body) = match body { Some(b) => ("200 OK", b), None => ("404 Not Found", Vec::new()) };
+                let head = format!("HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len());
+                let _ = s.write_all(head.as_bytes());
+                let _ = s.write_all(&body);
+            }
+        });
+        format!("http://{addr}")
+    }
+
+    fn is_empty_dir(p: &Path) -> bool {
+        std::fs::read_dir(p).map(|mut d| d.next().is_none()).unwrap_or(true)
+    }
+
+    #[test]
+    fn rejected_fetch_writes_nothing_to_the_cache() {
+        let mut tampered = CATALOG.to_vec();
+        tampered.push(b' ');
+        let base = serve(vec![("/c.json", tampered), ("/c.json.minisig", CATALOG_SIG.as_bytes().to_vec())]);
+        let dir = tempfile::tempdir().unwrap();
+        let r = tauri::async_runtime::block_on(refresh_into(
+            Some(dir.path()), &format!("{base}/c.json"), &format!("{base}/c.json.minisig"), key()));
+        assert!(r.is_err());
+        assert!(is_empty_dir(dir.path()));
+
+        // Missing signature (404) and an unreachable host: also nothing cached.
+        let base = serve(vec![("/c.json", CATALOG.to_vec())]);
+        let r = tauri::async_runtime::block_on(refresh_into(
+            Some(dir.path()), &format!("{base}/c.json"), &format!("{base}/c.json.minisig"), key()));
+        assert!(r.is_err());
+        let r = tauri::async_runtime::block_on(refresh_into(
+            Some(dir.path()), "http://127.0.0.1:9/c.json", "http://127.0.0.1:9/c.minisig", key()));
+        assert!(r.is_err());
+        assert!(is_empty_dir(dir.path()));
+    }
+
+    #[test]
+    fn verified_fetch_is_cached_and_reloads() {
+        let base = serve(vec![("/c.json", CATALOG.to_vec()), ("/c.json.minisig", CATALOG_SIG.as_bytes().to_vec())]);
+        let dir = tempfile::tempdir().unwrap();
+        let r = tauri::async_runtime::block_on(refresh_into(
+            Some(dir.path()), &format!("{base}/c.json"), &format!("{base}/c.json.minisig"), key()));
+        assert!(r.is_ok(), "{:?}", r.err());
+        assert_eq!(std::fs::read(dir.path().join(CATALOG_FILE)).unwrap(), CATALOG);
+        assert!(load_cached_from(dir.path(), key()).is_some());
     }
 
     #[test]
