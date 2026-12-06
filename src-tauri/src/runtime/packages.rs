@@ -724,13 +724,13 @@ fn get_default_packages() -> PackagesConfig {
         php: vec![
             PhpPackage {
                 id: "php-8.5".to_string(),
-                version: "8.5.12".to_string(),
-                display_name: "PHP 8.5.12 (Latest)".to_string(),
-                windows_x64: "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.12/php-8.5.12-Win32-vs17-x64.zip".to_string(),
+                version: "8.5.13".to_string(),
+                display_name: "PHP 8.5.13 (Latest)".to_string(),
+                windows_x64: "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.13/php-8.5.13-Win32-vs17-x64.zip".to_string(),
                 // No native ARM64 PHP build published; use the x64 build under
                 // Windows 11 x64 emulation (same approach as MySQL below). The
                 // previous x86 (32-bit) build was the wrong architecture.
-                windows_arm64: "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.12/php-8.5.12-Win32-vs17-x64.zip".to_string(),
+                windows_arm64: "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.13/php-8.5.13-Win32-vs17-x64.zip".to_string(),
                 linux_x64: "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-linux-x86_64.tar.gz".to_string(),
                 linux_arm64: "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-linux-aarch64.tar.gz".to_string(),
                 macos_x64: "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-macos-x86_64.tar.gz".to_string(),
@@ -817,8 +817,8 @@ fn get_default_packages() -> PackagesConfig {
         ngrok: vec![
             MySQLPackage {
                 id: "ngrok-3".to_string(),
-                version: "3.19.2".to_string(),
-                display_name: "ngrok 3.19.2".to_string(),
+                version: "3.39.13".to_string(),
+                display_name: "ngrok 3.39.13".to_string(),
                 windows_x64: "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-windows-amd64.zip".to_string(),
                 windows_arm64: "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-windows-arm64.zip".to_string(),
                 linux_x64: "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-linux-amd64.tgz".to_string(),

@@ -70,92 +70,105 @@
       "versions": [
         {
           "id": "php-8.5",
-          "version": "8.5.12",
+          "version": "8.5.13",
           "selected": true,
-          "display_name": "PHP 8.5.12 (Latest)",
+          "display_name": "PHP 8.5.13 (Latest)",
           "eol": false,
           "lts": false,
           "checksums": {
-            "windowsX64": "660f3ff6ccbdf60f9607ef54bdba85ee22a58d61fd3633b38a93d57fb7c3d184",
-            "windowsArm64": "660f3ff6ccbdf60f9607ef54bdba85ee22a58d61fd3633b38a93d57fb7c3d184",
+            "windowsX64": "792fe1553895ee98f9bc3c9d50c539910f7d0066676a6523207ca91429d4d475",
+            "windowsArm64": "792fe1553895ee98f9bc3c9d50c539910f7d0066676a6523207ca91429d4d475",
             "linuxX64": "d2a5c031ae23a72b97ed5ab739bd5b8fe75dd09754d2f406a9216b7d7c8311d8",
             "linuxArm64": "4bd94d191f1f8f620a1ca76236f679d2e2491ecfa987036fc6d7a7c08e663f3b",
             "macOSX64": "57cdce953a8392e655a800908eb5e8fa61e2b7d795b8e7d3f354b3d81939563d",
             "macOSArm64": "1d994fbc4e49015a7cd4ad4fcb7c03e7e219f65fdb14e5e33ef1c44d928368e9"
           },
           "urls": {
-            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.12/php-8.5.12-Win32-vs17-x64.zip",
-            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.12/php-8.5.12-Win32-vs17-x64.zip",
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.13/php-8.5.13-Win32-vs17-x64.zip",
+            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.13/php-8.5.13-Win32-vs17-x64.zip",
             "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-linux-x86_64.tar.gz",
             "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-linux-aarch64.tar.gz",
             "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-macos-x86_64.tar.gz",
             "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.5.11/php-8.5.8-fpm-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://downloads.php.net/~windows/releases/php-8.5.13-Win32-vs17-x64.zip",
+            "windowsArm64": "https://downloads.php.net/~windows/releases/php-8.5.13-Win32-vs17-x64.zip"
           }
         },
         {
           "id": "php-8.4",
-          "version": "8.4.27",
+          "version": "8.4.28",
           "selected": false,
-          "display_name": "PHP 8.4.27 (Active Support)",
+          "display_name": "PHP 8.4.28 (Active Support)",
           "eol": false,
           "lts": false,
           "checksums": {
-            "windowsX64": "7902fe891ff4b035d431fd429a2ec1df193ba1f6fedba425d861790465c64e6b",
+            "windowsX64": "59ccaa095d0f0c3fbb9f7e2bfd86713ebac032d5783cc22bc8934e2285629999",
             "linuxX64": "40e341db82e5e90450122462aa6038fe653b63da951c1da1f10b15d0da4a26a0",
             "linuxArm64": "8ca6b8d44f12f981cdd96b5aa31f6bf5373a89d201a4a49ed0feb5f242631dec",
             "macOSX64": "67bbb7f2b2543d45c8a4ab0e4759fbd956530e87fba47a00505c06f09c9b9950",
             "macOSArm64": "1a417db44f0eb0b40a9f8cd862f24ecfabdea87f85863f30d218c4876bb688ef"
           },
           "urls": {
-            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.27/php-8.4.27-Win32-vs17-x64.zip",
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.28/php-8.4.28-Win32-vs17-x64.zip",
             "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.25/php-8.4.23-fpm-linux-x86_64.tar.gz",
             "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.25/php-8.4.23-fpm-linux-aarch64.tar.gz",
             "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.25/php-8.4.23-fpm-macos-x86_64.tar.gz",
             "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.4.25/php-8.4.23-fpm-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://downloads.php.net/~windows/releases/php-8.4.28-Win32-vs17-x64.zip"
           }
         },
         {
           "id": "php-8.3",
-          "version": "8.3.36",
+          "version": "8.3.37",
           "selected": false,
-          "display_name": "PHP 8.3.36 (Security Fixes)",
+          "display_name": "PHP 8.3.37 (Security Fixes)",
           "eol": false,
           "lts": false,
           "checksums": {
-            "windowsX64": "0606810ff8fc232406aaab677b760e06af93a63a366d33ff738d4ce90501dfa5",
+            "windowsX64": "07984bdcfd4391888954c2e73b1cf2c0d403cfa5fd8cb32ad60ddcd854c6b7de",
             "linuxX64": "02964d89c54810471c35bbd3877e1a420693305cb2e33aab18636d0db29ff7bc",
             "linuxArm64": "f0d50fa3d8c5114a93cef02b44a1c01642018bc1dab96644d29ef2d1034eb624",
             "macOSX64": "aac3ec085e1d72cfecfeea75981a5301b92f8555655d0997a1875c14669b5dd5",
             "macOSArm64": "0ceed30f5bd9e54f8a8046c3d28fad549f10220736e15dc16e15855d829fbd81"
           },
           "urls": {
-            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.36/php-8.3.36-Win32-vs16-x64.zip",
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.37/php-8.3.37-Win32-vs16-x64.zip",
             "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.33/php-8.3.32-fpm-linux-x86_64.tar.gz",
             "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.33/php-8.3.32-fpm-linux-aarch64.tar.gz",
             "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.33/php-8.3.32-fpm-macos-x86_64.tar.gz",
             "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.3.33/php-8.3.32-fpm-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://downloads.php.net/~windows/releases/php-8.3.37-Win32-vs16-x64.zip"
           }
         },
         {
           "id": "php-8.2",
-          "version": "8.2.35",
+          "version": "8.2.36",
           "selected": false,
-          "display_name": "PHP 8.2.35 (Security Fixes)",
+          "display_name": "PHP 8.2.36 (Security Fixes)",
           "eol": false,
           "lts": false,
           "checksums": {
-            "windowsX64": "cfa6000be835931961e40740bd3b51111700061d6655ddbfe5a2125807947457",
+            "windowsX64": "324a5d297a82e2d8f3748c8a30b61247cb70fa1fc54927f6ccb5d9272ee437f7",
             "linuxX64": "e324b63d961bedb7273c1a3585f9b209cc1e057016056ed34b8bb1b32526db3e",
             "linuxArm64": "d16bd173d30d8d8d663146bddc785d4350f584d5ce105c52f0a0c85305ba5e51",
             "macOSX64": "7d7f21caa31670fa7198bd21fd5fb6178ecedf2a8b90ef59b2af539587fa0dd7",
             "macOSArm64": "dadddf9b6528f7344ba1f4cdc220bc7e26d2c8402d018f743fe0316d06e4ba77"
           },
           "urls": {
-            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.35/php-8.2.35-Win32-vs16-x64.zip",
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.36/php-8.2.36-Win32-vs16-x64.zip",
             "linuxX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.33/php-8.2.32-fpm-linux-x86_64.tar.gz",
             "linuxArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.33/php-8.2.32-fpm-linux-aarch64.tar.gz",
             "macOSX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.33/php-8.2.32-fpm-macos-x86_64.tar.gz",
             "macOSArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.2.33/php-8.2.32-fpm-macos-aarch64.tar.gz"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://downloads.php.net/~windows/releases/php-8.2.36-Win32-vs16-x64.zip"
           }
         },
         {
@@ -465,14 +478,14 @@
         },
         {
           "id": "adminer-6.1",
-          "version": "6.3.0",
+          "version": "6.3.2",
           "selected": false,
-          "display_name": "Adminer 6.3.0",
+          "display_name": "Adminer 6.3.2",
           "eol": false,
           "lts": false,
-          "checksum": "f467aac2419f3992e4bf450f8d88ee9d6ddd45243eb72fa224747019da33a8fa",
-          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/adminer-6.3.0/adminer-6.3.0-en.php",
-          "fallback_url": "https://github.com/vrana/adminer/releases/download/v6.3.0/adminer-6.3.0-en.php"
+          "checksum": "818b2f21c0a7b230e6cf30899a941ad858d2d0209d186350247197f4c0929f28",
+          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/adminer-6.3.2/adminer-6.3.2-en.php",
+          "fallback_url": "https://github.com/vrana/adminer/releases/download/v6.3.2/adminer-6.3.2-en.php"
         }
       ]
     },
@@ -480,9 +493,9 @@
       "versions": [
         {
           "id": "ngrok-3",
-          "version": "3.19.2",
+          "version": "3.39.13",
           "selected": true,
-          "display_name": "ngrok 3.19.2",
+          "display_name": "ngrok 3.39.13",
           "urls": {
             "windowsX64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-windows-amd64.zip",
             "windowsArm64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-windows-arm64.zip",
@@ -498,14 +511,14 @@
       "versions": [
         {
           "id": "composer-2",
-          "version": "2.11.2",
+          "version": "2.11.3",
           "selected": true,
-          "display_name": "Composer 2.11.2 (Latest)",
+          "display_name": "Composer 2.11.3 (Latest)",
           "eol": false,
           "lts": false,
-          "checksum": "dd158c0afd41d15fac89e1b4e47b5d42911fe316c3687cd5edac98319b25d028",
-          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/composer-2.11.2/composer.phar",
-          "fallback_url": "https://getcomposer.org/download/2.11.2/composer.phar"
+          "checksum": "04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec",
+          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/composer-2.11.3/composer.phar",
+          "fallback_url": "https://getcomposer.org/download/2.11.3/composer.phar"
         }
       ]
     },

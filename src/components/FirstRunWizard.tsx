@@ -38,10 +38,10 @@ interface ExistingComponent {
 // Package versions for display
 const packages = {
   php: [
-    { id: "php-8.5", version: "8.5.12" },
-    { id: "php-8.4", version: "8.4.27" },
-    { id: "php-8.3", version: "8.3.36" },
-    { id: "php-8.2", version: "8.2.35" },
+    { id: "php-8.5", version: "8.5.13" },
+    { id: "php-8.4", version: "8.4.28" },
+    { id: "php-8.3", version: "8.3.37" },
+    { id: "php-8.2", version: "8.2.36" },
     { id: "php-7.4", version: "7.4.33" },
   ],
   mysql: [

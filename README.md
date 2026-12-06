@@ -102,9 +102,9 @@ The default (recommended) version is listed first. Other versions can be picked 
 | MariaDB | **12.3.4 LTS**, 11.8.10, 11.4.14, 10.11.20 | Linux (x64), Windows |
 | PostgreSQL | **18.7.0**, 17.12.0, 16.16.0, 15.20.0 | All (optional) |
 | phpMyAdmin | **5.2.3** | All (optional) |
-| Adminer | **5.5.1**, 6.3.0 | All (optional) |
-| Composer | **2.11.2** | All (optional) |
-| ngrok | **3.19.2** | Windows (optional) |
+| Adminer | **5.5.1**, 6.3.2 | All (optional) |
+| Composer | **2.11.3** | All (optional) |
+| ngrok | **3.39.13** | Windows (optional) |
 
 On Linux and macOS, the PHP 8.5 package is a static build from static-php-cli.
 
