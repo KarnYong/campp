@@ -1,13 +1,13 @@
 {
-    "version": "0.5.0",
+    "version": "0.6.1",
     "description": "Local web dev stack: Caddy, PHP, MySQL/MariaDB, PostgreSQL, phpMyAdmin. No admin rights needed.",
     "homepage": "https://github.com/KarnYong/campp",
     "license": "MIT",
     "notes": "Projects folder: $persist_dir\\projects",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/KarnYong/campp/releases/download/v0.5.0/CAMPP-0.5.0-x64-portable.zip",
-            "hash": "2b621e48a6edcbf586c25f6303c7f94e9d8ec9719ee3a963d7ff9ef628d049e8"
+            "url": "https://github.com/KarnYong/campp/releases/download/v0.6.1/CAMPP-0.6.1-x64-portable.zip",
+            "hash": "981bdcc9029c1f78a7fd08c4a515375e56ca5b7c9ec3d9d7fc51a90afa8073d3"
         }
     },
     "shortcuts": [
