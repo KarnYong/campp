@@ -69,6 +69,26 @@
     "php": {
       "versions": [
         {
+          "id": "php-8.6",
+          "version": "8.6.0",
+          "selected": false,
+          "display_name": "PHP 8.6.0 (Windows only, Preview)",
+          "eol": false,
+          "lts": false,
+          "checksums": {
+            "windowsX64": "daf3639addc12197bfea7aff8797edc78939f5d8809e0cced49d899347c337b0",
+            "windowsArm64": "daf3639addc12197bfea7aff8797edc78939f5d8809e0cced49d899347c337b0"
+          },
+          "urls": {
+            "windowsX64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.6.0/php-8.6.0-Win32-vs18-x64.zip",
+            "windowsArm64": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/php-8.6.0/php-8.6.0-Win32-vs18-x64.zip"
+          },
+          "fallback_urls": {
+            "windowsX64": "https://downloads.php.net/~windows/releases/php-8.6.0-Win32-vs18-x64.zip",
+            "windowsArm64": "https://downloads.php.net/~windows/releases/php-8.6.0-Win32-vs18-x64.zip"
+          }
+        },
+        {
           "id": "php-8.5",
           "version": "8.5.13",
           "selected": true,

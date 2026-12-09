@@ -69,9 +69,37 @@ pub fn apply_compat(cfg: &mut RuntimeConfig, app_version: &str) {
     }
 }
 
+/// Hide entries with no download for this platform (`key` = `windowsX64` etc.), so a
+/// Windows-only entry never shows on Linux/macOS. A component that would be left empty is
+/// kept as is (e.g. MySQL on Linux): callers `unwrap()` its first entry.
+pub fn apply_platform(cfg: &mut RuntimeConfig, key: &str) {
+    let has = |u: &packages::Urls| {
+        let url = match key {
+            "windowsX64" => &u.windows_x64,
+            "windowsArm64" => &u.windows_arm64,
+            "linuxX64" => &u.linux_x64,
+            "linuxArm64" => &u.linux_arm64,
+            "macOSX64" => &u.macos_x64,
+            "macOSArm64" => &u.macos_arm64,
+            _ => return true,
+        };
+        url.as_deref().is_some_and(|s| !s.is_empty())
+    };
+    let b = &mut cfg.binaries;
+    for bc in [Some(&mut b.caddy), Some(&mut b.php), Some(&mut b.mysql), b.mariadb.as_mut(),
+               b.postgresql.as_mut(), b.ngrok.as_mut(), b.php_cli.as_mut()].into_iter().flatten() {
+        if !bc.versions.iter().any(|v| has(&v.urls)) { continue; }
+        bc.versions.retain(|v| has(&v.urls));
+        if !bc.versions.iter().any(|v| v.selected) {
+            if let Some(first) = bc.versions.first_mut() { first.selected = true; }
+        }
+    }
+}
+
 /// Compat filter for this build.
 pub fn compat(mut cfg: RuntimeConfig) -> RuntimeConfig {
     apply_compat(&mut cfg, env!("CARGO_PKG_VERSION"));
+    apply_platform(&mut cfg, &super::downloader::Platform::current().url_key());
     cfg
 }
 
@@ -318,6 +346,23 @@ mod tests {
         assert_eq!(php.len(), total - 1);
         assert_eq!(php.iter().filter(|v| v.selected).count(), 1);
         assert!(php[0].selected);
+    }
+
+    #[test]
+    fn platform_hides_entries_without_a_url() {
+        let mut cfg = verify_and_parse_with(CATALOG, CATALOG_SIG, key()).unwrap();
+        let php = &mut cfg.binaries.php.versions;
+        let total = php.len();
+        php[0].urls.linux_x64 = None; // php[0] is the default
+        apply_platform(&mut cfg, "linuxX64");
+        let php = &cfg.binaries.php.versions;
+        assert!(php.iter().all(|v| v.urls.linux_x64.is_some()));
+        assert!(php.len() < total);
+        assert_eq!(php.iter().filter(|v| v.selected).count(), 1);
+        // MySQL ships no Linux build: left untouched instead of emptied.
+        let mysql = cfg.binaries.mysql.versions.len();
+        apply_platform(&mut cfg, "linuxX64");
+        assert_eq!(cfg.binaries.mysql.versions.len(), mysql);
     }
 
     #[test]
