@@ -1,10 +1,10 @@
 {
   "Exclusion added. You can now install ngrok.": "เพิ่มรายการยกเว้นแล้ว ติดตั้ง ngrok ได้เลย",
-  "Could not add the exclusion automatically (did you decline the UAC prompt?). {error}": "เพิ่มรายการยกเว้นอัตโนมัติไม่สำเร็จ โปรดตรวจสอบว่าได้กดอนุญาตในหน้าต่าง UAC แล้วหรือไม่ ({error})",
+  "Could not add the exclusion automatically (did you decline the UAC prompt?). {error}": "เพิ่มรายการยกเว้นอัตโนมัติไม่สำเร็จ คุณกดปฏิเสธในหน้าต่าง UAC หรือไม่? {error}",
   "ngrok may be blocked by Windows Defender": "ngrok อาจถูก Windows Defender บล็อก",
-  "ngrok is sometimes flagged as": "บางครั้ง Windows Defender ระบุว่า ngrok เป็น",
-  "\"potentially unwanted software\"": "“ซอฟต์แวร์ที่อาจไม่ต้องการ”",
-  "(a false positive). If the install fails with a virus or permission error, add the CAMPP folders to Defender's exclusions first, then retry.": "ซึ่งเป็นการตรวจจับที่ผิดพลาด หากติดตั้งไม่ได้เพราะระบบแจ้งว่าพบไวรัสหรือมีสิทธิ์ไม่เพียงพอ ให้เพิ่มโฟลเดอร์ของ CAMPP ในรายการยกเว้นของ Defender แล้วลองอีกครั้ง",
+  "ngrok is sometimes flagged as": "บางครั้ง Windows Defender จัดให้ ngrok เป็น",
+  "\"potentially unwanted software\"": "\"ซอฟต์แวร์ที่อาจไม่ต้องการ\"",
+  "(a false positive). If the install fails with a virus or permission error, add the CAMPP folders to Defender's exclusions first, then retry.": "ซึ่งเป็นการตรวจจับที่ผิดพลาด หากติดตั้งไม่สำเร็จเพราะระบบแจ้งว่าพบไวรัสหรือสิทธิ์ไม่เพียงพอ ให้เพิ่มโฟลเดอร์ของ CAMPP ในรายการยกเว้นของ Defender แล้วลองอีกครั้ง",
   "Adding exclusion… (accept the UAC prompt)": "กำลังเพิ่มรายการยกเว้น… โปรดกดอนุญาตในหน้าต่าง UAC",
   "Exclusion added": "เพิ่มรายการยกเว้นแล้ว",
   "Add Defender exclusion automatically": "เพิ่มรายการยกเว้นใน Defender โดยอัตโนมัติ",
@@ -22,5 +22,5 @@
   "Add or remove exclusions": "เพิ่มหรือเอาการยกเว้นออก",
   "Add an exclusion": "เพิ่มการยกเว้น",
   "Folder": "โฟลเดอร์",
-  "Select the folder, then repeat for each of these:": "เลือกโฟลเดอร์ แล้วทำซ้ำจนครบทุกโฟลเดอร์ต่อไปนี้:"
+  "Select the folder, then repeat for each of these:": "เลือกโฟลเดอร์ แล้วทำซ้ำกับแต่ละโฟลเดอร์ต่อไปนี้:"
 }

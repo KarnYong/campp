@@ -1,6 +1,6 @@
 {
-  "Copy .env settings": "คัดลอกค่า .env",
-  "Copied. Create the database first (e.g. in phpMyAdmin) and change DB_DATABASE.": "คัดลอกแล้ว สร้างฐานข้อมูลก่อน เช่น ใน phpMyAdmin แล้วแก้ค่า DB_DATABASE ให้ตรงกับชื่อฐานข้อมูล",
+  "Copy .env settings": "คัดลอกการตั้งค่า .env",
+  "Copied. Create the database first (e.g. in phpMyAdmin) and change DB_DATABASE.": "คัดลอกแล้ว ให้สร้างฐานข้อมูลก่อน (เช่น ใน phpMyAdmin) แล้วแก้ค่า DB_DATABASE",
   "Couldn't use the clipboard. Select and copy:": "ใช้คลิปบอร์ดไม่ได้ โปรดเลือกข้อความแล้วคัดลอกเอง:",
   "Hide password": "ซ่อนรหัสผ่าน",
   "Show password": "แสดงรหัสผ่าน",
@@ -14,7 +14,7 @@
   "Connecting…": "กำลังเชื่อมต่อ…",
   "Use port {port}": "ใช้พอร์ต {port}",
   "Not Installed": "ยังไม่ได้ติดตั้ง",
-  "Install from Install & update": "ติดตั้งได้ที่หน้า “ติดตั้งและอัปเดต”",
+  "Install from Install & update": "ติดตั้งได้ที่หน้า \"ติดตั้งและอัปเดต\"",
   "Restart {name}": "รีสตาร์ต {name}",
   "Restart": "รีสตาร์ต",
   "Stop {name}": "หยุด {name}",

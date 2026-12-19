@@ -22,18 +22,18 @@
     {
       "code": "th",
       "name": "Thai (ภาษาไทย)",
-      "line": "ตอบเป็นภาษาไทยและใช้ภาษาไทยกับข้อความที่ผู้ใช้เห็นในแอป เว้นแต่ฉันจะขอให้ใช้ภาษาอื่น ส่วนโค้ด คำสั่ง ชื่อไฟล์ และ identifier ให้คงเป็นภาษาอังกฤษ",
+      "line": "ตอบฉันเป็นภาษาไทย และเขียนข้อความที่ผู้ใช้เห็นในแอปเป็นภาษาไทย เว้นแต่ฉันจะระบุเป็นอย่างอื่น ให้คงโค้ด คำสั่ง ชื่อไฟล์ และตัวระบุในโค้ดไว้เป็นภาษาอังกฤษ",
       "frame": {
-        "intro": "ฉันใช้ CAMPP เป็นชุดเครื่องมือพัฒนาเว็บในเครื่องบน {{os}} โดยมีสภาพแวดล้อมดังนี้:",
-        "projects": "- โฟลเดอร์โปรเจกต์: {{projectsDir}} (terminal เริ่มทำงานที่นี่) เว็บเซิร์ฟเวอร์ของ CAMPP เปิดให้เข้าถึงแต่ละโฟลเดอร์ย่อยได้ที่ http://<folder>.localhost:{{webPort}}",
-        "path": "- เครื่องมือใน PATH ของ terminal นี้: {{tools}} ให้ใช้เครื่องมือเหล่านี้ ห้ามติดตั้งเวอร์ชันอื่นเพิ่ม",
-        "mysql": "- ฐานข้อมูล: {{dbName}} ที่ 127.0.0.1:{{dbPort}}, ชื่อผู้ใช้ root รหัสผ่าน {{password}} ไม่มี mysql client ใน PATH ให้สร้างฐานข้อมูลด้วยสคริปต์ PHP PDO สั้น ๆ",
-        "pgsql": "- ฐานข้อมูล: PostgreSQL{{pgVersion}} ที่ 127.0.0.1:{{pgPort}}, ชื่อผู้ใช้ root รหัสผ่าน {{password}} (เริ่มบริการใน CAMPP ก่อน) ไม่มี psql client ใน PATH ให้สร้างฐานข้อมูลด้วยสคริปต์ PHP PDO สั้น ๆ (เปิดใช้ pdo_pgsql ไว้แล้ว)",
-        "ports": "- CAMPP ใช้พอร์ต {{ports}} อยู่แล้ว ห้ามรัน dev server บนพอร์ตเหล่านี้",
-        "missing": "- ยังไม่ได้ติดตั้ง {{tool}} ให้หยุดก่อนแล้วแจ้งให้ฉันติดตั้งใน CAMPP (ส่วนประกอบ > {{tool}})",
-        "outro": "แก้ไขเฉพาะไฟล์ใน {{name}}/ หากต้องแก้ไฟล์ที่อื่น ให้ถามฉันก่อน เมื่อเสร็จแล้วให้แจ้ง URL ที่ฉันต้องเปิด",
-        "describe": "<อธิบายสิ่งที่ต้องการให้แอปทำ>",
-        "passwordMysql": "<รหัสผ่านฐานข้อมูล CAMPP ของฉัน>",
+        "intro": "ฉันใช้ CAMPP บน {{os}} เป็นชุดเครื่องมือสำหรับพัฒนาเว็บในเครื่อง สภาพแวดล้อมที่ใช้มีดังนี้:",
+        "projects": "- โฟลเดอร์โปรเจกต์: {{projectsDir}} (เมื่อเปิดเทอร์มินัล คุณจะอยู่ในโฟลเดอร์นี้) เว็บเซิร์ฟเวอร์ของ CAMPP ให้บริการแต่ละโฟลเดอร์ย่อยที่ http://<folder>.localhost:{{webPort}}",
+        "path": "- เครื่องมือใน PATH ของ เทอร์มินัล นี้: {{tools}} ให้ใช้เครื่องมือเหล่านี้ ห้ามติดตั้งเวอร์ชันอื่น",
+        "mysql": "- ฐานข้อมูล: {{dbName}} ที่ 127.0.0.1:{{dbPort}} ชื่อผู้ใช้ root รหัสผ่าน {{password}} เนื่องจากใน PATH ไม่มีไคลเอนต์ mysql ให้สร้างฐานข้อมูลด้วยสคริปต์ PHP สั้น ๆ ที่ใช้ PDO",
+        "pgsql": "- ฐานข้อมูล: PostgreSQL{{pgVersion}} ที่ 127.0.0.1:{{pgPort}} ชื่อผู้ใช้ root รหัสผ่าน {{password}} (เริ่ม PostgreSQLใน CAMPP ก่อน) เนื่องจากใน PATH ไม่มีไคลเอนต์ psql ให้สร้างฐานข้อมูลด้วยสคริปต์ PHP สั้น ๆ ที่ใช้ PDO (เปิดใช้ pdo_pgsql ไว้แล้ว)",
+        "ports": "- CAMPP ใช้พอร์ต {{ports}} อยู่แล้ว ห้ามรัน เซิร์ฟเวอร์สำหรับพัฒนา บนพอร์ตเหล่านี้",
+        "missing": "- ยังไม่ได้ติดตั้ง {{tool}} ให้หยุดทำงานและบอกให้ฉันติดตั้งเครื่องมือนี้ใน CAMPP (ส่วนประกอบ > {{tool}})",
+        "outro": "แก้ไขเฉพาะไฟล์ภายใน {{name}}/ หากจำเป็นต้องแก้ไขไฟล์นอกโฟลเดอร์นี้ ให้ถามฉันก่อน เมื่อทำงานเสร็จ ให้บอก URL ที่ฉันต้องเปิด",
+        "describe": "<อธิบายว่าแอปควรทำอะไร>",
+        "passwordMysql": "<รหัสผ่านฐานข้อมูลใน CAMPP ของฉัน>",
         "passwordPg": "<รหัสผ่าน PostgreSQL ใน CAMPP ของฉัน>"
       }
     },
@@ -417,9 +417,9 @@
         "th": [
           "สร้างแอป Laravel ใหม่ในโฟลเดอร์ \"{{name}}\":",
           "1. composer create-project laravel/laravel {{name}}",
-          "2. ตั้งค่าใน .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
-          "3. ไม่ต้องรัน php artisan serve: CAMPP ตรวจหา public/ โดยอัตโนมัติจึงเปิดเว็บไซต์ได้ที่ {{url}}",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ตั้งค่าในไฟล์ .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
+          "3. อย่ารัน php artisan serve เพราะ CAMPP ตรวจหา public/ โดยอัตโนมัติ และให้บริการแอปที่ {{url}}",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Laravel mới trong thư mục \"{{name}}\":",
@@ -565,10 +565,10 @@
         "th": [
           "สร้างแอป Laravel ใหม่ด้วย React starter kit ในโฟลเดอร์ \"{{name}}\":",
           "1. composer create-project laravel/react-starter-kit {{name}}",
-          "2. ตั้งค่าใน .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
-          "3. รัน npm install แล้วรัน npm run build (หรือ npm run dev ระหว่างพัฒนา frontend)",
-          "4. ไม่ต้องรัน php artisan serve: เปิดเว็บไซต์ผ่าน CAMPP ได้ที่ {{url}}",
-          "5. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ตั้งค่าในไฟล์ .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
+          "3. รัน npm install แล้วรัน npm run build (หรือ npm run dev ขณะพัฒนาส่วนหน้า)",
+          "4. อย่ารัน php artisan serve เพราะ CAMPP ให้บริการแอปอยู่แล้วที่ {{url}}",
+          "5. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Laravel mới với React starter kit trong thư mục \"{{name}}\":",
@@ -717,10 +717,10 @@
         "th": [
           "สร้างแอป Laravel ใหม่ด้วย Vue starter kit ในโฟลเดอร์ \"{{name}}\":",
           "1. composer create-project laravel/vue-starter-kit {{name}}",
-          "2. ตั้งค่าใน .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
-          "3. รัน npm install แล้วรัน npm run build (หรือ npm run dev ระหว่างพัฒนา frontend)",
-          "4. ไม่ต้องรัน php artisan serve: เปิดเว็บไซต์ผ่าน CAMPP ได้ที่ {{url}}",
-          "5. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ตั้งค่าในไฟล์ .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
+          "3. รัน npm install แล้วรัน npm run build (หรือ npm run dev ขณะพัฒนาส่วนหน้า)",
+          "4. อย่ารัน php artisan serve เพราะ CAMPP ให้บริการแอปอยู่แล้วที่ {{url}}",
+          "5. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Laravel mới với Vue starter kit trong thư mục \"{{name}}\":",
@@ -869,10 +869,10 @@
         "th": [
           "สร้างแอป Laravel ใหม่ด้วย Livewire starter kit ในโฟลเดอร์ \"{{name}}\":",
           "1. composer create-project laravel/livewire-starter-kit {{name}}",
-          "2. ตั้งค่าใน .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
+          "2. ตั้งค่าในไฟล์ .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
           "3. รัน npm install แล้วรัน npm run build",
-          "4. ไม่ต้องรัน php artisan serve: เปิดเว็บไซต์ผ่าน CAMPP ได้ที่ {{url}}",
-          "5. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "4. อย่ารัน php artisan serve เพราะ CAMPP ให้บริการแอปอยู่แล้วที่ {{url}}",
+          "5. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Laravel mới với Livewire starter kit trong thư mục \"{{name}}\":",
@@ -1018,12 +1018,12 @@
           "5. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้างแอป Laravel พร้อมหน้า admin ของ Filament ในโฟลเดอร์ \"{{name}}\":",
+          "สร้างแอป Laravel พร้อมแผงผู้ดูแลระบบ ของ Filament ในโฟลเดอร์ \"{{name}}\":",
           "1. composer create-project laravel/laravel {{name}}",
-          "2. ตั้งค่าใน .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
+          "2. ตั้งค่าในไฟล์ .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
           "3. รัน composer require filament/filament แล้วรัน php artisan filament:install --panels จากนั้นสร้างบัญชีผู้ดูแลระบบด้วย php artisan make:filament-user",
-          "4. เปิดหน้าผู้ดูแลระบบได้ที่ {{url}}/admin ผ่าน CAMPP โดยไม่ต้องรัน php artisan serve",
-          "5. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "4. เปิดแผงผู้ดูแลระบบผ่าน CAMPP ได้ที่ {{url}}/admin อย่ารัน php artisan serve",
+          "5. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Laravel có trang quản trị Filament trong thư mục \"{{name}}\":",
@@ -1156,11 +1156,11 @@
           "4. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้าง Laravel JSON API ในโฟลเดอร์ \"{{name}}\":",
-          "1. composer create-project laravel/laravel {{name}} แล้วรัน php artisan install:api (Sanctum)",
-          "2. ตั้งค่าใน .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
-          "3. กำหนด route ใน routes/api.php แล้วเขียน feature test ให้ครบทุก endpoint เรียก API ผ่าน CAMPP ได้ที่ {{url}}/api/... โดยไม่ต้องรัน php artisan serve",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "สร้าง JSON API ด้วย Laravel ในโฟลเดอร์ \"{{name}}\":",
+          "1. รัน composer create-project laravel/laravel {{name}} แล้วรัน php artisan install:api (Sanctum)",
+          "2. ตั้งค่าในไฟล์ .env ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate",
+          "3. กำหนดเส้นทางใน routes/api.php โดย CAMPP ให้บริการ API ที่ {{url}}/api/... (อย่ารัน php artisan serve) เขียน feature test สำหรับแต่ละ endpoint",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một Laravel JSON API trong thư mục \"{{name}}\":",
@@ -1291,10 +1291,10 @@
         ],
         "th": [
           "สร้างเว็บแอป Symfony ใหม่ในโฟลเดอร์ \"{{name}}\":",
-          "1. composer create-project symfony/skeleton {{name}} แล้ว cd {{name}} && composer require webapp",
-          "2. ตั้งค่าใน .env.local ดังนี้: DATABASE_URL=\"{{db:mysql|postgresql}}://root:{{password}}@127.0.0.1:{{dbPort}}/{{db}}\" โดยให้ serverVersion ตรงกับเวอร์ชันของ {{dbName}} แล้วรัน php bin/console doctrine:database:create",
-          "3. ไม่ต้องรัน symfony serve: CAMPP ตรวจหา public/ โดยอัตโนมัติจึงเปิดเว็บไซต์ได้ที่ {{url}}",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "1. รัน composer create-project symfony/skeleton {{name}} แล้วรัน cd {{name}} && composer require webapp",
+          "2. ตั้งค่าในไฟล์ .env.local ดังนี้: DATABASE_URL=\"{{db:mysql|postgresql}}://root:{{password}}@127.0.0.1:{{dbPort}}/{{db}}\" โดยตั้งค่า serverVersion ให้ ตรงกับเวอร์ชันของ {{dbName}} แล้วรัน php bin/console doctrine:database:create",
+          "3. อย่ารัน symfony serve เพราะ CAMPP ตรวจหา public/ โดยอัตโนมัติ และให้บริการแอปที่ {{url}}",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng web Symfony mới trong thư mục \"{{name}}\":",
@@ -1426,9 +1426,9 @@
         "th": [
           "สร้างแอป CodeIgniter 4 ใหม่ในโฟลเดอร์ \"{{name}}\":",
           "1. composer create-project codeigniter4/appstarter {{name}}",
-          "2. คัดลอกไฟล์ env เป็น .env; ตั้งค่า CI_ENVIRONMENT = development, app.baseURL = '{{url}}/' และ database.default.* เป็น hostname 127.0.0.1, port {{dbPort}}, database {{db}}, username root, password {{password}}, DBDriver {{db:MySQLi|Postgre}} จากนั้นสร้างฐานข้อมูล \"{{db}}\"",
-          "3. ไม่ต้องรัน php spark serve: CAMPP ตรวจหา public/ โดยอัตโนมัติจึงเปิดเว็บไซต์ได้ที่ {{url}}",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. คัดลอกไฟล์ env เป็น .env แล้วตั้งค่า CI_ENVIRONMENT = development, app.baseURL = '{{url}}/' และกำหนดค่า database.default.* ดังนี้: hostname 127.0.0.1, port {{dbPort}}, database {{db}}, username root, password {{password}}, DBDriver {{db:MySQLi|Postgre}} จากนั้นสร้างฐานข้อมูล \"{{db}}\"",
+          "3. อย่ารัน php spark serve เพราะ CAMPP ตรวจหา public/ โดยอัตโนมัติ และให้บริการแอปที่ {{url}}",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng CodeIgniter 4 mới trong thư mục \"{{name}}\":",
@@ -1558,11 +1558,11 @@
           "4. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้าง Slim 4 API ในโฟลเดอร์ \"{{name}}\":",
+          "สร้าง API ด้วย Slim 4 ในโฟลเดอร์ \"{{name}}\":",
           "1. composer create-project slim/slim-skeleton {{name}}",
-          "2. ใช้ PDO เชื่อมต่อฐานข้อมูล \"{{db}}\" (หากยังไม่มี ให้สร้างก่อน) และเก็บค่าการเชื่อมต่อทั้งหมดไว้ในไฟล์ config เดียว",
-          "3. CAMPP ตรวจหา public/ โดยอัตโนมัติจึงเปิดเว็บไซต์ได้ที่ {{url}} ไม่ต้องเริ่มเซิร์ฟเวอร์เพิ่ม",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ใช้ PDO เชื่อมต่อกับฐานข้อมูล \"{{db}}\" (หากยังไม่มี ให้สร้างก่อน) และเก็บค่าการเชื่อมต่อทั้งหมดไว้ในไฟล์ตั้งค่าเพียงไฟล์เดียว",
+          "3. CAMPP ตรวจหา public/ โดยอัตโนมัติ และให้บริการแอปที่ {{url}} อย่าเปิดเซิร์ฟเวอร์อื่นเพิ่ม",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một Slim 4 API trong thư mục \"{{name}}\":",
@@ -1678,10 +1678,10 @@
           "Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้างเว็บ PHP ล้วน (ไม่ใช้ framework) ในโฟลเดอร์ \"{{name}}\" โดยมี index.php เป็น entry point",
-          "ใช้ prepared statement ของ PDO กับฐานข้อมูล \"{{db}}\" (หากยังไม่มี ให้สร้างก่อน) และ escape ข้อมูลทุกจุดก่อนแสดงผล",
-          "เปิดเว็บไซต์ผ่าน CAMPP ได้ที่ {{url}} ไม่ต้องเริ่มเซิร์ฟเวอร์เพิ่ม",
-          "จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "สร้างเว็บไซต์ด้วย PHP ล้วน (ไม่ใช้เฟรมเวิร์ก) ในโฟลเดอร์ \"{{name}}\" โดยให้ index.php เป็นจุดเริ่มต้นการทำงาน",
+          "ใช้ PDO กับ prepared statements เพื่อเข้าถึงฐานข้อมูล \"{{db}}\" (หากยังไม่มี ให้สร้างก่อน) และ escape ข้อมูลทั้งหมดก่อนแสดงผล",
+          "เปิดเว็บไซต์ผ่าน CAMPP ได้ที่ {{url}} อย่าเปิดเซิร์ฟเวอร์อื่นเพิ่ม",
+          "จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một website PHP thuần (không framework) trong thư mục \"{{name}}\" với điểm vào là index.php.",
@@ -1821,12 +1821,12 @@
           "5. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้างเว็บ Statamic ในโฟลเดอร์ \"{{name}}\":",
+          "สร้างเว็บไซต์ด้วย Statamic ในโฟลเดอร์ \"{{name}}\":",
           "1. composer create-project statamic/statamic {{name}}",
-          "2. cd {{name}} && php please make:user เพื่อสร้าง super user",
-          "3. โดยปกติ Statamic เก็บเนื้อหาเป็น flat file ให้ตั้งค่าฐานข้อมูล (DB_* ใน .env สำหรับฐานข้อมูล \"{{db}}\") เฉพาะเมื่อฉันขอเท่านั้น",
-          "4. CAMPP ตรวจหา public/ โดยอัตโนมัติ เปิดเว็บไซต์ได้ที่ {{url}} และแผงควบคุมที่ {{url}}/cp ไม่ต้องรัน php artisan serve",
-          "5. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. รัน cd {{name}} && php please make:user เพื่อสร้าง super user",
+          "3. ตามค่าเริ่มต้น Statamic จะเก็บเนื้อหาในรูปแบบไฟล์ธรรมดา ให้ตั้งค่าฐานข้อมูล (DB_* ในไฟล์ .env สำหรับฐานข้อมูล \"{{db}}\") เฉพาะเมื่อฉันขอเท่านั้น",
+          "4. CAMPP ตรวจหา public/ โดยอัตโนมัติ เปิดเว็บไซต์ได้ที่ {{url}} และเปิดแผงควบคุมได้ที่ {{url}}/cp อย่ารัน php artisan serve",
+          "5. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một website Statamic trong thư mục \"{{name}}\":",
@@ -1945,9 +1945,9 @@
         ],
         "th": [
           "ติดตั้ง WordPress ในโฟลเดอร์ \"{{name}}\":",
-          "1. ดาวน์โหลด https://wordpress.org/latest.zip แล้วแตกไฟล์ให้ index.php อยู่ที่ {{name}}/index.php",
-          "2. สร้างฐานข้อมูล \"{{db}}\" และเขียน wp-config.php สำหรับฐานข้อมูลนี้ (DB_HOST 127.0.0.1:{{dbPort}}, ชื่อผู้ใช้ root รหัสผ่าน {{password}}) โดยใช้ salt ชุดใหม่จาก https://api.wordpress.org/secret-key/1.1/salt/",
-          "3. แจ้งให้ฉันติดตั้งต่อจนเสร็จที่ {{url}} แล้วช่วยฉันทำสิ่งต่อไปนี้: {{describe}}"
+          "1. ดาวน์โหลด https://wordpress.org/latest.zip แล้วแตกไฟล์เพื่อให้ได้ไฟล์ {{name}}/index.php",
+          "2. สร้างฐานข้อมูล \"{{db}}\" แล้วเขียนไฟล์ wp-config.php ให้เชื่อมต่อกับฐานข้อมูลนี้ (DB_HOST 127.0.0.1:{{dbPort}}, ชื่อผู้ใช้ root รหัสผ่าน {{password}}) โดยใช้ salt ชุดใหม่จาก https://api.wordpress.org/secret-key/1.1/salt/",
+          "3. บอกให้ฉันดำเนินการติดตั้งให้เสร็จที่ {{url}} แล้วช่วยฉันทำสิ่งต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Cài đặt WordPress trong thư mục \"{{name}}\":",
@@ -2057,9 +2057,9 @@
           "3. O plugin deve: {{describe}}"
         ],
         "th": [
-          "สร้างปลั๊กอินสำหรับเว็บไซต์ WordPress เดิมในโฟลเดอร์ \"{{name}}\" (เปิดผ่าน CAMPP ได้ที่ {{url}}):",
-          "1. สร้างปลั๊กอินใน {{name}}/wp-content/plugins/<plugin-slug>/ พร้อม plugin header ที่ถูกต้อง ใช้ prefix เฉพาะของปลั๊กอินกับทุก function, class และ option ใส่ nonce และตรวจสอบสิทธิ์ในทุกฟอร์ม รวมทั้ง escape ข้อมูลก่อนแสดงผล",
-          "2. เมื่อปลั๊กอินพร้อมใช้งาน ให้แจ้งฉันเพื่อเปิดใช้งานที่ {{url}}/wp-admin/plugins.php",
+          "สร้างปลั๊กอินสำหรับเว็บไซต์ WordPress ที่มีอยู่แล้วในโฟลเดอร์ \"{{name}}\" (เปิดผ่าน CAMPP ได้ที่ {{url}}):",
+          "1. สร้างปลั๊กอินใน {{name}}/wp-content/plugins/<plugin-slug>/ พร้อม plugin header ที่ถูกต้อง ใช้คำนำหน้าที่ไม่ซ้ำกับปลั๊กอินอื่นสำหรับชื่อฟังก์ชัน คลาส และตัวเลือกทุกตัว ใส่ nonce และตรวจสอบสิทธิ์ของผู้ใช้ในทุกฟอร์ม รวมทั้ง escape ข้อมูลก่อนแสดงผล",
+          "2. เมื่อปลั๊กอินพร้อมแล้ว ให้บอกฉันว่าเปิดใช้งานได้ที่ {{url}}/wp-admin/plugins.php",
           "3. ให้ปลั๊กอินทำงานดังนี้: {{describe}}"
         ],
         "vi": [
@@ -2170,9 +2170,9 @@
           "3. O tema deve ter esta aparência: {{describe}}"
         ],
         "th": [
-          "สร้าง block theme สำหรับเว็บไซต์ WordPress เดิมในโฟลเดอร์ \"{{name}}\" (เปิดผ่าน CAMPP ได้ที่ {{url}}):",
-          "1. วางไว้ใน {{name}}/wp-content/themes/<theme-slug>/ พร้อม style.css, theme.json, templates/ และ parts/",
-          "2. เมื่อธีมพร้อมใช้งาน ให้แจ้งฉันเพื่อเปิดใช้งานที่ {{url}}/wp-admin/themes.php",
+          "สร้าง block theme สำหรับเว็บไซต์ WordPress ที่มีอยู่แล้วในโฟลเดอร์ \"{{name}}\" (เปิดผ่าน CAMPP ได้ที่ {{url}}):",
+          "1. สร้างธีมใน {{name}}/wp-content/themes/<theme-slug>/ พร้อม style.css, theme.json, templates/ และ parts/",
+          "2. เมื่อธีมพร้อมแล้ว ให้บอกฉันว่าเปิดใช้งานได้ที่ {{url}}/wp-admin/themes.php",
           "3. ออกแบบธีมให้มีลักษณะดังนี้: {{describe}}"
         ],
         "vi": [
@@ -2298,11 +2298,11 @@
           "4. Me passe o login de admin. Depois, configure a loja: {{describe}}"
         ],
         "th": [
-          "ติดตั้งร้านค้า WordPress + WooCommerce ในโฟลเดอร์ \"{{name}}\":",
-          "1. ดาวน์โหลด https://wordpress.org/latest.zip แล้วแตกไฟล์ให้ index.php อยู่ที่ {{name}}/index.php",
-          "2. สร้างฐานข้อมูล \"{{db}}\" และเขียน wp-config.php สำหรับฐานข้อมูลนี้ (DB_HOST 127.0.0.1:{{dbPort}}, ชื่อผู้ใช้ root รหัสผ่าน {{password}})",
-          "3. ดาวน์โหลด WP-CLI (https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar) แล้วรันด้วย php wp-cli.phar: core install โดยใช้ url {{url}} จากนั้น plugin install woocommerce --activate",
-          "4. แจ้งข้อมูลสำหรับเข้าสู่ระบบในฐานะผู้ดูแลร้าน แล้วตั้งค่าร้านค้าดังนี้: {{describe}}"
+          "ตั้งค่าร้านค้าด้วย WordPress + WooCommerce ในโฟลเดอร์ \"{{name}}\":",
+          "1. ดาวน์โหลด https://wordpress.org/latest.zip แล้วแตกไฟล์เพื่อให้ได้ไฟล์ {{name}}/index.php",
+          "2. สร้างฐานข้อมูล \"{{db}}\" แล้วเขียนไฟล์ wp-config.php ให้เชื่อมต่อกับฐานข้อมูลนี้ (DB_HOST 127.0.0.1:{{dbPort}}, ชื่อผู้ใช้ root รหัสผ่าน {{password}})",
+          "3. ดาวน์โหลด WP-CLI (https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar) แล้วใช้ php wp-cli.phar รันคำสั่ง core install โดยระบุ URL เป็น {{url}} จากนั้นรัน plugin install woocommerce --activate",
+          "4. แจ้งข้อมูลที่ใช้เข้าสู่ระบบด้วยบัญชีผู้ดูแลให้ฉันทราบ แล้วตั้งค่าร้านค้าดังนี้: {{describe}}"
         ],
         "vi": [
           "Thiết lập một cửa hàng WordPress + WooCommerce trong thư mục \"{{name}}\":",
@@ -2433,9 +2433,9 @@
         "th": [
           "สร้างแอป Next.js ใหม่ในโฟลเดอร์ \"{{name}}\":",
           "1. npx create-next-app@latest {{name}} --yes",
-          "2. ใช้ dev server ของแอป (cd {{name}} && npm run dev, http://localhost:3000) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
-          "3. หากต้องใช้ฐานข้อมูล ให้ใช้ {{dbName}} ข้างต้น (เช่น ใช้ Prisma กับฐานข้อมูล \"{{db}}\")",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ใช้เซิร์ฟเวอร์สำหรับพัฒนาที่มากับแอป (cd {{name}} && npm run dev, http://localhost:3000) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
+          "3. หากแอปต้องใช้ฐานข้อมูล ให้เชื่อมต่อกับ {{dbName}} ที่ระบุไว้ข้างต้น (เช่น ใช้ Prisma กับฐานข้อมูล \"{{db}}\")",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Next.js mới trong thư mục \"{{name}}\":",
@@ -2566,9 +2566,9 @@
         "th": [
           "สร้างแอป Nuxt ใหม่ในโฟลเดอร์ \"{{name}}\":",
           "1. npm create nuxt@latest {{name}}",
-          "2. ใช้ dev server ของแอป (cd {{name}} && npm run dev, http://localhost:3000) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
-          "3. หากต้องใช้ฐานข้อมูล ให้ใช้ {{dbName}} ข้างต้น (ฐานข้อมูล \"{{db}}\") จาก server route",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ใช้เซิร์ฟเวอร์สำหรับพัฒนาที่มากับแอป (cd {{name}} && npm run dev, http://localhost:3000) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
+          "3. หากแอปต้องใช้ฐานข้อมูล ให้เชื่อมต่อกับ {{dbName}} ที่ระบุไว้ข้างต้น (ฐานข้อมูล \"{{db}}\") จากโค้ดในเส้นทางฝั่งเซิร์ฟเวอร์",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Nuxt mới trong thư mục \"{{name}}\":",
@@ -2682,9 +2682,9 @@
         ],
         "th": [
           "สร้างแอป React + TypeScript ด้วย Vite ในโฟลเดอร์ \"{{name}}\":",
-          "1. npm create vite@latest {{name}} -- --template react-ts แล้ว cd {{name}} && npm install",
-          "2. พัฒนาด้วย npm run dev (http://localhost:5173) หากต้องใช้ backend ให้แยก PHP API ไว้อีกโฟลเดอร์ เปิดผ่าน CAMPP ได้ที่ http://<folder>.localhost:{{webPort}} และเปิด CORS ให้ localhost:5173",
-          "3. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "1. รัน npm create vite@latest {{name}} -- --template react-ts แล้วรัน cd {{name}} && npm install",
+          "2. ระหว่างพัฒนา ให้รัน npm run dev (http://localhost:5173) หากแอปต้องมีระบบฝั่งเซิร์ฟเวอร์ ให้สร้างโฟลเดอร์แยกสำหรับ API ที่เขียนด้วย PHP เพื่อให้เรียกใช้ API ผ่าน CAMPP ได้ที่ http://<folder>.localhost:{{webPort}} และเปิดใช้ CORS สำหรับ localhost:5173",
+          "3. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng React + TypeScript với Vite trong thư mục \"{{name}}\":",
@@ -2795,9 +2795,9 @@
         ],
         "th": [
           "สร้างแอป Vue 3 + TypeScript ด้วย Vite ในโฟลเดอร์ \"{{name}}\":",
-          "1. npm create vite@latest {{name}} -- --template vue-ts แล้ว cd {{name}} && npm install",
-          "2. พัฒนาด้วย npm run dev (http://localhost:5173) หากต้องใช้ backend ให้แยก PHP API ไว้อีกโฟลเดอร์ เปิดผ่าน CAMPP ได้ที่ http://<folder>.localhost:{{webPort}} และเปิด CORS ให้ localhost:5173",
-          "3. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "1. รัน npm create vite@latest {{name}} -- --template vue-ts แล้วรัน cd {{name}} && npm install",
+          "2. ระหว่างพัฒนา ให้รัน npm run dev (http://localhost:5173) หากแอปต้องมีระบบฝั่งเซิร์ฟเวอร์ ให้สร้างโฟลเดอร์แยกสำหรับ API ที่เขียนด้วย PHP เพื่อให้เรียกใช้ API ผ่าน CAMPP ได้ที่ http://<folder>.localhost:{{webPort}} และเปิดใช้ CORS สำหรับ localhost:5173",
+          "3. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Vue 3 + TypeScript với Vite trong thư mục \"{{name}}\":",
@@ -2923,11 +2923,11 @@
           "4. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้าง Node.js Express API ในโฟลเดอร์ \"{{name}}\":",
+          "สร้าง API ด้วย Express บน Node.js ในโฟลเดอร์ \"{{name}}\":",
           "1. mkdir {{name}} && cd {{name}} && npm init -y && npm install express {{db:mysql2|pg}}",
-          "2. เชื่อมต่อ {{dbName}} ข้างต้น (ฐานข้อมูล \"{{db}}\" หากยังไม่มี ให้สร้างก่อน) ด้วย pool ของ {{db:mysql2|pg}} และอ่านการตั้งค่าจากไฟล์ .env ที่อยู่ใน .gitignore",
-          "3. รันด้วย node --watch บนพอร์ต 3001 (เว็บเซิร์ฟเวอร์ของ CAMPP ไม่รองรับการรันแอป Node)",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ใช้ connection pool ของ {{db:mysql2|pg}} เชื่อมต่อกับ {{dbName}} ที่ระบุไว้ข้างต้น โดยใช้ฐานข้อมูล \"{{db}}\" (หากยังไม่มี ให้สร้างก่อน) และอ่านการตั้งค่าจากไฟล์ .env ที่ระบุไว้ใน .gitignore",
+          "3. รันด้วย node --watch บนพอร์ต 3001 (เว็บเซิร์ฟเวอร์ของ CAMPP ไม่ให้บริการแอป Node.js)",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một Node.js Express API trong thư mục \"{{name}}\":",
@@ -3057,10 +3057,10 @@
         ],
         "th": [
           "สร้างแอป SvelteKit (TypeScript) ในโฟลเดอร์ \"{{name}}\":",
-          "1. npx sv create {{name}} แล้ว cd {{name}} && npm install",
-          "2. ใช้ dev server ของแอป (npm run dev, http://localhost:5173) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
-          "3. หากต้องใช้ฐานข้อมูล ให้ใช้ {{dbName}} ข้างต้น (ฐานข้อมูล \"{{db}}\" เช่น ใช้ Drizzle: npx sv add drizzle)",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "1. รัน npx sv create {{name}} แล้วรัน cd {{name}} && npm install",
+          "2. ใช้เซิร์ฟเวอร์สำหรับพัฒนาที่มากับแอป (npm run dev, http://localhost:5173) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
+          "3. หากแอปต้องใช้ฐานข้อมูล ให้เชื่อมต่อกับ {{dbName}} ที่ระบุไว้ข้างต้น (ฐานข้อมูล \"{{db}}\" เช่น ใช้ Drizzle: npx sv add drizzle)",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng SvelteKit (TypeScript) trong thư mục \"{{name}}\":",
@@ -3186,11 +3186,11 @@
           "4. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้างเว็บ Astro ในโฟลเดอร์ \"{{name}}\":",
+          "สร้างเว็บไซต์ด้วย Astro ในโฟลเดอร์ \"{{name}}\":",
           "1. npm create astro@latest {{name}}",
-          "2. ใช้ dev server ของแอป (cd {{name}} && npm run dev, http://localhost:4321) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
-          "3. เน้นสร้างหน้าเว็บแบบ static และใช้ content collection แบบ Markdown/MDX เชื่อมต่อ framework (React, Vue, Svelte) เฉพาะหน้าที่ต้องโต้ตอบกับผู้ใช้",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ใช้เซิร์ฟเวอร์สำหรับพัฒนาที่มากับแอป (cd {{name}} && npm run dev, http://localhost:4321) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
+          "3. เลือกใช้หน้าเว็บแบบสแตติกและชุดเนื้อหา Markdown/MDX เป็นหลัก เพิ่มการรองรับเฟรมเวิร์ก (React, Vue, Svelte) เฉพาะเมื่อหน้าเว็บต้องมีส่วนที่โต้ตอบกับผู้ใช้",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một website Astro trong thư mục \"{{name}}\":",
@@ -3321,9 +3321,9 @@
         "th": [
           "สร้างแอป React Router แบบ full-stack ในโฟลเดอร์ \"{{name}}\":",
           "1. npx create-react-router@latest {{name}}",
-          "2. ใช้ dev server ของแอป (cd {{name}} && npm run dev, http://localhost:5173) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
-          "3. โหลดข้อมูลใน loader และเขียนข้อมูลใน action หากต้องใช้ฐานข้อมูล ให้ใช้ {{dbName}} ข้างต้น (ฐานข้อมูล \"{{db}}\" เช่น ใช้ Drizzle หรือ Prisma)",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ใช้เซิร์ฟเวอร์สำหรับพัฒนาที่มากับแอป (cd {{name}} && npm run dev, http://localhost:5173) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
+          "3. ใช้ loader โหลดข้อมูลและใช้ action เขียนข้อมูล หากแอปต้องใช้ฐานข้อมูล ให้เชื่อมต่อกับ {{dbName}} ที่ระบุไว้ข้างต้น (ฐานข้อมูล \"{{db}}\" เช่น ใช้ Drizzle หรือ Prisma)",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng React Router full-stack trong thư mục \"{{name}}\":",
@@ -3451,9 +3451,9 @@
         "th": [
           "สร้างแอป Angular ในโฟลเดอร์ \"{{name}}\":",
           "1. npx @angular/cli@latest new {{name}} (standalone components, routing, SCSS)",
-          "2. ใช้ dev server ของแอป (cd {{name}} && npm start, http://localhost:4200) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
-          "3. หากต้องใช้ backend ให้แยก PHP หรือ Laravel API ไว้อีกโฟลเดอร์ เปิดผ่าน CAMPP ได้ที่ http://<folder>.localhost:{{webPort}} และเปิด CORS ให้ localhost:4200",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ใช้เซิร์ฟเวอร์สำหรับพัฒนาที่มากับแอป (cd {{name}} && npm start, http://localhost:4200) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
+          "3. หากแอปต้องมีระบบฝั่งเซิร์ฟเวอร์ ให้สร้างโฟลเดอร์แยกสำหรับ API ที่เขียนด้วย PHP หรือ Laravel เพื่อให้เรียกใช้ API ผ่าน CAMPP ได้ที่ http://<folder>.localhost:{{webPort}} และเปิดใช้ CORS สำหรับ localhost:4200",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Angular trong thư mục \"{{name}}\":",
@@ -3566,10 +3566,10 @@
           "3. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้างแอป single-page แบบ Svelte + TypeScript ด้วย Vite ในโฟลเดอร์ \"{{name}}\":",
-          "1. npm create vite@latest {{name}} -- --template svelte-ts แล้ว cd {{name}} && npm install",
-          "2. พัฒนาด้วย npm run dev (http://localhost:5173) หากต้องใช้ backend ให้แยก PHP API ไว้อีกโฟลเดอร์ เปิดผ่าน CAMPP ได้ที่ http://<folder>.localhost:{{webPort}} และเปิด CORS ให้ localhost:5173",
-          "3. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "สร้างแอปแบบหน้าเดียวโดยใช้ Svelte + TypeScript ด้วย Vite ในโฟลเดอร์ \"{{name}}\":",
+          "1. รัน npm create vite@latest {{name}} -- --template svelte-ts แล้วรัน cd {{name}} && npm install",
+          "2. ระหว่างพัฒนา ให้รัน npm run dev (http://localhost:5173) หากแอปต้องมีระบบฝั่งเซิร์ฟเวอร์ ให้สร้างโฟลเดอร์แยกสำหรับ API ที่เขียนด้วย PHP เพื่อให้เรียกใช้ API ผ่าน CAMPP ได้ที่ http://<folder>.localhost:{{webPort}} และเปิดใช้ CORS สำหรับ localhost:5173",
+          "3. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng single-page Svelte + TypeScript với Vite trong thư mục \"{{name}}\":",
@@ -3695,11 +3695,11 @@
           "4. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้าง NestJS API ในโฟลเดอร์ \"{{name}}\":",
+          "สร้าง API ด้วย NestJS ในโฟลเดอร์ \"{{name}}\":",
           "1. npx @nestjs/cli@latest new {{name}} --package-manager npm",
-          "2. ใช้ {{dbName}} ข้างต้น (ฐานข้อมูล \"{{db}}\" หากยังไม่มี ให้สร้างก่อน) ผ่าน TypeORM หรือ Prisma และเก็บข้อมูลสำหรับเข้าสู่ระบบ ไว้ในไฟล์ .env ที่อยู่ใน .gitignore",
-          "3. รันด้วย npm run start:dev บนพอร์ต 3001 (เว็บเซิร์ฟเวอร์ของ CAMPP ไม่รองรับการรันแอป Node) ตรวจสอบ input ด้วย DTO และ class-validator",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ใช้ TypeORM หรือ Prisma เชื่อมต่อกับ {{dbName}} ที่ระบุไว้ข้างต้น โดยใช้ฐานข้อมูล \"{{db}}\" (หากยังไม่มี ให้สร้างก่อน) เก็บข้อมูลรับรองการเชื่อมต่อไว้ในไฟล์ .env ที่ระบุไว้ใน .gitignore",
+          "3. รันด้วย npm run start:dev บนพอร์ต 3001 (เว็บเซิร์ฟเวอร์ของ CAMPP ไม่ให้บริการแอป Node.js) ตรวจสอบความถูกต้องของข้อมูลที่รับเข้า ด้วย DTO และ class-validator",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một NestJS API trong thư mục \"{{name}}\":",
@@ -3829,10 +3829,10 @@
         ],
         "th": [
           "สร้างแอป AdonisJS ในโฟลเดอร์ \"{{name}}\":",
-          "1. npm init adonisjs@latest {{name}} โดยเลือก {{dbName}} เป็นฐานข้อมูล",
-          "2. ตั้งค่าใน .env ดังนี้: DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_USER=root, DB_PASSWORD={{password}}, DB_DATABASE={{db}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน node ace migration:run",
-          "3. รันด้วย node ace serve --hmr (http://localhost:3333) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "1. รัน npm init adonisjs@latest {{name}} โดยเลือก {{dbName}} เป็นฐานข้อมูล",
+          "2. ตั้งค่าในไฟล์ .env ดังนี้: DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_USER=root, DB_PASSWORD={{password}}, DB_DATABASE={{db}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน node ace migration:run",
+          "3. รันแอปด้วย node ace serve --hmr (http://localhost:3333) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng AdonisJS trong thư mục \"{{name}}\":",
@@ -3961,11 +3961,11 @@
           "4. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้าง Node.js Fastify API (TypeScript) ในโฟลเดอร์ \"{{name}}\":",
+          "สร้าง API ด้วย Fastify บน Node.js (TypeScript) ในโฟลเดอร์ \"{{name}}\":",
           "1. mkdir {{name}} && cd {{name}} && npm init -y && npm install fastify {{db:mysql2|pg}}",
-          "2. เชื่อมต่อ {{dbName}} ข้างต้น (ฐานข้อมูล \"{{db}}\" หากยังไม่มี ให้สร้างก่อน) ด้วย pool ของ {{db:mysql2|pg}}; ตรวจสอบข้อมูลทุก route ด้วย JSON schema; เก็บการตั้งค่าไว้ในไฟล์ .env ที่อยู่ใน .gitignore",
-          "3. รันบนพอร์ต 3001 (เว็บเซิร์ฟเวอร์ของ CAMPP ไม่รองรับการรันแอป Node)",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. ใช้ connection pool ของ {{db:mysql2|pg}} เชื่อมต่อกับ {{dbName}} ที่ระบุไว้ข้างต้น โดยใช้ฐานข้อมูล \"{{db}}\" (หากยังไม่มี ให้สร้างก่อน) ตรวจสอบข้อมูลของทุกเส้นทางด้วย JSON schema และเก็บการตั้งค่าไว้ในไฟล์ .env ที่ระบุไว้ใน .gitignore",
+          "3. รันบนพอร์ต 3001 (เว็บเซิร์ฟเวอร์ของ CAMPP ไม่ให้บริการแอป Node.js)",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một Node.js Fastify API (TypeScript) trong thư mục \"{{name}}\":",
@@ -4094,11 +4094,11 @@
           "4. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้าง Hono API ในโฟลเดอร์ \"{{name}}\":",
-          "1. npm create hono@latest {{name}} โดยเลือก template nodejs แล้ว cd {{name}} && npm install",
-          "2. รันด้วย npm run dev บนพอร์ต 3001 (เว็บเซิร์ฟเวอร์ของ CAMPP ไม่รองรับการรันแอป Node)",
-          "3. หากต้องใช้ฐานข้อมูล ให้ใช้ {{dbName}} ข้างต้น (ฐานข้อมูล \"{{db}}\" ผ่าน {{db:mysql2|pg}} หรือ Drizzle)",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "สร้าง API ด้วย Hono ในโฟลเดอร์ \"{{name}}\":",
+          "1. รัน npm create hono@latest {{name}} โดยเลือก เทมเพลต nodejs แล้วรัน cd {{name}} && npm install",
+          "2. รันด้วย npm run dev บนพอร์ต 3001 (เว็บเซิร์ฟเวอร์ของ CAMPP ไม่ให้บริการแอป Node.js)",
+          "3. หากแอปต้องใช้ฐานข้อมูล ให้เชื่อมต่อกับ {{dbName}} ที่ระบุไว้ข้างต้น (ฐานข้อมูล \"{{db}}\" ผ่าน {{db:mysql2|pg}} หรือ Drizzle)",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một Hono API trong thư mục \"{{name}}\":",
@@ -4215,9 +4215,9 @@
         ],
         "th": [
           "สร้าง headless CMS ด้วย Strapi ในโฟลเดอร์ \"{{name}}\":",
-          "1. สร้างฐานข้อมูล \"{{db}}\" แล้วรัน npx create-strapi@latest {{name}} โดยตั้งค่าให้ใช้ {{dbName}} ข้างต้น (client {{db:mysql|postgres}}, host 127.0.0.1, port {{dbPort}}, database {{db}}, ชื่อผู้ใช้ root รหัสผ่าน {{password}}) ข้ามขั้นตอนเข้าสู่ระบบ Strapi Cloud",
-          "2. รันด้วย npm run develop (หน้า admin อยู่ที่ http://localhost:1337/admin) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
-          "3. จากนั้นออกแบบ content model: {{describe}}"
+          "1. สร้างฐานข้อมูล \"{{db}}\" แล้วรัน npx create-strapi@latest {{name}} โดยกำหนดให้ใช้ {{dbName}} ที่ระบุไว้ข้างต้น (client {{db:mysql|postgres}}, host 127.0.0.1, port {{dbPort}}, database {{db}}, ชื่อผู้ใช้ root รหัสผ่าน {{password}}) ให้ข้ามขั้นตอนการเข้าสู่ระบบ Strapi Cloud",
+          "2. รันแอปด้วย npm run develop (หน้าผู้ดูแลระบบ อยู่ที่ http://localhost:1337/admin) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
+          "3. จากนั้นออกแบบโครงสร้างเนื้อหาดังนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một headless CMS Strapi trong thư mục \"{{name}}\":",
@@ -4344,10 +4344,10 @@
         ],
         "th": [
           "สร้างแอป Payload CMS ในโฟลเดอร์ \"{{name}}\":",
-          "1. npx create-payload-app@latest {{name}} โดยเลือก template blank และ adapter ของ PostgreSQL",
-          "2. ตั้งค่า DATABASE_URI=postgres://root:{{password}}@127.0.0.1:{{dbPort}}/{{db}} ใน .env และสร้างฐานข้อมูล \"{{db}}\" ต้องเปิด PostgreSQL ใน CAMPP ไว้ด้วย",
-          "3. รันด้วย npm run dev (หน้า admin อยู่ที่ http://localhost:3000/admin) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
-          "4. จากนั้นออกแบบ content model: {{describe}}"
+          "1. รัน npx create-payload-app@latest {{name}} โดยเลือก เทมเพลต blank และ อะแดปเตอร์สำหรับ PostgreSQL",
+          "2. ตั้งค่า DATABASE_URI=postgres://root:{{password}}@127.0.0.1:{{dbPort}}/{{db}} ในไฟล์ .env แล้วสร้างฐานข้อมูล \"{{db}}\" โดย PostgreSQL ต้องกำลังทำงานอยู่ใน CAMPP",
+          "3. รันแอปด้วย npm run dev (หน้าผู้ดูแลระบบ อยู่ที่ http://localhost:3000/admin) โดยไม่ผ่านเว็บเซิร์ฟเวอร์ของ CAMPP",
+          "4. จากนั้นออกแบบโครงสร้างเนื้อหาดังนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng Payload CMS trong thư mục \"{{name}}\":",
@@ -4465,10 +4465,10 @@
           "3. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้างแอปโดยแยกเป็นสองส่วน ได้แก่ Laravel API ใน \"{{name}}-api\" และ frontend Next.js ใน \"{{name}}-web\":",
-          "1. composer create-project laravel/laravel {{name}}-api แล้วรัน php artisan install:api จากนั้นตั้งค่าใน .env ของโปรเจกต์ API ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate เรียกใช้ผ่าน CAMPP ได้ที่ http://{{name}}-api.localhost:{{webPort}}",
-          "2. npx create-next-app@latest {{name}}-web --yes; รันด้วย npm run dev ที่ http://localhost:3000 เรียก API ผ่าน NEXT_PUBLIC_API_URL=http://{{name}}-api.localhost:{{webPort}}/api แล้วตั้งค่า CORS ของ Laravel ให้อนุญาต origin ของ frontend",
-          "3. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "สร้างแอปที่มีสองส่วน ได้แก่ API ที่พัฒนาด้วย Laravel ใน \"{{name}}-api\" และ ส่วนหน้าที่พัฒนาด้วย Next.js ใน \"{{name}}-web\":",
+          "1. รัน composer create-project laravel/laravel {{name}}-api แล้วรัน php artisan install:api ตั้งค่าในไฟล์ .env ของโปรเจกต์ API ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate เรียกใช้ API ผ่าน CAMPP ได้ที่ http://{{name}}-api.localhost:{{webPort}}",
+          "2. รัน npx create-next-app@latest {{name}}-web --yes แล้วรันแอปด้วย npm run dev ที่ http://localhost:3000 เรียก API ผ่าน NEXT_PUBLIC_API_URL=http://{{name}}-api.localhost:{{webPort}}/api แล้วตั้งค่า CORS ของ Laravel ให้อนุญาต origin ของส่วนหน้า",
+          "3. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng gồm hai phần: Laravel API trong \"{{name}}-api\" và frontend Next.js trong \"{{name}}-web\":",
@@ -4583,10 +4583,10 @@
           "3. Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้างแอปโดยแยกเป็นสองส่วน ได้แก่ Laravel API ใน \"{{name}}-api\" และ frontend Vue + Vite ใน \"{{name}}-web\":",
-          "1. composer create-project laravel/laravel {{name}}-api แล้วรัน php artisan install:api จากนั้นตั้งค่าใน .env ของโปรเจกต์ API ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate เรียกใช้ผ่าน CAMPP ได้ที่ http://{{name}}-api.localhost:{{webPort}}",
-          "2. npm create vite@latest {{name}}-web -- --template vue-ts; รันด้วย npm run dev ที่ http://localhost:5173 เรียก API ที่ http://{{name}}-api.localhost:{{webPort}}/api แล้วตั้งค่า CORS ของ Laravel ให้อนุญาต origin ของ frontend",
-          "3. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "สร้างแอปที่มีสองส่วน ได้แก่ API ที่พัฒนาด้วย Laravel ใน \"{{name}}-api\" และ ส่วนหน้าที่พัฒนาด้วย Vue + Vite ใน \"{{name}}-web\":",
+          "1. รัน composer create-project laravel/laravel {{name}}-api แล้วรัน php artisan install:api ตั้งค่าในไฟล์ .env ของโปรเจกต์ API ดังนี้: DB_CONNECTION={{db:mysql|pgsql}}, DB_HOST=127.0.0.1, DB_PORT={{dbPort}}, DB_DATABASE={{db}}, DB_USERNAME=root, DB_PASSWORD={{password}} จากนั้นสร้างฐานข้อมูล \"{{db}}\" แล้วรัน php artisan migrate เรียกใช้ API ผ่าน CAMPP ได้ที่ http://{{name}}-api.localhost:{{webPort}}",
+          "2. รัน npm create vite@latest {{name}}-web -- --template vue-ts แล้วรันแอปด้วย npm run dev ที่ http://localhost:5173 เรียก API ที่ http://{{name}}-api.localhost:{{webPort}}/api แล้วตั้งค่า CORS ของ Laravel ให้อนุญาต origin ของส่วนหน้า",
+          "3. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng gồm hai phần: Laravel API trong \"{{name}}-api\" và frontend Vue + Vite trong \"{{name}}-web\":",
@@ -4681,9 +4681,9 @@
           "Depois, desenvolva: {{describe}}"
         ],
         "th": [
-          "สร้างเว็บไซต์แบบ static ในโฟลเดอร์ \"{{name}}\" ให้มี index.html, css/ และ js/ ใช้เฉพาะ HTML, CSS และ JavaScript สมัยใหม่ โดยไม่ใช้ framework และไม่ต้องมีขั้นตอน build",
-          "เปิดเว็บไซต์ผ่าน CAMPP ได้ที่ {{url}} ไม่ต้องเริ่มเซิร์ฟเวอร์เพิ่ม ออกแบบให้รองรับทุกขนาดหน้าจอและทุกคนเข้าถึงได้ (semantic HTML, alt text, keyboard focus)",
-          "จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "สร้างเว็บไซต์แบบสแตติก ในโฟลเดอร์ \"{{name}}\" โดยมี index.html, css/ และ js/ ใช้เฉพาะ HTML, CSS และ JavaScript แบบสมัยใหม่ โดยไม่ใช้ เฟรมเวิร์ก และไม่ต้องมีขั้นตอน build",
+          "เปิดเว็บไซต์ผ่าน CAMPP ได้ที่ {{url}} อย่าเปิดเซิร์ฟเวอร์อื่นเพิ่ม ออกแบบเว็บไซต์ให้ปรับตามขนาดหน้าจอและให้ทุกคนเข้าถึงได้ (semantic HTML, alt text, keyboard focus)",
+          "จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một website tĩnh trong thư mục \"{{name}}\" với index.html, css/ và js/: không bước build, không framework, chỉ HTML, CSS và JavaScript hiện đại thuần.",
@@ -4792,8 +4792,8 @@
         "th": [
           "สร้างแอปเดสก์ท็อปด้วย Electron ในโฟลเดอร์ \"{{name}}\":",
           "1. npx create-electron-app@latest {{name}} --template=vite-typescript",
-          "2. รันด้วย npm start เปิด contextIsolation ไว้เสมอ และใช้ preload script ให้ renderer เข้าถึงเฉพาะสิ่งที่จำเป็น",
-          "3. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. รันแอปด้วย npm start โดยเปิดใช้ contextIsolation ไว้เสมอ และใช้สคริปต์ preload เพื่อให้ renderer เข้าถึงเฉพาะสิ่งที่จำเป็น",
+          "3. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng desktop Electron trong thư mục \"{{name}}\":",
@@ -4918,9 +4918,9 @@
         "th": [
           "สร้างแอป React Native ด้วย Expo ในโฟลเดอร์ \"{{name}}\":",
           "1. npx create-expo-app@latest {{name}}",
-          "2. รันด้วย npx expo start แล้วเปิดใน Expo Go บนมือถือของฉัน",
-          "3. หากต้องใช้ backend ให้สร้างโฟลเดอร์สำหรับ API ที่เขียนด้วย PHP หรือ Laravel และเปิดผ่าน CAMPP เนื่องจากมือถือเข้าถึง localhost ของเครื่องนี้ไม่ได้ ให้ใช้ LAN IP address ของเครื่องนี้กับพอร์ต {{webPort}} และเตือนฉันให้เปิดให้อุปกรณ์อื่นเข้าถึง CAMPP ได้ในเมนู “ตั้งค่า > เครือข่าย” (Settings > Network)",
-          "4. จากนั้นพัฒนาแอปตามรายละเอียดนี้: {{describe}}"
+          "2. รันแอปด้วย npx expo start แล้วเปิดแอปใน Expo Go บนมือถือของฉัน",
+          "3. หากแอปต้องมีระบบฝั่งเซิร์ฟเวอร์ ให้สร้างโฟลเดอร์สำหรับ API ที่เขียนด้วย PHP หรือ Laravel เพื่อให้เรียกใช้ API ผ่าน CAMPP ได้ เนื่องจากมือถือเข้าถึง localhost ของเครื่องนี้ไม่ได้ ให้ใช้ที่อยู่ IP ของคอมพิวเตอร์เครื่องนี้ในเครือข่าย LAN และพอร์ต {{webPort}} และเตือนฉันให้ตั้งค่า CAMPP ที่เมนู Settings > Network เพื่อให้อุปกรณ์อื่นเข้าถึงได้",
+          "4. จากนั้นพัฒนาแอปตามรายละเอียดต่อไปนี้: {{describe}}"
         ],
         "vi": [
           "Tạo một ứng dụng React Native với Expo trong thư mục \"{{name}}\":",
@@ -5018,8 +5018,8 @@
           "A extensão deve: {{describe}}"
         ],
         "th": [
-          "สร้างส่วนขยาย Chrome (Manifest V3) ในโฟลเดอร์ \"{{name}}\" ให้มี manifest.json, service worker และ popup ที่เขียนด้วย HTML/CSS/JavaScript ล้วน ขอสิทธิ์เท่าที่จำเป็นเท่านั้น",
-          "อธิบายวิธีโหลดส่วนขยายแบบ unpacked ที่ chrome://extensions",
+          "สร้างส่วนขยาย Chrome (Manifest V3) ในโฟลเดอร์ \"{{name}}\" โดยมี manifest.json, service worker และ ป๊อปอัป ที่เขียนด้วย HTML/CSS/JavaScript ล้วน ขอสิทธิ์ให้น้อยที่สุดเท่าที่จำเป็น",
+          "อธิบายวิธีโหลดส่วนขยายแบบไม่แพ็กจากหน้า chrome://extensions",
           "ให้ส่วนขยายทำงานดังนี้: {{describe}}"
         ],
         "vi": [

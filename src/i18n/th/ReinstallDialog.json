@@ -5,7 +5,7 @@
   "Downloading {component}": "กำลังดาวน์โหลด {component}",
   "Extracting {component}": "กำลังแตกไฟล์ {component}",
   "Setting up components…": "กำลังตั้งค่าส่วนประกอบ…",
-  "Finishing…": "กำลังดำเนินการขั้นสุดท้าย…",
+  "Finishing…": "กำลังดำเนินการขั้นตอนสุดท้าย…",
   "Reinstall": "ติดตั้งใหม่",
   "Reinstall {name}": "ติดตั้ง {name} ใหม่",
   "Installed:": "ติดตั้งแล้ว:",
