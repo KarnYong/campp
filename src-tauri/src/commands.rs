@@ -34,6 +34,10 @@ pub async fn open_folder(path: String) -> Result<(), String> {
 
     let settings = crate::config::AppSettings::load();
     allowed_dirs.push(std::path::PathBuf::from(&settings.project_root));
+    // The CAMPP base folder (install folder on Windows): projects, logs, config.
+    if let Ok(base) = crate::runtime::locator::base_dir() {
+        allowed_dirs.push(base);
+    }
 
     match crate::runtime::locator::home_override() {
         Some(home) => allowed_dirs.push(home),

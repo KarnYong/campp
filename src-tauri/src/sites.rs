@@ -89,7 +89,8 @@ pub fn classify(entries: &[Entry], case_sensitive_fs: bool, web_port: u16) -> Ve
 /// symlinks/junctions to folders count as folders. A missing folder = no sites.
 pub fn list_sites() -> Result<SitesResponse, String> {
     let settings = crate::config::AppSettings::load();
-    let dir = std::path::PathBuf::from(&settings.project_root);
+    // Same folder Caddy serves (next to CAMPP.exe on Windows), not settings.project_root.
+    let dir = crate::runtime::locator::get_app_data_paths()?.projects_dir;
     let mut entries = Vec::new();
     if dir.is_dir() {
         let read = std::fs::read_dir(&dir)
@@ -117,6 +118,14 @@ pub fn list_sites() -> Result<SitesResponse, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // Regression (0.7.0, Windows): Sites listed %LOCALAPPDATA%\campp\projects while
+    // Caddy served <install folder>\projects. Both must be the same folder.
+    #[test]
+    fn sites_folder_is_the_served_projects_folder() {
+        let served = crate::runtime::locator::get_app_data_paths().unwrap().projects_dir;
+        assert_eq!(list_sites().unwrap().projects_dir, served.to_string_lossy());
+    }
 
     fn entry(name: &str) -> Entry {
         Entry { name: name.into(), has_public_index: false, has_index: true }
