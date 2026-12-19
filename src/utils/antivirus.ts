@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { t } from "../i18n";
 
 /**
  * Heads-up shown before installing ngrok on Windows. ngrok is a legitimate
@@ -6,12 +7,13 @@ import { invoke } from "@tauri-apps/api/core";
  * software" (a false positive, os error 225), which makes the install fail.
  * Telling the user up front avoids a confusing mid-install failure.
  */
-export const NGROK_ANTIVIRUS_NOTICE =
+export const NGROK_ANTIVIRUS_NOTICE = t(
   "Heads up: ngrok is sometimes blocked by Windows Defender (flagged as " +
   "'potentially unwanted software' — a false positive). If the install fails " +
   "with a virus or permission error, temporarily disable real-time protection " +
   "in Windows Security, or add a Defender exclusion for the CAMPP folders, " +
-  "then retry.";
+  "then retry."
+);
 
 /**
  * Heuristic to detect errors caused by antivirus (almost always Windows

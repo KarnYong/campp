@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import { Icon } from "./icons";
+import { t } from "../i18n";
 import { applyTheme, themeLabel, type ThemeMode } from "../utils/theme";
 
 const MODES: { mode: ThemeMode; icon: "monitor" | "sun" | "moon" }[] = [
@@ -26,7 +27,7 @@ export function ThemeSwitch() {
   };
 
   return (
-    <div className="seg seg--block" role="group" aria-label="Theme">
+    <div className="seg seg--block" role="group" aria-label={t("Theme")}>
       {MODES.map(({ mode, icon }) => (
         <button
           key={mode}

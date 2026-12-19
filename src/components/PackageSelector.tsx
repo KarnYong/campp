@@ -5,6 +5,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { PackagesConfig, PackageSelection, PhpPackage, MySQLPackage, PhpMyAdminPackage, DbEngine, getDatabaseDisplayName, dbKeyFor } from "../types/services";
 import { detectPlatform } from "../utils/platform";
 import { LOGOS } from "../assets/logos";
+import { t } from "../i18n";
 
 interface PackageSelectorProps {
   onSelectionChange: (selection: PackageSelection) => void;
@@ -32,6 +33,7 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
       adminer: "adminer-5.1",
       ngrok: "ngrok-3",
       composer: "composer-2",
+      node: "node-26",
       db_engine: "mysql",
     }
   );
@@ -98,7 +100,7 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
   if (loading) {
     return (
       <div className="wiz-loading">
-        <span className="spinner" /> Loading available packages...
+        <span className="spinner" /> {t("Loading available packages...")}
       </div>
     );
   }
@@ -106,7 +108,7 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
   if (!packages) {
     return (
       <div className="error-box error-box-text">
-        Failed to load available packages
+        {t("Failed to load available packages")}
       </div>
     );
   }
@@ -133,13 +135,13 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
     onChange?: (v: string) => void;
     password?: { value: string; onChange?: (v: string) => void };
   }[] = [
-    { key: "caddy", name: "Caddy", tag: "Web server", required: true },
+    { key: "caddy", name: "Caddy", tag: t("Web server"), required: true },
     { key: "php", name: "PHP", tag: "PHP-FPM", required: true, options: packages.php as PhpPackage[], value: selection.php, onChange: handlePhpChange },
     isWindows
       ? {
           key: dbKey,
           name: dbName,
-          tag: "Database",
+          tag: t("Database"),
           groups: [
             { label: "MySQL", prefix: "mysql", options: packages.mysql as MySQLPackage[] },
             { label: "MariaDB", prefix: "mariadb", options: packages.mariadb as MySQLPackage[] },
@@ -154,27 +156,27 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
       : {
           key: dbKey,
           name: dbName,
-          tag: "Database",
+          tag: t("Database"),
           options: (dbKey === "mariadb" ? packages.mariadb : packages.mysql) as MySQLPackage[],
           value: selection[dbKey],
           onChange: (v) => setSelection({ ...selection, [dbKey]: v }),
           password: { value: mysqlPassword || "", onChange: onMysqlPasswordChange },
         },
-    { key: "phpmyadmin", name: "phpMyAdmin", tag: "DB admin", options: packages.phpmyadmin as PhpMyAdminPackage[], value: selection.phpmyadmin, onChange: handlePhpMyAdminChange },
+    { key: "phpmyadmin", name: "phpMyAdmin", tag: t("DB admin"), options: packages.phpmyadmin as PhpMyAdminPackage[], value: selection.phpmyadmin, onChange: handlePhpMyAdminChange },
     {
       key: "postgresql",
       name: "PostgreSQL",
-      tag: "Database",
+      tag: t("Database"),
       options: packages.postgresql as MySQLPackage[],
       value: selection.postgresql,
       onChange: (v) => setSelection({ ...selection, postgresql: v }),
       password: { value: postgresPassword || "", onChange: onPostgresPasswordChange },
     },
-    { key: "adminer", name: "Adminer", tag: "DB admin", options: packages.adminer as PhpMyAdminPackage[], value: selection.adminer, onChange: (v) => setSelection({ ...selection, adminer: v }) },
-    { key: "composer", name: "Composer", tag: "PHP packages", options: (packages.composer || []) as PhpMyAdminPackage[], value: selection.composer, onChange: (v) => setSelection({ ...selection, composer: v }) },
+    { key: "adminer", name: "Adminer", tag: t("DB admin"), options: packages.adminer as PhpMyAdminPackage[], value: selection.adminer, onChange: (v) => setSelection({ ...selection, adminer: v }) },
+    { key: "composer", name: "Composer", tag: t("PHP packages"), options: (packages.composer || []) as PhpMyAdminPackage[], value: selection.composer, onChange: (v) => setSelection({ ...selection, composer: v }) },
     // ngrok — Windows only (upcoming on Linux/macOS)
     ...(currentPlatform === "windows"
-      ? [{ key: "ngrok", name: "ngrok", tag: "Dev tunnel", options: (packages.ngrok || []) as MySQLPackage[], value: selection.ngrok, onChange: (v: string) => setSelection({ ...selection, ngrok: v }) }]
+      ? [{ key: "ngrok", name: "ngrok", tag: t("Dev tunnel"), options: (packages.ngrok || []) as MySQLPackage[], value: selection.ngrok, onChange: (v: string) => setSelection({ ...selection, ngrok: v }) }]
       : []),
   ];
 
@@ -189,10 +191,10 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
                 type="button"
                 role="switch"
                 aria-checked={on}
-                aria-label={`Install ${r.name}`}
+                aria-label={t("Install {name}", { name: r.name })}
                 className={`switch switch--sm${r.required ? " switch--locked" : ""}`}
                 disabled={r.required}
-                title={r.required ? "Required, cannot be turned off" : undefined}
+                title={r.required ? t("Required, cannot be turned off") : undefined}
                 onClick={() => handleToggle(r.key, !on)}
               >
                 <span className="switch__knob" />
@@ -200,17 +202,17 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
               <img className="wiz-pkg__logo" src={LOGOS[r.key]} alt="" />
               <div className="wiz-pkg__name">
                 <span>{r.name}</span>
-                <span className="wiz-muted">{r.required ? "Required" : r.tag}</span>
+                <span className="wiz-muted">{r.required ? t("Required") : r.tag}</span>
               </div>
               <div className="wiz-pkg__ver">
                 {r.groups ? (
                   <select
-                    aria-label={`${r.name} engine and version`}
+                    aria-label={t("{name} engine and version", { name: r.name })}
                     value={r.value}
                     onChange={(e) => r.onChange?.(e.target.value)}
                     disabled={!on}
                     className="input wiz-pkg__select"
-                    title="MySQL is the default. MariaDB is a drop-in alternative; each keeps its own databases."
+                    title={t("MySQL is the default. MariaDB is a drop-in alternative; each keeps its own databases.")}
                   >
                     {r.groups.map((g) => (
                       <optgroup key={g.prefix} label={g.label}>
@@ -222,7 +224,7 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
                   </select>
                 ) : r.options ? (
                   <select
-                    aria-label={`${r.name} version`}
+                    aria-label={t("{name} version", { name: r.name })}
                     value={r.value}
                     onChange={(e) => r.onChange?.(e.target.value)}
                     disabled={!on}
@@ -238,10 +240,10 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
               </div>
               {r.password && (
                 <PasswordInput
-                  aria-label={`${r.name} root password`}
+                  aria-label={t("{name} root password", { name: r.name })}
                   value={r.password.value}
                   onChange={(e) => r.password!.onChange?.(e.target.value)}
-                  placeholder="Root password"
+                  placeholder={t("Root password")}
                   disabled={!on}
                   className="wiz-pkg__pw"
                 />
@@ -252,7 +254,7 @@ export function PackageSelector({ onSelectionChange, initialSelection, initialEn
       </div>
 
       <p className="wiz-muted wiz-small">
-        {enabledCount}/{Object.keys(enabled).length} selected · ★ recommended · EOL = no more security fixes
+        {t("{count}/{total} selected · ★ recommended · EOL = no more security fixes", { count: enabledCount, total: Object.keys(enabled).length })}
       </p>
     </div>
   );

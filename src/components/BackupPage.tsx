@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useState, useEffect, useCallback } from "react";
 import { showConfirm } from "./Dialog";
 import { BusyDialog } from "./BusyDialog";
+import { t } from "../i18n";
 
 interface BackupInfo {
   name: string;
@@ -37,10 +38,10 @@ export function BackupPage({ servicesActive }: { servicesActive: boolean }) {
     setMsg(null);
     try {
       const name = await invoke<string>("create_backup");
-      setMsg({ ok: true, text: `Backup saved: ${name}` });
+      setMsg({ ok: true, text: t("Backup saved: {name}", { name }) });
       await loadBackups();
     } catch (e) {
-      setMsg({ ok: false, text: `Backup failed: ${e}` });
+      setMsg({ ok: false, text: t("Backup failed: {error}", { error: String(e) }) });
     } finally {
       setAction(null);
     }
@@ -48,10 +49,9 @@ export function BackupPage({ servicesActive }: { servicesActive: boolean }) {
 
   const handleRestore = async (b: BackupInfo) => {
     const ok = await showConfirm(
-      "Restore this backup?",
-      `Your projects folder and all databases will be replaced with the backup from ${formatDate(b.created_unix)}. ` +
-        "CAMPP saves a backup of your current state first, so you can undo this.",
-      "Restore",
+      t("Restore this backup?"),
+      t("Your projects folder and all databases will be replaced with the backup from {date}. CAMPP saves a backup of your current state first, so you can undo this.", { date: formatDate(b.created_unix) }),
+      t("Restore"),
       true
     );
     if (!ok) return;
@@ -59,10 +59,10 @@ export function BackupPage({ servicesActive }: { servicesActive: boolean }) {
     setMsg(null);
     try {
       const safety = await invoke<string>("restore_backup", { name: b.name });
-      setMsg({ ok: true, text: `Restored. Your previous state was saved as ${safety}.` });
+      setMsg({ ok: true, text: t("Restored. Your previous state was saved as {name}.", { name: safety }) });
       await loadBackups();
     } catch (e) {
-      setMsg({ ok: false, text: `Restore failed: ${e}` });
+      setMsg({ ok: false, text: t("Restore failed: {error}", { error: String(e) }) });
     } finally {
       setAction(null);
     }
@@ -70,9 +70,9 @@ export function BackupPage({ servicesActive }: { servicesActive: boolean }) {
 
   const handleDelete = async (b: BackupInfo) => {
     const ok = await showConfirm(
-      "Delete this backup?",
-      `The backup from ${formatDate(b.created_unix)} (${formatSize(b.size)}) will be permanently deleted.`,
-      "Delete",
+      t("Delete this backup?"),
+      t("The backup from {date} ({size}) will be permanently deleted.", { date: formatDate(b.created_unix), size: formatSize(b.size) }),
+      t("Delete"),
       true
     );
     if (!ok) return;
@@ -81,15 +81,15 @@ export function BackupPage({ servicesActive }: { servicesActive: boolean }) {
       await invoke("delete_backup", { name: b.name });
       await loadBackups();
     } catch (e) {
-      setMsg({ ok: false, text: `Delete failed: ${e}` });
+      setMsg({ ok: false, text: t("Delete failed: {error}", { error: String(e) }) });
     }
   };
 
   const blocked = servicesActive || !!action;
   const busy = action === "backup"
-    ? { title: "Backing up", detail: "Copying your projects and databases into a zip." }
+    ? { title: t("Backing up"), detail: t("Copying your projects and databases into a zip.") }
     : action
-      ? { title: "Restoring backup", detail: "Saving your current state first, then putting the backup in place." }
+      ? { title: t("Restoring backup"), detail: t("Saving your current state first, then putting the backup in place.") }
       : null;
 
   return (
@@ -97,28 +97,28 @@ export function BackupPage({ servicesActive }: { servicesActive: boolean }) {
       {busy && <BusyDialog title={busy.title} detail={busy.detail} />}
       <header className="main__header">
         <div>
-          <h2>Backup</h2>
-          <p>Projects folder and all database data in one zip.</p>
+          <h2>{t("Backup")}</h2>
+          <p>{t("Projects folder and all database data in one zip.")}</p>
         </div>
         <div className="main__actions">
           <button type="button" className="btn-secondary btn-sm" onClick={() => invoke("open_backups_folder").catch(console.error)}>
-            Open folder
+            {t("Open folder")}
           </button>
           <button
             type="button"
             className="btn-primary btn-sm"
             onClick={handleBackup}
             disabled={blocked}
-            title={servicesActive ? "Stop all services first" : undefined}
+            title={servicesActive ? t("Stop all services first") : undefined}
           >
-            {action === "backup" ? "Backing up…" : "Back up now"}
+            {action === "backup" ? t("Backing up…") : t("Back up now")}
           </button>
         </div>
       </header>
 
       {servicesActive && (
         <div className="warn-box">
-          <span>Stop all services to back up or restore. Database files can't be copied safely while they're running.</span>
+          <span>{t("Stop all services to back up or restore. Database files can't be copied safely while they're running.")}</span>
         </div>
       )}
       {msg && (
@@ -129,31 +129,31 @@ export function BackupPage({ servicesActive }: { servicesActive: boolean }) {
 
       <section className="card-section" aria-labelledby="s-backups">
         <div className="card-section__head">
-          <h3 id="s-backups">Backups</h3>
-          <p>Restoring takes a backup of your current state first. Database passwords stay as set in Settings.</p>
+          <h3 id="s-backups">{t("Backups")}</h3>
+          <p>{t("Restoring takes a backup of your current state first. Database passwords stay as set in Settings.")}</p>
         </div>
         {backups.length > 0 ? (
           <div className="list-box">
             {backups.map((b) => (
               <div key={b.name} className="list-row">
                 <div className="list-row__main">
-                  <span>{formatDate(b.created_unix)}{b.name.includes("pre-restore") ? " · before restore" : b.name.includes("pre-delete") ? " · before delete" : ""}</span>
+                  <span>{formatDate(b.created_unix)}{b.name.includes("pre-restore") ? ` · ${t("before restore")}` : b.name.includes("pre-delete") ? ` · ${t("before delete")}` : ""}</span>
                   <span className="mono">{b.name} · {formatSize(b.size)}</span>
                 </div>
                 {action === b.name && (
                   <span className="list-row__busy">
                     <span className="btn-spinner" aria-hidden="true" />
-                    Restoring…
+                    {t("Restoring…")}
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => handleRestore(b)}
                   disabled={blocked}
-                  title={servicesActive ? "Stop all services first" : undefined}
+                  title={servicesActive ? t("Stop all services first") : undefined}
                   className="btn-secondary btn-xs btn-danger"
                 >
-                  Restore
+                  {t("Restore")}
                 </button>
                 <button
                   type="button"
@@ -161,13 +161,13 @@ export function BackupPage({ servicesActive }: { servicesActive: boolean }) {
                   disabled={!!action}
                   className="btn-secondary btn-xs btn-danger"
                 >
-                  Delete
+                  {t("Delete")}
                 </button>
               </div>
             ))}
           </div>
         ) : (
-          <p className="wiz-muted wiz-small">No backups yet. To restore a backup from another computer, put its zip in the backups folder.</p>
+          <p className="wiz-muted wiz-small">{t("No backups yet. To restore a backup from another computer, put its zip in the backups folder.")}</p>
         )}
       </section>
     </div>

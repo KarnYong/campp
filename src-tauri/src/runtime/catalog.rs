@@ -26,12 +26,18 @@ const FETCH_TIMEOUT: Duration = Duration::from_secs(10);
 const CATALOG_FILE: &str = "runtime-config.json";
 const SIGNATURE_FILE: &str = "runtime-config.json.minisig";
 
+/// Verify a prehashed minisign `sig_text` over the exact `bytes` with `public_key`.
+/// Rejects legacy (non-prehashed) signatures and other keys. Shared with agent_prompts.
+pub(crate) fn verify_signature(bytes: &[u8], sig_text: &str, public_key: &str) -> Result<(), String> {
+    let pk = PublicKey::from_base64(public_key).map_err(|e| format!("public key: {e}"))?;
+    let sig = Signature::decode(sig_text).map_err(|e| format!("signature: {e}"))?;
+    pk.verify(bytes, &sig, false).map_err(|e| format!("signature: {e}"))
+}
+
 /// Verify `sig_text` over the exact `bytes` with `public_key`, then parse.
 /// Rejects legacy (non-prehashed) signatures, other keys, and non-catalog JSON.
 pub fn verify_and_parse_with(bytes: &[u8], sig_text: &str, public_key: &str) -> Result<RuntimeConfig, String> {
-    let pk = PublicKey::from_base64(public_key).map_err(|e| format!("public key: {e}"))?;
-    let sig = Signature::decode(sig_text).map_err(|e| format!("signature: {e}"))?;
-    pk.verify(bytes, &sig, false).map_err(|e| format!("signature: {e}"))?;
+    verify_signature(bytes, sig_text, public_key)?;
     serde_json::from_slice::<RuntimeConfig>(bytes).map_err(|e| format!("catalog does not parse: {e}"))
 }
 
@@ -55,7 +61,7 @@ pub fn apply_compat(cfg: &mut RuntimeConfig, app_version: &str) {
     let ok = |min: &Option<String>| min.as_deref().is_none_or(|m| version_at_least(app_version, m));
     let b = &mut cfg.binaries;
     for bc in [Some(&mut b.caddy), Some(&mut b.php), Some(&mut b.mysql), b.mariadb.as_mut(),
-               b.postgresql.as_mut(), b.ngrok.as_mut(), b.php_cli.as_mut()].into_iter().flatten() {
+               b.postgresql.as_mut(), b.ngrok.as_mut(), b.php_cli.as_mut(), b.node.as_mut()].into_iter().flatten() {
         bc.versions.retain(|v| ok(&v.min_app_version));
         if !bc.versions.iter().any(|v| v.selected) {
             if let Some(first) = bc.versions.first_mut() { first.selected = true; }
@@ -87,7 +93,7 @@ pub fn apply_platform(cfg: &mut RuntimeConfig, key: &str) {
     };
     let b = &mut cfg.binaries;
     for bc in [Some(&mut b.caddy), Some(&mut b.php), Some(&mut b.mysql), b.mariadb.as_mut(),
-               b.postgresql.as_mut(), b.ngrok.as_mut(), b.php_cli.as_mut()].into_iter().flatten() {
+               b.postgresql.as_mut(), b.ngrok.as_mut(), b.php_cli.as_mut(), b.node.as_mut()].into_iter().flatten() {
         if !bc.versions.iter().any(|v| has(&v.urls)) { continue; }
         bc.versions.retain(|v| has(&v.urls));
         if !bc.versions.iter().any(|v| v.selected) {
@@ -103,7 +109,7 @@ pub fn compat(mut cfg: RuntimeConfig) -> RuntimeConfig {
     cfg
 }
 
-fn cache_dir() -> Option<PathBuf> {
+pub(crate) fn cache_dir() -> Option<PathBuf> {
     crate::config::AppSettings::config_dir()
 }
 
@@ -130,8 +136,13 @@ pub fn load_cached() -> Option<RuntimeConfig> {
 /// instead of pairing a new catalog with an old signature. Only called after a
 /// successful `verify_and_parse_with` (FR-007).
 fn save_cache(dir: &Path, bytes: &[u8], sig: &str) -> std::io::Result<()> {
+    save_signed(dir, CATALOG_FILE, SIGNATURE_FILE, bytes, sig)
+}
+
+/// Write a verified file + signature pair into `dir` (signature first, file last).
+pub(crate) fn save_signed(dir: &Path, file: &str, sig_file: &str, bytes: &[u8], sig: &str) -> std::io::Result<()> {
     std::fs::create_dir_all(dir)?;
-    for (name, data) in [(SIGNATURE_FILE, sig.as_bytes()), (CATALOG_FILE, bytes)] {
+    for (name, data) in [(sig_file, sig.as_bytes()), (file, bytes)] {
         let tmp = dir.join(format!("{name}.tmp"));
         std::fs::write(&tmp, data)?;
         std::fs::rename(&tmp, dir.join(name))?;
@@ -155,16 +166,24 @@ async fn get(client: &reqwest::Client, url: &str, deadline: Instant) -> Result<V
 
 /// Fetch + verify + parse a catalog pair, both requests within one FETCH_TIMEOUT (FR-003).
 async fn fetch(catalog_url: &str, sig_url: &str, public_key: &str) -> Result<(Vec<u8>, String, RuntimeConfig), String> {
+    let (bytes, sig) = fetch_signed(catalog_url, sig_url, public_key).await?;
+    let cfg = serde_json::from_slice::<RuntimeConfig>(&bytes).map_err(|e| format!("catalog does not parse: {e}"))?;
+    Ok((bytes, sig, cfg))
+}
+
+/// Fetch a file + its minisign signature within one FETCH_TIMEOUT and verify them.
+/// Returns the exact verified bytes. Shared with agent_prompts.
+pub(crate) async fn fetch_signed(url: &str, sig_url: &str, public_key: &str) -> Result<(Vec<u8>, String), String> {
     let deadline = Instant::now() + FETCH_TIMEOUT;
     let client = reqwest::Client::builder()
         .connect_timeout(FETCH_TIMEOUT)
         .user_agent(concat!("CAMPP/", env!("CARGO_PKG_VERSION")))
         .build()
         .map_err(|e| e.to_string())?;
-    let bytes = get(&client, catalog_url, deadline).await?;
+    let bytes = get(&client, url, deadline).await?;
     let sig = String::from_utf8(get(&client, sig_url, deadline).await?).map_err(|_| "signature is not text".to_string())?;
-    let cfg = verify_and_parse_with(&bytes, &sig, public_key)?;
-    Ok((bytes, sig, cfg))
+    verify_signature(&bytes, &sig, public_key)?;
+    Ok((bytes, sig))
 }
 
 /// Fetch a verified pair and, only then, cache it in `dir`. A cache write failure is
@@ -183,17 +202,27 @@ async fn refresh_into(dir: Option<&Path>, catalog_url: &str, sig_url: &str, publ
     Ok(compat(cfg))
 }
 
+/// Fetch, verify and cache the latest catalog, then use it. On any failure nothing changes.
+async fn refresh() -> Result<(), String> {
+    let cfg = refresh_into(cache_dir().as_deref(), CATALOG_URL, SIGNATURE_URL, PUBLIC_KEY).await?;
+    packages::set_runtime_config(cfg);
+    Ok(())
+}
+
 /// Background refresh, once per GUI start (FR-003..FR-005). Never blocks, never fatal.
 pub fn spawn_refresh() {
     tauri::async_runtime::spawn(async {
-        match refresh_into(cache_dir().as_deref(), CATALOG_URL, SIGNATURE_URL, PUBLIC_KEY).await {
-            Ok(cfg) => {
-                packages::set_runtime_config(cfg);
-                tracing::info!("catalog refreshed");
-            }
+        match refresh().await {
+            Ok(()) => tracing::info!("catalog refreshed"),
             Err(e) => tracing::warn!("catalog refresh failed: {e}"),
         }
     });
+}
+
+/// "Check for updates" on the Components page: the same refresh, on demand.
+#[tauri::command]
+pub async fn check_runtime_updates() -> Result<(), String> {
+    refresh().await.map_err(|e| format!("Couldn't update the runtime list: {e}"))
 }
 
 #[cfg(test)]

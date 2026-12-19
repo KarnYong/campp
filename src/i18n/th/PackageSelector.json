@@ -1,0 +1,18 @@
+{
+  "Loading available packages...": "กำลังโหลดรายการแพ็กเกจ…",
+  "Failed to load available packages": "โหลดรายการแพ็กเกจไม่สำเร็จ",
+  "Web server": "เว็บเซิร์ฟเวอร์",
+  "Database": "ฐานข้อมูล",
+  "DB admin": "จัดการฐานข้อมูล",
+  "PHP packages": "แพ็กเกจ PHP",
+  "Dev tunnel": "Tunnel สำหรับพัฒนา",
+  "Install {name}": "ติดตั้ง {name}",
+  "Required, cannot be turned off": "จำเป็นต้องใช้ ปิดไม่ได้",
+  "Required": "จำเป็น",
+  "{name} engine and version": "ระบบฐานข้อมูลและเวอร์ชันของ {name}",
+  "MySQL is the default. MariaDB is a drop-in alternative; each keeps its own databases.": "ค่าเริ่มต้นคือ MySQL เลือกใช้ MariaDB แทนได้ ทั้งสองระบบเก็บฐานข้อมูลแยกกัน",
+  "{name} version": "เวอร์ชันของ {name}",
+  "{name} root password": "รหัสผ่าน root ของ {name}",
+  "Root password": "รหัสผ่าน root",
+  "{count}/{total} selected · ★ recommended · EOL = no more security fixes": "เลือกแล้ว {count}/{total} · ★ แนะนำ · EOL = สิ้นสุดการอัปเดตความปลอดภัย"
+}

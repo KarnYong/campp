@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { addDefenderExclusion } from "../utils/antivirus";
+import { t } from "../i18n";
 
 /**
  * Proactive heads-up shown before installing ngrok on Windows. ngrok is a
@@ -48,22 +49,21 @@ export function NgrokAntivirusNotice() {
     try {
       await addDefenderExclusion();
       setStatus("added");
-      setMessage("Exclusion added. You can now install ngrok.");
+      setMessage(t("Exclusion added. You can now install ngrok."));
     } catch (e) {
       setStatus("error");
       setMessage(
-        `Could not add the exclusion automatically (did you decline the UAC prompt?). ${e}`
+        t("Could not add the exclusion automatically (did you decline the UAC prompt?). {error}", { error: String(e) })
       );
     }
   };
 
   return (
     <div className="av-notice">
-      <div className="av-notice__title">⚠ ngrok may be blocked by Windows Defender</div>
+      <div className="av-notice__title">⚠ {t("ngrok may be blocked by Windows Defender")}</div>
       <p>
-        ngrok is sometimes flagged as <em>"potentially unwanted software"</em> (a
-        false positive). If the install fails with a virus or permission error,
-        add the CAMPP folders to Defender's exclusions first, then retry.
+        {t("ngrok is sometimes flagged as")} <em>{t("\"potentially unwanted software\"")}</em>{" "}
+        {t("(a false positive). If the install fails with a virus or permission error, add the CAMPP folders to Defender's exclusions first, then retry.")}
       </p>
 
       {/* One-click automatic exclusion */}
@@ -74,10 +74,10 @@ export function NgrokAntivirusNotice() {
         className="btn-primary btn-xs av-notice__btn"
       >
         {status === "adding"
-          ? "Adding exclusion… (accept the UAC prompt)"
+          ? t("Adding exclusion… (accept the UAC prompt)")
           : status === "added"
-          ? "✓ Exclusion added"
-          : "Add Defender exclusion automatically"}
+          ? `✓ ${t("Exclusion added")}`
+          : t("Add Defender exclusion automatically")}
       </button>
       {message && (
         <p className={status === "error" ? "text-bad wiz-small" : "text-ok wiz-small"} style={{ whiteSpace: "pre-wrap" }}>
@@ -93,26 +93,26 @@ export function NgrokAntivirusNotice() {
           onClick={() => setShowManual((v) => !v)}
           aria-expanded={showManual}
         >
-          {showManual ? "▾" : "▸"} Add the exclusion manually
+          {showManual ? "▾" : "▸"} {t("Add the exclusion manually")}
         </button>
         {showManual && (
           <>
             <ol>
-              <li>Open <strong>Windows Security</strong>.</li>
-              <li>Go to <strong>Virus &amp; threat protection</strong>.</li>
+              <li>{t("Open")} <strong>{t("Windows Security")}</strong>.</li>
+              <li>{t("Go to")} <strong>{t("Virus & threat protection")}</strong>.</li>
               <li>
-                Click <strong>Manage settings</strong> under "Virus &amp; threat
-                protection settings".
+                {t("Click")} <strong>{t("Manage settings")}</strong>{" "}
+                {t("under \"Virus & threat protection settings\".")}
               </li>
               <li>
-                Scroll down to <strong>Exclusions</strong> and click{" "}
-                <strong>Add or remove exclusions</strong>.
+                {t("Scroll down to")} <strong>{t("Exclusions")}</strong> {t("and click")}{" "}
+                <strong>{t("Add or remove exclusions")}</strong>.
               </li>
               <li>
-                Click <strong>Add an exclusion</strong> → <strong>Folder</strong>.
+                {t("Click")} <strong>{t("Add an exclusion")}</strong> → <strong>{t("Folder")}</strong>.
               </li>
               <li>
-                Select the folder, then repeat for each of these:
+                {t("Select the folder, then repeat for each of these:")}
               </li>
             </ol>
             {folders.length > 0 && (

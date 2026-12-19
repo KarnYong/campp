@@ -1,6 +1,7 @@
 /**
  * Service types for CAMPP application
  */
+import { t } from "../i18n";
 
 export enum ServiceType {
   Caddy = "caddy",
@@ -121,6 +122,7 @@ export interface PackagesConfig {
   adminer: PhpMyAdminPackage[];
   ngrok: MySQLPackage[];
   composer: PhpMyAdminPackage[];
+  node: MySQLPackage[];
 }
 
 export interface PackageSelection {
@@ -132,6 +134,8 @@ export interface PackageSelection {
   adminer: string;
   ngrok: string;
   composer: string;
+  /** Active Node.js line (several can be installed; this one is on the terminal's PATH). */
+  node: string;
   /** Windows only: which engine fills the database slot. Absent = "mysql". */
   db_engine?: DbEngine;
 }
@@ -182,12 +186,12 @@ export const getDatabaseDisplayName = (platform?: string, engine?: DbEngine): st
   dbKeyFor(platform, engine ?? activeDbEngine) === "mariadb" ? "MariaDB" : "MySQL";
 
 export const SERVICE_DESCRIPTIONS = {
-  [ServiceType.Caddy]: "Web Server",
-  [ServiceType.PhpFpm]: "PHP Runtime",
-  [ServiceType.MySQL]: "Database Server",
-  [ServiceType.PostgreSQL]: "Database Server",
-  [ServiceType.Ngrok]: "Tunnel (Dev Only)",
-} as const;
+  [ServiceType.Caddy]: t("Web Server"),
+  [ServiceType.PhpFpm]: t("PHP Runtime"),
+  [ServiceType.MySQL]: t("Database Server"),
+  [ServiceType.PostgreSQL]: t("Database Server"),
+  [ServiceType.Ngrok]: t("Tunnel (Dev Only)"),
+};
 
 // System dependency types
 export interface InstallCommand {

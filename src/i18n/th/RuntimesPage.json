@@ -1,0 +1,14 @@
+{
+  "Runtimes": "Runtime",
+  "Copy a command, paste it into any terminal (VS Code, Windows Terminal…) to use that runtime there.": "คัดลอกคำสั่งไปวางในเทอร์มินัลใดก็ได้ (VS Code, Windows Terminal…) เพื่อใช้ runtime นั้นในหน้าต่างนั้น",
+  "Shell": "เชลล์",
+  "All CAMPP tools": "เครื่องมือทั้งหมดของ CAMPP",
+  "php, composer and the active Node.js": "php, composer และ Node.js ที่ใช้อยู่",
+  "active": "ใช้อยู่",
+  "Make active": "ใช้เวอร์ชันนี้",
+  "Use this version in Open terminal and VS Code": "ใช้เวอร์ชันนี้กับปุ่มเปิดเทอร์มินัลและ VS Code",
+  "Copy": "คัดลอก",
+  "Copied": "คัดลอกแล้ว",
+  "Couldn't use the clipboard.": "ใช้คลิปบอร์ดไม่ได้",
+  "No command-line runtimes yet. Install PHP or Node.js in Install & update.": "ยังไม่มี runtime สำหรับใช้ในเทอร์มินัล ติดตั้ง PHP หรือ Node.js ได้ที่หน้าติดตั้งและอัปเดต"
+}

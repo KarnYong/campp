@@ -1,6 +1,44 @@
 /* CAMPP Design System - Tailwind v4 */
 @import "tailwindcss";
 
+/* Thai text: Sarabun (SIL OFL, assets/fonts/Sarabun-OFL.txt), bundled because the app works offline.
+   unicode-range limits it to Thai, so Latin text keeps the normal font. */
+@font-face {
+  font-family: "Sarabun";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/sarabun-thai-400.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Sarabun";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/sarabun-thai-500.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Sarabun";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./assets/fonts/sarabun-thai-600.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: "Sarabun";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/sarabun-thai-700.woff2") format("woff2");
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+
 /* Design Tokens */
 @theme {
   /* Default (light) colors - overridden for dark below */
@@ -80,7 +118,7 @@
    dropdown popups white while the forced option text stays light. */
 :root {
   color-scheme: light dark;
-  --font-sans: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist", "Sarabun", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", "Cascadia Code", "SF Mono", Consolas, ui-monospace, monospace;
 }
 
@@ -466,7 +504,35 @@ select.input option {
 .sidebar__nav {
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+/* Run / Develop / Manage (spec 008) */
+.nav-group {
+  display: flex;
+  flex-direction: column;
   gap: 2px;
+}
+
+.nav-group__label {
+  padding: 0 10px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+/* Labels stay on one line; ellipsis is only a safety net for long translations. */
+.nav-item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-item svg {
+  flex: none;
 }
 
 .nav-item {
@@ -490,6 +556,11 @@ select.input option {
 .nav-item--active {
   background-color: var(--bg-card-secondary);
   color: var(--text-primary);
+}
+
+/* AI prompt: an action, not a page; accent color so it stands out */
+.nav-item--ai {
+  color: var(--color-primary);
 }
 
 .nav-item:disabled {
@@ -1655,6 +1726,25 @@ select.input option {
   padding: 18px 20px 0;
 }
 
+.modal__close {
+  margin-left: auto;
+  align-self: flex-start;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  background-color: var(--bg-card-secondary);
+  color: var(--text-primary);
+}
+
 .modal__head h3 {
   font-size: 15px;
   font-weight: 600;
@@ -1708,6 +1798,71 @@ select.input option {
 .modal__body .field,
 .card-section:not(.card-section--row) > .field {
   flex: none;
+}
+
+/* AI agent prompt dialog */
+/* Fits the window: the prompt box takes the space left, so nothing scrolls. */
+.modal--wide {
+  width: min(900px, calc(100vw - 32px));
+}
+
+.modal--wide[open] {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 32px);
+  max-height: 760px;
+}
+
+.modal--wide .modal__body {
+  flex: 1;
+  min-height: 0;
+  gap: 10px;
+  padding: 14px 20px;
+}
+
+.agent-prompt__row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 12px;
+}
+
+/* Same height as the dropdowns beside it; the empty label lines it up with them. */
+.agent-prompt__row .input,
+.agent-prompt__reload .btn-secondary {
+  height: 36px;
+}
+
+.agent-prompt__reload {
+  min-width: 0;
+}
+
+.agent-prompt__reload .btn-secondary {
+  align-self: flex-start;
+}
+
+.agent-prompt__reload [role="status"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal__body .agent-prompt__field {
+  flex: 1;
+  min-height: 0;
+}
+
+.agent-prompt__hint {
+  margin-right: auto;
+  align-self: center;
+}
+
+.agent-prompt__text {
+  flex: 1;
+  min-height: 120px;
+  resize: none;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
 }
 
 /* Password field with show/hide eye button */
@@ -1831,4 +1986,10 @@ select.input option {
   flex: none;
   padding: 4px 8px;
   font-size: 12.5px;
+}
+
+/* Node.js "Install another version" picker: long names like "Node.js 26 LTS (Krypton)". */
+.node-add-select {
+  width: 280px;
+  max-width: 45%;
 }

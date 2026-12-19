@@ -1,5 +1,6 @@
 import { useState, type InputHTMLAttributes } from "react";
 import { Icon } from "./icons";
+import { t } from "../i18n";
 
 /** Password field with an eye button that toggles visibility. */
 export function PasswordInput({ className = "", ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, "type">) {
@@ -12,9 +13,9 @@ export function PasswordInput({ className = "", ...rest }: Omit<InputHTMLAttribu
         className="pw-input__toggle"
         onClick={() => setVisible((v) => !v)}
         disabled={rest.disabled}
-        aria-label={visible ? "Hide password" : "Show password"}
+        aria-label={visible ? t("Hide password") : t("Show password")}
         aria-pressed={visible}
-        title={visible ? "Hide password" : "Show password"}
+        title={visible ? t("Hide password") : t("Show password")}
       >
         <Icon name={visible ? "eye-off" : "eye"} size={15} />
       </button>

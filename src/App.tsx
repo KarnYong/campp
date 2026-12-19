@@ -4,6 +4,7 @@ import { listen } from "@tauri-apps/api/event";
 import { Dashboard } from "./components/Dashboard";
 import { FirstRunWizard } from "./components/FirstRunWizard";
 import { applyTheme } from "./utils/theme";
+import { isSwitchingLang, syncUiLangToBackend, t } from "./i18n";
 import { PackageSelection, setActiveDbEngine } from "./types/services";
 import "./App.css";
 
@@ -12,6 +13,7 @@ function App() {
 
   useEffect(() => {
     checkRuntimeInstalled();
+    syncUiLangToBackend(invoke);
     // Apply saved theme as early as possible (persists across restarts).
     invoke<{ theme?: string }>("get_settings")
       .then((s) => applyTheme(s.theme))
@@ -24,6 +26,7 @@ function App() {
 
     // Cleanup all services when window closes
     const handleBeforeUnload = () => {
+      if (isSwitchingLang()) return; // language switch reloads the window: keep services running
       invoke("cleanup_all_services").catch((error) => {
         console.error("Failed to cleanup services:", error);
       });
@@ -68,7 +71,7 @@ function App() {
           color: "var(--text-secondary)",
         }}
       >
-        <p style={{ fontSize: "1.25rem" }}>Loading...</p>
+        <p style={{ fontSize: "1.25rem" }}>{t("Loading...")}</p>
       </div>
     );
   }

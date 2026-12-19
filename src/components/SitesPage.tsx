@@ -2,16 +2,20 @@ import { useCallback, useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
 import type { SiteInfo, SitesResponse } from "../types/services";
+import { AgentPromptDialog } from "./AgentPromptDialog";
+import { openInVsCode } from "../utils/vscode";
+import { Icon } from "./icons";
+import { t } from "../i18n";
 
 /** Why a folder has no address (contracts/list-sites.md). */
 function reason(site: SiteInfo, port: number): string {
   switch (site.status) {
     case "invalid_name":
-      return `Rename using letters, digits and hyphens to get an address. Still works at http://localhost:${port}/${site.name}/`;
+      return t("Rename using letters, digits and hyphens to get an address. Still works at {url}", { url: `http://localhost:${port}/${site.name}/` });
     case "uppercase":
-      return "Rename to lowercase (Linux folder names are case-sensitive).";
+      return t("Rename to lowercase (Linux folder names are case-sensitive).");
     case "conflict":
-      return "Two folders differ only in capitals; rename one.";
+      return t("Two folders differ only in capitals; rename one.");
     default:
       return "";
   }
@@ -23,6 +27,7 @@ function reason(site: SiteInfo, port: number): string {
 export function SitesPage({ webRunning }: { webRunning: boolean }) {
   const [data, setData] = useState<SitesResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [promptOpen, setPromptOpen] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -44,23 +49,37 @@ export function SitesPage({ webRunning }: { webRunning: boolean }) {
   };
   const port = data?.web_port ?? 8080;
 
+
   return (
     <div className="page">
       <header className="main__header">
         <div>
-          <h2>Sites</h2>
-          <p>Each project folder has its own address.</p>
+          <h2>{t("Sites")}</h2>
+          <p>{t("Each project folder has its own address.")}</p>
         </div>
         <div className="main__actions">
+          <button type="button" className="btn-primary btn-sm" onClick={() => setPromptOpen(true)}>
+            <Icon name="sparkles" size={14} />
+            {t("Generate AI prompt")}
+          </button>
+          <button
+            type="button"
+            className="btn-secondary btn-sm"
+            onClick={() => openInVsCode("")}
+            title={t("Open all projects in VS Code with CAMPP's php, composer and node in its terminal")}
+          >
+            <Icon name="code" size={14} />
+            {t("Open in VS Code")}
+          </button>
           <button type="button" className="btn-secondary btn-sm" onClick={openFolder} disabled={!data}>
-            Open projects folder
+            {t("Open projects folder")}
           </button>
         </div>
       </header>
 
       {!webRunning && (
         <div className="warn-box">
-          <span>Start the web server to open sites.</span>
+          <span>{t("Start the web server to open sites.")}</span>
         </div>
       )}
       {error && (
@@ -71,21 +90,21 @@ export function SitesPage({ webRunning }: { webRunning: boolean }) {
 
       <section className="card-section" aria-labelledby="s-sites">
         <div className="card-section__head">
-          <h3 id="s-sites">Projects</h3>
+          <h3 id="s-sites">{t("Projects")}</h3>
           <p>
-            Addresses work in Chrome, Edge and Firefox. If one doesn't open, use{" "}
-            <span className="mono">http://localhost:{port}/&lt;folder&gt;/</span>
+            {t("Addresses work in Chrome, Edge and Firefox. If one doesn't open, use")}{" "}
+            <span className="mono">http://localhost:{port}/&lt;{t("folder")}&gt;/</span>
           </p>
         </div>
         {data && data.sites.length === 0 ? (
           <div className="list-box">
             <div className="list-row">
               <div className="list-row__main">
-                <span>Put each project in its own folder in the projects folder.</span>
+                <span>{t("Put each project in its own folder in the projects folder.")}</span>
                 <span className="mono">{data.projects_dir}</span>
               </div>
               <button type="button" className="btn-secondary btn-xs" onClick={openFolder}>
-                Open projects folder
+                {t("Open projects folder")}
               </button>
             </div>
           </div>
@@ -104,16 +123,26 @@ export function SitesPage({ webRunning }: { webRunning: boolean }) {
                     <span className="service-row__note">{reason(site, port)}</span>
                   )}
                 </div>
+                <button
+                  type="button"
+                  className="btn-secondary btn-xs"
+                  aria-label={t("Open {name} in VS Code", { name: site.name })}
+                  title={t("Open in VS Code with CAMPP's php, composer and node in its terminal")}
+                  onClick={() => openInVsCode(site.name)}
+                >
+                  <Icon name="code" size={13} />
+                  {t("Open in VS Code")}
+                </button>
                 {site.url && (
                   <button
                     type="button"
                     className="btn-secondary btn-xs"
-                    aria-label={`Open ${site.name}`}
+                    aria-label={t("Open {name}", { name: site.name })}
                     onClick={() => openUrl(site.url!).catch(console.error)}
                     disabled={!webRunning}
-                    title={webRunning ? site.url : "Start the web server first"}
+                    title={webRunning ? site.url : t("Start the web server first")}
                   >
-                    Open
+                    {t("Open")}
                   </button>
                 )}
               </div>
@@ -121,6 +150,8 @@ export function SitesPage({ webRunning }: { webRunning: boolean }) {
           </div>
         )}
       </section>
+
+      {promptOpen && <AgentPromptDialog onClose={() => setPromptOpen(false)} />}
     </div>
   );
 }

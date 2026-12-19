@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 import { useState, useEffect, useCallback } from "react";
 import { AppSettings, ServiceMap, ServiceType, ServiceState, getDatabaseDisplayName } from "../types/services";
 import { Icon } from "./icons";
+import { t } from "../i18n";
 
 interface DebugInfo {
   version: string;
@@ -16,7 +17,7 @@ interface DebugInfo {
 type PortCheck = Record<"web" | "php" | "mysql" | "postgres", { port: number; available: boolean }>;
 
 const PORT_ROWS: { key: keyof PortCheck; label: () => string; service: ServiceType }[] = [
-  { key: "web", label: () => "Web server", service: ServiceType.Caddy },
+  { key: "web", label: () => t("Web server"), service: ServiceType.Caddy },
   { key: "php", label: () => "PHP-FPM", service: ServiceType.PhpFpm },
   { key: "mysql", label: () => getDatabaseDisplayName(), service: ServiceType.MySQL },
   { key: "postgres", label: () => "PostgreSQL", service: ServiceType.PostgreSQL },
@@ -59,7 +60,7 @@ export function DebugPage({ services }: { services: Partial<ServiceMap> }) {
     try {
       await invoke("open_folder", { path });
     } catch (e) {
-      setError(`Failed to open folder: ${e}`);
+      setError(t("Failed to open folder: {error}", { error: String(e) }));
     }
   };
 
@@ -69,7 +70,7 @@ export function DebugPage({ services }: { services: Partial<ServiceMap> }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (e) {
-      setError(`Failed to copy: ${e}`);
+      setError(t("Failed to copy: {error}", { error: String(e) }));
     }
   };
 
@@ -79,7 +80,7 @@ export function DebugPage({ services }: { services: Partial<ServiceMap> }) {
       await invoke("reset_installation");
       window.location.reload();
     } catch (e) {
-      setError(`Failed to reset: ${e}`);
+      setError(t("Failed to reset: {error}", { error: String(e) }));
       setResetting(false);
       setConfirmingReset(false);
     }
@@ -87,12 +88,12 @@ export function DebugPage({ services }: { services: Partial<ServiceMap> }) {
 
   const systemRows: { k: string; v: string; ok?: boolean }[] = info
     ? [
-        { k: "Version", v: `v${info.version}` },
-        { k: "Platform", v: `${info.os} · ${info.arch}` },
-        { k: "Executable", v: info.exePath },
-        { k: "Resource folder", v: info.resourceDir },
-        { k: "Runtime folder", v: info.runtimeDir },
-        { k: "Runtime config", v: info.configLoaded ? "Loaded" : "Not loaded", ok: info.configLoaded },
+        { k: t("Version"), v: `v${info.version}` },
+        { k: t("Platform"), v: `${info.os} · ${info.arch}` },
+        { k: t("Executable"), v: info.exePath },
+        { k: t("Resource folder"), v: info.resourceDir },
+        { k: t("Runtime folder"), v: info.runtimeDir },
+        { k: t("Runtime config"), v: info.configLoaded ? t("Loaded") : t("Not loaded"), ok: info.configLoaded },
       ]
     : [];
 
@@ -100,15 +101,15 @@ export function DebugPage({ services }: { services: Partial<ServiceMap> }) {
     <div className="page">
       <header className="main__header">
         <div>
-          <h2>Debug</h2>
-          <p>Troubleshooting tools for this CAMPP install.</p>
+          <h2>{t("Troubleshoot")}</h2>
+          <p>{t("Troubleshooting tools for this CAMPP install.")}</p>
         </div>
         <button type="button" className="btn-secondary btn-sm" onClick={copyDiagnostics} disabled={!info}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="11" height="11" rx="2" />
             <path d="M5 15V5a1 1 0 0 1 1-1h10" />
           </svg>
-          {copied ? "Copied" : "Copy diagnostics"}
+          {copied ? t("Copied") : t("Copy diagnostics")}
         </button>
       </header>
 
@@ -120,7 +121,7 @@ export function DebugPage({ services }: { services: Partial<ServiceMap> }) {
 
       <section className="card-section" aria-labelledby="d-system">
         <div className="card-section__head">
-          <h3 id="d-system">System</h3>
+          <h3 id="d-system">{t("System")}</h3>
         </div>
         <dl className="kv-grid">
           {systemRows.map((r) => (
@@ -134,18 +135,18 @@ export function DebugPage({ services }: { services: Partial<ServiceMap> }) {
 
       <section className="card-section" aria-labelledby="d-folders">
         <div className="card-section__head">
-          <h3 id="d-folders">Folders</h3>
+          <h3 id="d-folders">{t("Folders")}</h3>
         </div>
         <div className="list-box">
           {folders.map((f) => (
             <div key={f.name} className="list-row">
               <span className="quick-card__icon"><Icon name="folder" size={16} /></span>
               <div className="list-row__main">
-                <span>{f.name}</span>
+                <span>{f.name === "Runtime" ? t("Runtime") : f.name === "Downloads" ? t("Downloads") : t("Logs")}</span>
                 <span className="mono" title={f.path}>{f.path}</span>
               </div>
               <button type="button" className="btn-secondary btn-xs" onClick={() => openFolder(f.path)}>
-                Open
+                {t("Open")}
               </button>
             </div>
           ))}
@@ -155,18 +156,18 @@ export function DebugPage({ services }: { services: Partial<ServiceMap> }) {
       <section className="card-section" aria-labelledby="d-ports">
         <div className="card-section--row">
           <div className="card-section__head">
-            <h3 id="d-ports">Port check</h3>
-            <p>Whether each configured port is free for CAMPP to use.</p>
+            <h3 id="d-ports">{t("Port check")}</h3>
+            <p>{t("Whether each configured port is free for CAMPP to use.")}</p>
           </div>
           <button type="button" className="btn-secondary btn-xs" onClick={checkPorts}>
-            Re-check
+            {t("Re-check")}
           </button>
         </div>
         <div className="port-grid">
           {PORT_ROWS.map((row) => {
             const p = ports?.[row.key];
             const ownedByCampp = services[row.service]?.state === ServiceState.Running;
-            const status = !p ? "…" : p.available ? "Available" : ownedByCampp ? "Used by CAMPP" : "In use";
+            const status = !p ? "…" : p.available ? t("Available") : ownedByCampp ? t("Used by CAMPP") : t("In use");
             const cls = !p ? "" : p.available || ownedByCampp ? " status-green" : " status-red";
             return (
               <div key={row.key} className="port-tile">
@@ -185,24 +186,24 @@ export function DebugPage({ services }: { services: Partial<ServiceMap> }) {
       <section className="card-section card-section--danger" aria-labelledby="d-reset">
         <div className="card-section--row">
           <div className="card-section__head">
-            <h3 id="d-reset">Reset installation</h3>
-            <p>Stops every service and deletes all binaries, databases and settings. Your projects folder is kept.</p>
+            <h3 id="d-reset">{t("Reset installation")}</h3>
+            <p>{t("Stops every service and deletes all binaries, databases and settings. Your projects folder is kept.")}</p>
           </div>
           {!confirmingReset && (
             <button type="button" className="btn-secondary btn-sm btn-danger" onClick={() => setConfirmingReset(true)}>
-              Reset installation…
+              {t("Reset installation…")}
             </button>
           )}
         </div>
         {confirmingReset && (
           <div className="danger-confirm">
-            <span>This can't be undone. Reset now?</span>
+            <span>{t("This can't be undone. Reset now?")}</span>
             <div className="main__actions">
               <button type="button" className="btn-secondary btn-xs" onClick={() => setConfirmingReset(false)} disabled={resetting}>
-                Cancel
+                {t("Cancel")}
               </button>
               <button type="button" className="btn-danger-solid btn-xs" onClick={resetInstallation} disabled={resetting}>
-                {resetting ? "Resetting…" : "Yes, reset everything"}
+                {resetting ? t("Resetting…") : t("Yes, reset everything")}
               </button>
             </div>
           </div>

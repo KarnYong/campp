@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use reqwest::Client;
 
 use crate::runtime::locator::get_app_data_paths;
-use crate::runtime::packages::{PackageSelection, get_php_package, get_mysql_package, get_mariadb_package, get_phpmyadmin_package, get_postgresql_package, get_adminer_package, get_ngrok_package, get_composer_package, get_config};
+use crate::runtime::packages::{PackageSelection, get_php_package, get_mysql_package, get_mariadb_package, get_phpmyadmin_package, get_postgresql_package, get_adminer_package, get_ngrok_package, get_composer_package, get_node_package, get_config};
 use sha2::{Digest, Sha256};
 
 /// Runtime configuration loaded from runtime-config.json (shared with packages.rs)
@@ -29,6 +29,8 @@ pub enum BinaryComponent {
     Composer,
     /// Command-line PHP on Linux/macOS; installed together with PHP, never on its own
     PhpCli,
+    /// Node.js (node/npm/npx). Opt-in, and several versions can sit side by side.
+    Node,
 }
 
 impl BinaryComponent {
@@ -44,6 +46,7 @@ impl BinaryComponent {
             BinaryComponent::Ngrok => "ngrok",
             BinaryComponent::Composer => "Composer",
             BinaryComponent::PhpCli => "PHP CLI",
+            BinaryComponent::Node => "Node.js",
         }
     }
 
@@ -111,6 +114,11 @@ impl BinaryComponent {
                     .and_then(|pc| pc.versions.iter().find(|v| v.selected).map(|v| v.version.clone()))
                     .unwrap_or_default()
             }
+            BinaryComponent::Node => {
+                config.binaries.node.as_ref()
+                    .and_then(|nc| nc.versions.iter().find(|v| v.selected).map(|v| v.version.clone()))
+                    .unwrap_or_default()
+            }
         }
     }
 
@@ -130,6 +138,7 @@ impl BinaryComponent {
             BinaryComponent::Ngrok => "ngrok",
             BinaryComponent::Composer => "composer",
             BinaryComponent::PhpCli => "php_cli",
+            BinaryComponent::Node => "node",
         }
     }
 }
@@ -181,6 +190,11 @@ impl RuntimeDownloader {
                 }
                 BinaryComponent::Ngrok => {
                     if let Some(pkg) = get_ngrok_package(&selection.ngrok) {
+                        return pkg.version;
+                    }
+                }
+                BinaryComponent::Node => {
+                    if let Some(pkg) = get_node_package(&selection.node) {
                         return pkg.version;
                     }
                 }
@@ -429,6 +443,18 @@ impl RuntimeDownloader {
                         };
                     }
                 }
+                BinaryComponent::Node => {
+                    if let Some(pkg) = get_node_package(&selection.node) {
+                        return match self.platform {
+                            Platform::WindowsX64 => pkg.windows_x64,
+                            Platform::WindowsArm64 => pkg.windows_arm64,
+                            Platform::MacOSX64 => pkg.macos_x64,
+                            Platform::MacOSArm64 => pkg.macos_arm64,
+                            Platform::LinuxX64 => pkg.linux_x64,
+                            Platform::LinuxArm64 => pkg.linux_arm64,
+                        };
+                    }
+                }
                 BinaryComponent::Caddy => {
                     // Caddy doesn't have package selection, use default
                 }
@@ -560,6 +586,10 @@ impl RuntimeDownloader {
                 .and_then(|cc| cc.versions.iter().find(|v| v.selected).map(|v| v.url.clone()))
                 .unwrap_or_default(),
             BinaryComponent::PhpCli => self.php_cli_url(),
+            BinaryComponent::Node => config.binaries.node.as_ref()
+                .and_then(|nc| nc.versions.iter().find(|v| v.selected).cloned())
+                .and_then(|v| v.urls.for_key(&self.platform.url_key()))
+                .unwrap_or_default(),
         }
     }
 
@@ -879,7 +909,7 @@ impl RuntimeDownloader {
         let platform_key = self.platform.url_key();
 
         match component {
-            BinaryComponent::Php | BinaryComponent::MySQL | BinaryComponent::MariaDB | BinaryComponent::Caddy | BinaryComponent::PostgreSQL | BinaryComponent::Ngrok => {
+            BinaryComponent::Php | BinaryComponent::MySQL | BinaryComponent::MariaDB | BinaryComponent::Caddy | BinaryComponent::PostgreSQL | BinaryComponent::Ngrok | BinaryComponent::Node => {
                 let version_info: Box<dyn Iterator<Item = &VersionInfo>> = match component {
                     BinaryComponent::Caddy => Box::new(config.binaries.caddy.versions.iter()),
                     BinaryComponent::Php => Box::new(config.binaries.php.versions.iter()),
@@ -902,6 +932,12 @@ impl RuntimeDownloader {
                             None => return None,
                         }
                     }
+                    BinaryComponent::Node => {
+                        match &config.binaries.node {
+                            Some(nc) => Box::new(nc.versions.iter()),
+                            None => return None,
+                        }
+                    }
                     _ => return None,
                 };
 
@@ -913,6 +949,7 @@ impl RuntimeDownloader {
                         BinaryComponent::MariaDB => Some(selection.mariadb.as_str()),
                         BinaryComponent::PostgreSQL => Some(selection.postgresql.as_str()),
                         BinaryComponent::Ngrok => Some(selection.ngrok.as_str()),
+                        BinaryComponent::Node => Some(selection.node.as_str()),
                         _ => None,
                     }
                 } else {
@@ -1008,6 +1045,7 @@ impl RuntimeDownloader {
             BinaryComponent::MariaDB => (config.binaries.mariadb.as_ref(), self.package_selection.as_ref().map(|s| s.mariadb.clone())),
             BinaryComponent::PostgreSQL => (config.binaries.postgresql.as_ref(), self.package_selection.as_ref().map(|s| s.postgresql.clone())),
             BinaryComponent::Ngrok => (config.binaries.ngrok.as_ref(), self.package_selection.as_ref().map(|s| s.ngrok.clone())),
+            BinaryComponent::Node => (config.binaries.node.as_ref(), self.package_selection.as_ref().map(|s| s.node.clone())),
             _ => return None,
         };
         let versions = &versions?.versions;
@@ -1221,13 +1259,15 @@ impl RuntimeDownloader {
             BinaryComponent::Adminer,
             BinaryComponent::Ngrok,
             BinaryComponent::Composer,
+            BinaryComponent::Node,
         ];
         let to_download: Vec<BinaryComponent> = candidates
             .into_iter()
             .filter(|c| {
                 let required = matches!(c, BinaryComponent::Caddy | BinaryComponent::Php)
                     && !installed.contains_key(c.binary_name());
-                required || !skip_list.contains(&c.binary_name())
+                required || (!skip_list.contains(&c.binary_name())
+                    && (*c != BinaryComponent::Node || node_targeted(skip_list)))
             })
             .collect();
 
@@ -1359,6 +1399,13 @@ impl RuntimeDownloader {
         // running after a reinstall to another version. Data lives outside runtime/.
         if let Some(prefix) = versioned_dir_prefix(component) {
             Self::remove_versioned_dirs(&runtime_dir, prefix)?;
+        }
+        // Node: other lines stay installed (switchable); only this line's older patch goes.
+        if component == BinaryComponent::Node {
+            let major = self.get_component_version(&component).split('.').next().unwrap_or_default().to_string();
+            if !major.is_empty() {
+                Self::remove_versioned_dirs(&runtime_dir, &format!("node-v{major}."))?;
+            }
         }
 
         // Determine extraction method based on file extension
@@ -1496,7 +1543,7 @@ impl RuntimeDownloader {
             Err(_) => return installed,
         };
 
-        for component in ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer"] {
+        for component in ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer", "node"] {
             let marker_file = runtime_dir.join(format!("{}_installed.txt", component));
             if let Ok(content) = fs::read_to_string(&marker_file) {
                 // Parse version from format: "version=1.2.3\ninstalled_at=..."
@@ -1514,7 +1561,7 @@ impl RuntimeDownloader {
 
     /// Uninstall a specific component by removing its marker file and binary files
     pub fn uninstall_component(&self, component: &str) -> Result<(), String> {
-        let valid_components = ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer"];
+        let valid_components = ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer", "node"];
         if !valid_components.contains(&component) {
             return Err(format!("Invalid component: {}", component));
         }
@@ -1561,6 +1608,10 @@ impl RuntimeDownloader {
                 }
             }
             "mysql" | "mariadb" => Self::remove_db_engine(&runtime_dir, component)?,
+            // Every installed Node.js version
+            "node" => {
+                Self::remove_versioned_dirs(&runtime_dir, "node-v")?;
+            }
             // runtime/composer/ only; PHP (and its CLI at runtime/php) stay
             "composer" => {
                 Self::remove_entries(&runtime_dir, &["composer"])?;
@@ -1687,6 +1738,44 @@ impl Default for RuntimeDownloader {
     fn default() -> Self {
         Self::new().expect("Failed to create RuntimeDownloader: no TLS backend available")
     }
+}
+
+/// Node.js is opt-in: only a targeted install (a skip list that leaves `node` out)
+/// fetches it. A full install (empty skip list) and the first-run wizard never do.
+fn node_targeted(skip_list: &[&str]) -> bool {
+    !skip_list.is_empty() && !skip_list.contains(&"node")
+}
+
+/// Installed Node.js versions: `runtime/node-v<version>-<os>-<arch>/` folders.
+pub fn installed_node_dirs(runtime_dir: &Path) -> Vec<(String, PathBuf)> {
+    let mut out: Vec<(String, PathBuf)> = fs::read_dir(runtime_dir)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter(|e| e.path().is_dir())
+        .filter_map(|e| {
+            let name = e.file_name().into_string().ok()?;
+            let version = name.strip_prefix("node-v")?.split('-').next()?.to_string();
+            Some((version, e.path()))
+        })
+        .collect();
+    out.sort();
+    out
+}
+
+/// Installed folder of the Node.js line `version` belongs to (matched by major, so a
+/// catalog patch bump doesn't orphan the installed copy).
+pub fn installed_node_dir(runtime_dir: &Path, version: &str) -> Option<PathBuf> {
+    let major = |v: &str| v.split('.').next().unwrap_or_default().to_string();
+    installed_node_dirs(runtime_dir).into_iter().find(|(v, _)| major(v) == major(version)).map(|(_, d)| d)
+}
+
+/// Folder holding `node`/`npm`/`npx` for the active Node.js (`version`'s line, else
+/// any installed one). Windows keeps them at the folder root, Linux/macOS in `bin/`.
+pub fn active_node_bin_dir(runtime_dir: &Path, version: &str) -> Option<PathBuf> {
+    let dir = installed_node_dir(runtime_dir, version)
+        .or_else(|| installed_node_dirs(runtime_dir).pop().map(|(_, d)| d))?;
+    Some(if cfg!(target_os = "windows") { dir } else { dir.join("bin") })
 }
 
 /// Folder-name prefix of components whose archives extract to a versioned directory.
@@ -1873,6 +1962,30 @@ mod tests {
         // Reinstalling the active engine
         let reinstall_mysql = ["caddy", "php", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok"];
         assert_eq!(db_for_download(true, MySQL, &reinstall_mysql), MySQL);
+    }
+
+    #[test]
+    fn node_is_opt_in_and_versions_sit_side_by_side() {
+        use super::{active_node_bin_dir, installed_node_dir, installed_node_dirs, node_targeted};
+        assert!(!node_targeted(&[]), "a full install never fetches Node");
+        assert!(!node_targeted(&["caddy", "node"]));
+        assert!(node_targeted(&["caddy", "php"]), "a targeted install does");
+
+        let rt = tempfile::TempDir::new().unwrap();
+        for d in ["node-v22.24.0-win-x64", "node-v26.15.0-linux-x64", "php"] {
+            std::fs::create_dir_all(rt.path().join(d)).unwrap();
+        }
+        let versions: Vec<String> = installed_node_dirs(rt.path()).into_iter().map(|(v, _)| v).collect();
+        assert_eq!(versions, ["22.24.0", "26.15.0"]);
+        // Matched by major: a catalog patch bump still finds the installed copy.
+        assert!(installed_node_dir(rt.path(), "26.16.0").unwrap().ends_with("node-v26.15.0-linux-x64"));
+        assert!(installed_node_dir(rt.path(), "24.24.0").is_none());
+        // Active falls back to the newest installed line.
+        assert!(active_node_bin_dir(rt.path(), "24.24.0").unwrap().to_string_lossy().contains("node-v26.15.0"));
+
+        RuntimeDownloader::remove_versioned_dirs(rt.path(), "node-v").unwrap();
+        assert!(installed_node_dirs(rt.path()).is_empty());
+        assert!(rt.path().join("php").exists(), "uninstalling Node leaves other runtimes");
     }
 
     #[test]

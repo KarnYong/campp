@@ -8,12 +8,15 @@ import { detectPlatform } from "../utils/platform";
 import { isAntivirusError, addDefenderExclusion } from "../utils/antivirus";
 import { formatBytes } from "../utils/format";
 import { LOGOS } from "../assets/logos";
+import { t } from "../i18n";
 
 interface ReinstallDialogProps {
   componentKey: string;
   displayName: string;
   /** Installed version, or null when this is a fresh install. */
   currentVersion: string | null;
+  /** Version id to preselect instead of the saved one (Node.js switch to a version not installed yet). */
+  initialId?: string;
   onClose: (changed: boolean) => void;
 }
 
@@ -26,15 +29,16 @@ const DEFAULT_SELECTION: PackageSelection = {
   adminer: "adminer-5.1",
   ngrok: "ngrok-3",
   composer: "composer-2",
+  node: "node-26",
 };
 
 // All but the target go in the skip list. The backend still installs
 // Caddy/PHP if they are missing.
-const ALL_COMPONENTS = ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer"];
+const ALL_COMPONENTS = ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer", "node"];
 
 type Phase = "select" | "running" | "done" | "error";
 
-export function ReinstallDialog({ componentKey, displayName, currentVersion, onClose }: ReinstallDialogProps) {
+export function ReinstallDialog({ componentKey, displayName, currentVersion, initialId, onClose }: ReinstallDialogProps) {
   const caddyVersion = useCaddyVersion();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [phase, setPhase] = useState<Phase>("select");
@@ -60,10 +64,14 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
       .then(([pkgs, loaded]) => {
         setPackages(pkgs);
         setSettings(loaded);
-        setSelection({ ...DEFAULT_SELECTION, ...loaded.package_selection });
+        setSelection({
+          ...DEFAULT_SELECTION,
+          ...loaded.package_selection,
+          ...(initialId ? { [componentKey]: initialId } : {}),
+        });
         setPassword((isPostgres ? loaded.postgres_root_password : loaded.mysql_root_password) || "");
       })
-      .catch((e) => setError(`Failed to load available versions: ${e}`));
+      .catch((e) => setError(t("Failed to load available versions: {error}", { error: String(e) })));
 
     const unlisten = listen<DownloadProgress>("download-progress", (e) => setProgress(e.payload));
     return () => {
@@ -73,7 +81,7 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
 
   const run = async () => {
     if (needsPassword && !password.trim()) {
-      setError(`${displayName} root password is required.`);
+      setError(t("{name} root password is required.", { name: displayName }));
       return;
     }
     setError(null);
@@ -104,7 +112,7 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
     try {
       await addDefenderExclusion();
     } catch (e) {
-      setError(`Failed to add Defender exclusion: ${e}`);
+      setError(t("Failed to add Defender exclusion: {error}", { error: String(e) }));
       setIsFixingAv(false);
       return;
     }
@@ -120,15 +128,15 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
 
   const indeterminate = progress?.step === "extracting" || progress?.step === "installing";
   const stepLabel = !progress
-    ? "Preparing…"
+    ? t("Preparing…")
     : progress.step === "downloading"
-      ? `Downloading ${progress.componentDisplay}`
+      ? t("Downloading {component}", { component: progress.componentDisplay })
       : progress.step === "extracting"
-        ? `Extracting ${progress.componentDisplay}`
+        ? t("Extracting {component}", { component: progress.componentDisplay })
         : progress.step === "installing"
-          ? "Setting up components…"
-          : "Finishing…";
-  const verb = currentVersion ? "Reinstall" : "Install";
+          ? t("Setting up components…")
+          : t("Finishing…");
+  const verb = currentVersion ? t("Reinstall") : t("Install");
 
   return (
     <dialog
@@ -144,9 +152,9 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
         <span className="logo-tile"><img src={LOGOS[componentKey]} alt="" /></span>
         <div>
           <h3 id="reinstall-title">
-            {verb} {displayName}
+            {currentVersion ? t("Reinstall {name}", { name: displayName }) : t("Install {name}", { name: displayName })}
           </h3>
-          <p>{currentVersion ? <>Installed: <span className="mono">v{currentVersion}</span></> : "Not installed"}</p>
+          <p>{currentVersion ? <>{t("Installed:")} <span className="mono">v{currentVersion}</span></> : t("Not installed")}</p>
         </div>
       </header>
 
@@ -154,10 +162,10 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
         {phase === "select" && (
           <>
             {componentKey === "caddy" ? (
-              <p className="wiz-muted">Caddy is installed at the bundled version{caddyVersion ? ` (v${caddyVersion})` : ""}.</p>
+              <p className="wiz-muted">{caddyVersion ? t("Caddy is installed at the bundled version (v{version}).", { version: caddyVersion }) : t("Caddy is installed at the bundled version.")}</p>
             ) : (
               <div className="field">
-                <label htmlFor="reinstall-version">Version</label>
+                <label htmlFor="reinstall-version">{t("Version")}</label>
                 <select
                   id="reinstall-version"
                   className="input"
@@ -165,7 +173,7 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
                   disabled={!packages}
                   onChange={(e) => setSelection({ ...selection, [componentKey]: e.target.value })}
                 >
-                  {!packages && <option>Loading…</option>}
+                  {!packages && <option>{t("Loading…")}</option>}
                   {options.map((pkg) => (
                     <option key={pkg.id} value={pkg.id}>
                       {pkg.display_name}
@@ -179,12 +187,12 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
             )}
             {needsPassword && (
               <div className="field">
-                <label htmlFor="reinstall-password">Root password</label>
+                <label htmlFor="reinstall-password">{t("Root password")}</label>
                 <PasswordInput
                   id="reinstall-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder={`Password for the ${displayName} root user`}
+                  placeholder={t("Password for the {name} root user", { name: displayName })}
                   autoComplete="new-password"
                 />
               </div>
@@ -220,7 +228,7 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
 
         {phase === "done" && (
           <div className="success-box success-box-text">
-            {displayName} {currentVersion ? "reinstalled" : "installed"} successfully.
+            {currentVersion ? t("{name} reinstalled successfully.", { name: displayName }) : t("{name} installed successfully.", { name: displayName })}
             {progress?.warning && <div className="wiz-small">⚠ {progress.warning}</div>}
           </div>
         )}
@@ -231,7 +239,7 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
             {phase === "error" && isAntivirusError(error) && detectPlatform() === "windows" && (
               <div className="wiz-error__actions">
                 <button type="button" onClick={fixAvAndRetry} disabled={isFixingAv} className="btn-primary btn-xs">
-                  {isFixingAv ? "Adding exclusion…" : "Add Defender exclusion & retry"}
+                  {isFixingAv ? t("Adding exclusion…") : t("Add Defender exclusion & retry")}
                 </button>
               </div>
             )}
@@ -243,7 +251,7 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
         {phase === "select" && (
           <>
             <button type="button" className="btn-secondary btn-sm" onClick={close}>
-              Cancel
+              {t("Cancel")}
             </button>
             <button type="button" className="btn-primary btn-sm" onClick={run} disabled={!packages}>
               {verb}
@@ -252,22 +260,22 @@ export function ReinstallDialog({ componentKey, displayName, currentVersion, onC
         )}
         {phase === "running" && (
           <button type="button" className="btn-secondary btn-sm" disabled>
-            Installing…
+            {t("Installing…")}
           </button>
         )}
         {phase === "error" && (
           <>
             <button type="button" className="btn-secondary btn-sm" onClick={close}>
-              Close
+              {t("Close")}
             </button>
             <button type="button" className="btn-primary btn-sm" onClick={run}>
-              Retry
+              {t("Retry")}
             </button>
           </>
         )}
         {phase === "done" && (
           <button type="button" className="btn-primary btn-sm" onClick={close}>
-            Done
+            {t("Done")}
           </button>
         )}
       </footer>

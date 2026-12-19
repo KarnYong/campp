@@ -513,9 +513,9 @@
       "versions": [
         {
           "id": "ngrok-3",
-          "version": "3.39.13",
+          "version": "3.39.14",
           "selected": true,
-          "display_name": "ngrok 3.39.13",
+          "display_name": "ngrok 3.39.14",
           "urls": {
             "windowsX64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-windows-amd64.zip",
             "windowsArm64": "https://bin.ngrok.com/c/bNyj1mQVY4c/ngrok-v3-stable-windows-arm64.zip",
@@ -531,14 +531,14 @@
       "versions": [
         {
           "id": "composer-2",
-          "version": "2.11.3",
+          "version": "2.11.4",
           "selected": true,
-          "display_name": "Composer 2.11.3 (Latest)",
+          "display_name": "Composer 2.11.4 (Latest)",
           "eol": false,
           "lts": false,
-          "checksum": "04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec",
-          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/composer-2.11.3/composer.phar",
-          "fallback_url": "https://getcomposer.org/download/2.11.3/composer.phar"
+          "checksum": "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de",
+          "url": "https://github.com/KarnYong/campp-runtime-binaries/releases/download/composer-2.11.4/composer.phar",
+          "fallback_url": "https://getcomposer.org/download/2.11.4/composer.phar"
         }
       ]
     },
@@ -646,6 +646,85 @@
             "linuxArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.2.32-cli-linux-aarch64.tar.gz",
             "macOSX64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.2.32-cli-macos-x86_64.tar.gz",
             "macOSArm64": "https://dl.static-php.dev/static-php-cli/bulk/php-8.2.32-cli-macos-aarch64.tar.gz"
+          }
+        }
+      ]
+    },
+    "node": {
+      "versions": [
+        {
+          "id": "node-26",
+          "version": "26.15.0",
+          "selected": true,
+          "display_name": "Node.js 26.15.0 (Active LTS)",
+          "eol": false,
+          "lts": true,
+          "min_app_version": "0.7.0",
+          "checksums": {
+            "windowsX64": "879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97f53",
+            "windowsArm64": "bc314197252db356d936f0e3d9c5e6f7fe3440769d1e34360994dae99cbdf32b",
+            "linuxX64": "a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0",
+            "linuxArm64": "7fee839b2ac4e5f1ed4cf56c2e484b317e9ca8e06b7829fa10ba465a98251e67",
+            "macOSX64": "4cb7bb2d4757f21159359588d340a77df31c6055af4948e0891de910474f7f06",
+            "macOSArm64": "6de622de10ad1bd66a25d6d5d9cef09aafc9b9985a79e83dfa0d52f0c93be406"
+          },
+          "urls": {
+            "windowsX64": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip",
+            "windowsArm64": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-arm64.zip",
+            "linuxX64": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz",
+            "linuxArm64": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-arm64.tar.gz",
+            "macOSX64": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-x64.tar.gz",
+            "macOSArm64": "https://nodejs.org/dist/v26.15.0/node-v26.15.0-darwin-arm64.tar.gz"
+          }
+        },
+        {
+          "id": "node-24",
+          "version": "24.24.0",
+          "selected": false,
+          "display_name": "Node.js 24.24.0 (Maintenance LTS)",
+          "eol": false,
+          "lts": true,
+          "min_app_version": "0.7.0",
+          "checksums": {
+            "windowsX64": "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc",
+            "windowsArm64": "e182bd1026a6811c5ef22d8380dcc0bbb78006f752ee911f830f9b418e0da22f",
+            "linuxX64": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
+            "linuxArm64": "b6f6681e3560e4d61ffbcd6686e25640624276f4b6b28015647bbeee0fb9a5a8",
+            "macOSX64": "584e8ea7a28ae61bd74d550c23883026b6febf7c0def35588a0ff62128875272",
+            "macOSArm64": "a729e07b7a04780eaf657544ab0a6d6c25a64a06f835cbc4caf50d9fe4126e14"
+          },
+          "urls": {
+            "windowsX64": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip",
+            "windowsArm64": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-arm64.zip",
+            "linuxX64": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.gz",
+            "linuxArm64": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-arm64.tar.gz",
+            "macOSX64": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-x64.tar.gz",
+            "macOSArm64": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-darwin-arm64.tar.gz"
+          }
+        },
+        {
+          "id": "node-22",
+          "version": "22.24.0",
+          "selected": false,
+          "display_name": "Node.js 22.24.0 (Maintenance LTS)",
+          "eol": false,
+          "lts": true,
+          "min_app_version": "0.7.0",
+          "checksums": {
+            "windowsX64": "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366",
+            "windowsArm64": "05f458a6f16a9f035b1ee8e007416892b081fc3e3ce89f8f60feba99a8efae61",
+            "linuxX64": "041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463",
+            "linuxArm64": "c43161714546e5d65752727747aa2cec49248b03429bc26d406a8c1b097cee85",
+            "macOSX64": "c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34a486478741",
+            "macOSArm64": "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b"
+          },
+          "urls": {
+            "windowsX64": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip",
+            "windowsArm64": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-arm64.zip",
+            "linuxX64": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.gz",
+            "linuxArm64": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-arm64.tar.gz",
+            "macOSX64": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-x64.tar.gz",
+            "macOSArm64": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz"
           }
         }
       ]

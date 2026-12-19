@@ -21,6 +21,7 @@ import { LOGOS } from "../assets/logos";
 import { formatBytes } from "../utils/format";
 import logoUrl from "../assets/melivecode-logo.png";
 import { Icon } from "./icons";
+import { t } from "../i18n";
 
 interface FirstRunWizardProps {
   onComplete: () => void;
@@ -74,6 +75,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
     adminer: "adminer-5.1",
     ngrok: "ngrok-3",
     composer: "composer-2",
+    node: "node-26",
     db_engine: "mysql",
   });
   // Version labels come from the loaded runtime catalog, never a built-in list (spec 007).
@@ -176,11 +178,11 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
     setError(null);
 
     if (enabledComponents[dbKey] && !mysqlPassword.trim()) {
-      setError(`${dbName} password is required.`);
+      setError(t("{db} password is required.", { db: dbName }));
       return;
     }
     if (enabledComponents.postgresql && !postgresPassword.trim()) {
-      setError("PostgreSQL password is required.");
+      setError(t("PostgreSQL password is required."));
       return;
     }
 
@@ -284,7 +286,8 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
 
     // Merge existing skip list + user-disabled components
     const disabled = getDisabledComponents();
-    const skipList = [...new Set([...existingSkipList, ...disabled])];
+    // Node.js isn't part of first run: install it later from Components.
+    const skipList = [...new Set([...existingSkipList, ...disabled, "node"])];
     setLastSkipList(skipList);
 
     try {
@@ -321,7 +324,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
     try {
       await addDefenderExclusion();
     } catch (e) {
-      setError(`Failed to add Defender exclusion: ${e}`);
+      setError(t("Failed to add Defender exclusion: {error}", { error: String(e) }));
       setIsFixingAv(false);
       return;
     }
@@ -337,7 +340,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
     try {
       await addDefenderExclusion();
     } catch (e) {
-      setError(`Failed to add Defender exclusion: ${e}`);
+      setError(t("Failed to add Defender exclusion: {error}", { error: String(e) }));
       setIsFixingAv(false);
       return;
     }
@@ -345,11 +348,11 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
     setStep("download");
     // Reinstall ngrok only — skip every other component. Caddy/PHP are required
     // so they come along, but the DB/phpMyAdmin/etc. are skipped.
-    const skipList = ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "composer"];
+    const skipList = ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "composer", "node"];
     try {
       await invoke("download_runtime_with_skip", { packageSelection, skipList });
     } catch (e) {
-      setError(`Failed to reinstall ngrok: ${e}`);
+      setError(t("Failed to reinstall ngrok: {error}", { error: String(e) }));
       setStep("confirm");
     }
   };
@@ -363,7 +366,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
         disabled={isFixingAv}
         className="btn-primary btn-xs"
       >
-        {isFixingAv ? "Adding exclusion…" : "Add Defender exclusion & retry"}
+        {isFixingAv ? t("Adding exclusion…") : t("Add Defender exclusion & retry")}
       </button>
     ) : null;
 
@@ -393,7 +396,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
       if (existingList.length > 0) {
         onComplete();
       } else {
-        void showAlert("No existing installation found", "Please download the runtime components to continue.");
+        void showAlert(t("No existing installation found"), t("Please download the runtime components to continue."));
       }
     } catch (err) {
       console.error("Failed to check existing components:", err);
@@ -422,20 +425,20 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
     switch (progress.step) {
       case "downloading":
         return progress.componentDisplay
-          ? `Download ${progress.componentDisplay}`
-          : "Downloading...";
+          ? t("Download {component}", { component: progress.componentDisplay })
+          : t("Downloading...");
       case "extracting":
         return progress.componentDisplay
-          ? `Extract ${progress.componentDisplay}`
-          : "Extracting...";
+          ? t("Extract {component}", { component: progress.componentDisplay })
+          : t("Extracting...");
       case "installing":
-        return "Installing...";
+        return t("Installing...");
       case "complete":
-        return "Installation complete!";
+        return t("Installation complete!");
       case "error":
-        return "An error occurred";
+        return t("An error occurred");
       default:
-        return "Preparing...";
+        return t("Preparing...");
     }
   };
 
@@ -451,7 +454,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
     }
   };
 
-  const STEPS = ["Welcome", "Components", "Review", "Install", "Done"];
+  const STEPS = [t("Welcome"), t("Components"), t("Review"), t("Install"), t("Done")];
   const currentStepNum = getStepNumber();
   const versionOf = (key: string): string | undefined => {
     if (key === "caddy") return caddyVersion;
@@ -463,13 +466,13 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
     error && (
       <div className="error-box wiz-error">
         <p className="error-box-text">
-          <strong>Error:</strong> {error}
+          <strong>{t("Error:")}</strong> {error}
         </p>
         {(dismissable || avFixButton) && (
           <div className="wiz-error__actions">
             {dismissable && (
               <button onClick={() => setError(null)} className="btn-secondary btn-xs btn-danger">
-                Dismiss
+                {t("Dismiss")}
               </button>
             )}
             {avFixButton}
@@ -488,7 +491,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
             <div>
               <h1>CAMPP</h1>
               <span>
-                Local web development stack · v{pkg.version} · {detectPlatform()}
+                {t("Local web development stack")} · v{pkg.version} · {detectPlatform()}
               </span>
             </div>
           </div>
@@ -501,15 +504,15 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
               }
             }}
             className="icon-btn"
-            title="Read User Manual"
-            aria-label="Read User Manual"
+            title={t("Read User Manual")}
+            aria-label={t("Read User Manual")}
           >
             <Icon name="help" />
           </button>
         </header>
 
         {/* Step indicator */}
-        <ol className="wiz-steps" aria-label="Setup progress">
+        <ol className="wiz-steps" aria-label={t("Setup progress")}>
           {STEPS.map((label, i) => {
             const n = i + 1;
             const state = currentStepNum > n || step === "complete" ? "done" : currentStepNum === n ? "active" : "todo";
@@ -532,11 +535,9 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
           {step === "welcome" && (
             <>
               <div className="wiz__intro">
-                <h2>Welcome to CAMPP</h2>
+                <h2>{t("Welcome to CAMPP")}</h2>
                 <p>
-                  CAMPP needs a few runtime binaries: Caddy, PHP-FPM, {dbName} and
-                  phpMyAdmin. You pick the versions on the next screen. Everything installs into the CAMPP folder, so
-                  no admin rights are needed.
+                  {t("CAMPP needs a few runtime binaries: Caddy, PHP-FPM, {db} and phpMyAdmin. You pick the versions on the next screen. Everything installs into the CAMPP folder, so no admin rights are needed.", { db: dbName })}
                 </p>
               </div>
               <div className="wiz-logos" aria-hidden="true">
@@ -548,11 +549,11 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
               </div>
               {hasExistingOnWelcome ? (
                 <div className="success-box success-box-text">
-                  <strong>Existing installation detected.</strong> Use it as-is, or download fresh binaries.
+                  <strong>{t("Existing installation detected.")}</strong> {t("Use it as-is, or download fresh binaries.")}
                 </div>
               ) : (
                 <div className="info-box">
-                  <strong>Estimated download size:</strong> ~150 MB
+                  <strong>{t("Estimated download size:")}</strong> ~150 MB
                 </div>
               )}
             </>
@@ -562,8 +563,8 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
           {step === "packages" && (
             <>
               <div className="wiz__intro">
-                <h2>Choose components</h2>
-                <p>Select versions and set root passwords for the databases you want to install.</p>
+                <h2>{t("Choose components")}</h2>
+                <p>{t("Select versions and set root passwords for the databases you want to install.")}</p>
               </div>
               <PackageSelector
                 onSelectionChange={handlePackageChange}
@@ -584,7 +585,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
           {step === "dependencies" && dependencyCheckResult && (
             <>
               <div className="wiz__intro">
-                <h2 className="text-bad">Missing system dependencies</h2>
+                <h2 className="text-bad">{t("Missing system dependencies")}</h2>
                 <p>{dependencyCheckResult.platform_notes}</p>
               </div>
               <div className="wiz-stack">
@@ -603,7 +604,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
                     </div>
                   ))}
               </div>
-              <p className="wiz-muted wiz-small">After installing the dependencies, click "Retry Check" to continue.</p>
+              <p className="wiz-muted wiz-small">{t("After installing the dependencies, click \"Retry Check\" to continue.")}</p>
             </>
           )}
 
@@ -611,8 +612,8 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
           {step === "confirm" && (
             <>
               <div className="wiz__intro">
-                <h2>Review installation</h2>
-                <p>Some components are already installed. Keep them, or replace everything.</p>
+                <h2>{t("Review installation")}</h2>
+                <p>{t("Some components are already installed. Keep them, or replace everything.")}</p>
               </div>
               <div className="list-box">
                 {existingComponents.map((component) => {
@@ -626,7 +627,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
                       <div className="list-row__main">
                         <span>{component.displayName}</span>
                         <span className="wiz-muted">
-                          {isDisabled ? "Skipped" : component.isExisting ? "Installed, will be replaced" : "New"}
+                          {isDisabled ? t("Skipped") : component.isExisting ? t("Installed, will be replaced") : t("New")}
                         </span>
                       </div>
                       <div className="wiz-ver mono">
@@ -636,10 +637,10 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
                           <>
                             <s className="wiz-muted">{component.version}</s>
                             <span className="wiz-muted">→</span>
-                            <span className="text-ok">{newVersion || "Unknown"}</span>
+                            <span className="text-ok">{newVersion || t("Unknown")}</span>
                           </>
                         ) : (
-                          <span className="text-ok">{newVersion || "Unknown"}</span>
+                          <span className="text-ok">{newVersion || t("Unknown")}</span>
                         )}
                       </div>
                     </div>
@@ -661,10 +662,10 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
                     {progress.version && <span className="port-chip mono">{progress.version}</span>}
                   </h2>
                   <p className="wiz-muted">
-                    {progress.step === "downloading" && "Downloading files to your computer..."}
-                    {progress.step === "extracting" && "Extracting archive files..."}
-                    {progress.step === "installing" && "Setting up components..."}
-                    {progress.step === "error" && "Something went wrong."}
+                    {progress.step === "downloading" && t("Downloading files to your computer...")}
+                    {progress.step === "extracting" && t("Extracting archive files...")}
+                    {progress.step === "installing" && t("Setting up components...")}
+                    {progress.step === "error" && t("Something went wrong.")}
                   </p>
                 </div>
                 {progress.step === "downloading" && progress.totalBytes > 0 && (
@@ -703,8 +704,8 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
             <>
               <div className="wiz-done">
                 <span className="wiz-done__check" aria-hidden="true">✓</span>
-                <h2>You're all set</h2>
-                <p className="wiz-muted">Runtime binaries installed successfully.</p>
+                <h2>{t("You're all set")}</h2>
+                <p className="wiz-muted">{t("Runtime binaries installed successfully.")}</p>
               </div>
               {progress.warning && (
                 <div className="warn-box">
@@ -712,7 +713,7 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
                     <span>⚠ {progress.warning}</span>
                     {isAntivirusError(progress.warning) && currentPlatform === "windows" && (
                       <button onClick={handleRetryNgrokFromBanner} disabled={isFixingAv} className="btn-primary btn-xs">
-                        {isFixingAv ? "Adding exclusion…" : "Add Defender exclusion & retry ngrok"}
+                        {isFixingAv ? t("Adding exclusion…") : t("Add Defender exclusion & retry ngrok")}
                       </button>
                     )}
                   </div>
@@ -753,53 +754,53 @@ export function FirstRunWizard({ onComplete, ...props }: FirstRunWizardProps) {
               <>
                 {hasExistingOnWelcome && (
                   <button onClick={handleSkipFromWelcome} className="btn-secondary btn-sm">
-                    Use Existing
+                    {t("Use Existing")}
                   </button>
                 )}
                 <button onClick={handleNext} className="btn-primary btn-sm">
-                  {hasExistingOnWelcome ? "Download Fresh" : "Get Started"}
+                  {hasExistingOnWelcome ? t("Download Fresh") : t("Get Started")}
                 </button>
               </>
             )}
             {step === "packages" && (
               <>
                 <button onClick={handleBack} className="btn-secondary btn-sm wiz__back">
-                  Back
+                  {t("Back")}
                 </button>
                 <button onClick={startDownload} className="btn-primary btn-sm">
-                  Download & Install
+                  {t("Download & Install")}
                 </button>
               </>
             )}
             {step === "dependencies" && (
               <>
                 <button onClick={handleBack} className="btn-secondary btn-sm wiz__back">
-                  Back
+                  {t("Back")}
                 </button>
                 <button onClick={startDownload} className="btn-primary btn-sm">
-                  Retry Check
+                  {t("Retry Check")}
                 </button>
               </>
             )}
             {step === "confirm" && (
               <>
                 <button onClick={handleCancel} className="btn-secondary btn-sm wiz__back">
-                  Back
+                  {t("Back")}
                 </button>
                 <button onClick={handleSkipToDashboard} className="btn-secondary btn-sm">
-                  Use Existing
+                  {t("Use Existing")}
                 </button>
                 <button onClick={handleSkipExisting} className="btn-secondary btn-sm">
-                  Keep & Install
+                  {t("Keep & Install")}
                 </button>
                 <button onClick={handleOverwriteAll} className="btn-primary btn-sm">
-                  Install All
+                  {t("Install All")}
                 </button>
               </>
             )}
             {step === "complete" && (
               <button onClick={onComplete} className="btn-primary btn-sm">
-                Continue to Dashboard
+                {t("Continue to Dashboard")}
               </button>
             )}
           </footer>

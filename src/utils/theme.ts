@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 export type ThemeMode = "system" | "light" | "dark";
 
 /**
@@ -17,8 +19,8 @@ export function applyTheme(mode?: string) {
 
 export function themeLabel(mode?: string): string {
   switch (mode) {
-    case "light": return "Always light";
-    case "dark": return "Always dark";
-    default: return "Match your operating system";
+    case "light": return t("Always light");
+    case "dark": return t("Always dark");
+    default: return t("Match your operating system");
   }
 }

@@ -1,0 +1,1 @@
+{"version": 1, "prompts": [{"id": "php", "group": "PHP", "label": "Plain PHP", "requires": ["php"], "task": ["Create {{name}}."]}]}

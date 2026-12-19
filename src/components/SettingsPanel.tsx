@@ -7,6 +7,7 @@ import { useState, useEffect, useCallback } from "react";
 import { AppSettings, dbKeyFor, getDatabaseDisplayName } from "../types/services";
 import { detectPlatform } from "../utils/platform";
 import { LOGOS } from "../assets/logos";
+import { t } from "../i18n";
 
 interface SettingsPanelProps {
   onClose: () => void;
@@ -46,7 +47,7 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
       const loaded = await invoke<AppSettings>("get_settings");
       setSettings(loaded);
     } catch (e) {
-      setError(`Failed to load settings: ${e}`);
+      setError(t("Failed to load settings: {error}", { error: String(e) }));
     } finally {
       setLoading(false);
     }
@@ -79,11 +80,11 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
     setSuccess(null);
     try {
       await invoke("delete_all_data");
-      setSuccess("All projects and databases deleted. The databases start empty next time.");
+      setSuccess(t("All projects and databases deleted. The databases start empty next time."));
       setConfirmingWipe(false);
       onSettingsChanged?.();
     } catch (e) {
-      setError(`Delete failed: ${e}`);
+      setError(t("Delete failed: {error}", { error: String(e) }));
     } finally {
       setWiping(false);
     }
@@ -98,11 +99,11 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
   const handleSave = async () => {
     // A blank root password would silently open the database to anyone with access.
     if (isInstalled(dbComponentKey) && !mysqlPw.trim()) {
-      setError(`${getDatabaseDisplayName()} root password can't be empty.`);
+      setError(t("{name} root password can't be empty.", { name: getDatabaseDisplayName() }));
       return;
     }
     if (isInstalled("postgresql") && !pgPw.trim()) {
-      setError("PostgreSQL root password can't be empty.");
+      setError(t("{name} root password can't be empty.", { name: "PostgreSQL" }));
       return;
     }
     setSaving(true);
@@ -115,48 +116,48 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
       setSettings(toSave);
       setNewMysqlPw("");
       setNewPgPw("");
-      setSuccess("Settings saved successfully!");
+      setSuccess(t("Settings saved successfully!"));
       onSettingsChanged?.();
     } catch (e) {
-      setError(`Failed to save settings: ${e}`);
+      setError(t("Failed to save settings: {error}", { error: String(e) }));
     } finally {
       setSaving(false);
     }
   };
 
   if (loading) {
-    return <p className="page-loading">Loading settings…</p>;
+    return <p className="page-loading">{t("Loading settings…")}</p>;
   }
 
   const ports: { id: string; field: keyof AppSettings; label: string; hint: string; key: string }[] = [
-    { id: "web-port", field: "web_port", label: "Web server", hint: "Caddy", key: "caddy" },
-    { id: "php-port", field: "php_port", label: "PHP-FPM", hint: "Internal FastCGI", key: "php" },
-    { id: "mysql-port", field: "mysql_port", label: getDatabaseDisplayName(), hint: "Database", key: dbComponentKey },
-    { id: "postgres-port", field: "postgres_port", label: "PostgreSQL", hint: "Database", key: "postgresql" },
+    { id: "web-port", field: "web_port", label: t("Web server"), hint: "Caddy", key: "caddy" },
+    { id: "php-port", field: "php_port", label: "PHP-FPM", hint: t("Internal FastCGI"), key: "php" },
+    { id: "mysql-port", field: "mysql_port", label: getDatabaseDisplayName(), hint: t("Database"), key: dbComponentKey },
+    { id: "postgres-port", field: "postgres_port", label: "PostgreSQL", hint: t("Database"), key: "postgresql" },
   ];
 
   return (
     <div className="page" {...props}>
       {wiping && (
-        <BusyDialog title="Deleting projects and databases" detail="Removing your projects and all database data." />
+        <BusyDialog title={t("Deleting projects and databases")} detail={t("Removing your projects and all database data.")} />
       )}
       <header className="main__header">
         <div>
-          <h2>Settings</h2>
-          <p>Changes apply the next time services start.</p>
+          <h2>{t("Settings")}</h2>
+          <p>{t("Changes apply the next time services start.")}</p>
         </div>
         <div className="main__actions">
           <button type="button" className="btn-secondary btn-sm" onClick={onClose} disabled={saving}>
-            Cancel
+            {t("Cancel")}
           </button>
           <button
             type="button"
             className="btn-primary btn-sm"
             onClick={handleSave}
             disabled={saving || servicesActive}
-            title={servicesActive ? "Stop all services first" : undefined}
+            title={servicesActive ? t("Stop all services first") : undefined}
           >
-            {saving ? "Saving…" : "Save changes"}
+            {saving ? t("Saving…") : t("Save changes")}
           </button>
         </div>
       </header>
@@ -174,7 +175,7 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
 
       {servicesActive && (
         <div className="warn-box">
-          <span>Stop all services to change settings. Ports, network and passwords can't be changed while services are running.</span>
+          <span>{t("Stop all services to change settings. Ports, network and passwords can't be changed while services are running.")}</span>
         </div>
       )}
 
@@ -184,30 +185,29 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
       <section className="card-section" aria-labelledby="s-network">
         <div className="card-section--row">
           <div className="card-section__head">
-            <h3 id="s-network">Network</h3>
+            <h3 id="s-network">{t("Network")}</h3>
             <p>
               {settings.listen_all_interfaces
-                ? "Reachable from other devices on your network"
-                : "Reachable only from this computer"}
+                ? t("Reachable from other devices on your network")
+                : t("Reachable only from this computer")}
             </p>
           </div>
-          <div className="seg" role="group" aria-label="Network mode">
+          <div className="seg" role="group" aria-label={t("Network mode")}>
             <button
               type="button"
               aria-pressed={!settings.listen_all_interfaces}
               onClick={() => setSettings({ ...settings, listen_all_interfaces: false })}
             >
-              Local only
+              {t("Local only")}
             </button>
             <button
               type="button"
               aria-pressed={!!settings.listen_all_interfaces}
               onClick={async () => {
                 if (!settings.listen_all_interfaces && !(await showConfirm(
-                  "Enable LAN mode?",
-                  "LAN mode exposes your development services to all devices on your network. " +
-                  "Only use this on trusted, private networks.",
-                  "Enable LAN mode",
+                  t("Enable LAN mode?"),
+                  t("LAN mode exposes your development services to all devices on your network. Only use this on trusted, private networks."),
+                  t("Enable LAN mode"),
                   true
                 ))) {
                   return;
@@ -225,14 +225,13 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
               <path d="M12 3l9.5 17H2.5z" />
               <path d="M12 10v4M12 17h.01" />
             </svg>
-            <span>LAN mode exposes your dev services to every device on this network. Use it only on trusted networks and check your firewall.</span>
+            <span>{t("LAN mode exposes your dev services to every device on this network. Use it only on trusted networks and check your firewall.")}</span>
           </div>
         )}
         {settings.listen_all_interfaces && weakDbPassword && (
           <div className="warn-box" role="alert">
             <span>
-              A database root password is weak (shorter than 8 characters or easy to guess). Other devices can try it
-              against MySQL, PostgreSQL, phpMyAdmin and Adminer. Set a stronger one under Database passwords.
+              {t("A database root password is weak (shorter than 8 characters or easy to guess). Other devices can try it against MySQL, PostgreSQL, phpMyAdmin and Adminer. Set a stronger one under Database passwords.")}
             </span>
           </div>
         )}
@@ -241,8 +240,8 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
       {/* Ports */}
       <section className="card-section" aria-labelledby="s-ports">
         <div className="card-section__head">
-          <h3 id="s-ports">Ports</h3>
-          <p>Non-default ports, so CAMPP runs without admin rights.</p>
+          <h3 id="s-ports">{t("Ports")}</h3>
+          <p>{t("Non-default ports, so CAMPP runs without admin rights.")}</p>
         </div>
         <div className="tile-grid">
           {ports.map((p) => {
@@ -252,7 +251,7 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
                 <span className="logo-tile logo-tile--sm"><img src={LOGOS[p.key]} alt="" /></span>
                 <label htmlFor={p.id} className="tile__label">
                   <span>{p.label}</span>
-                  <span>{installed ? p.hint : "Not installed"}</span>
+                  <span>{installed ? p.hint : t("Not installed")}</span>
                 </label>
                 <input
                   id={p.id}
@@ -274,20 +273,20 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
       {isInstalled("ngrok") && (
         <section className="card-section card-section--row" aria-labelledby="s-ngrok">
           <div className="card-section__head">
-            <h3 id="s-ngrok">ngrok tunnel</h3>
+            <h3 id="s-ngrok">{t("ngrok tunnel")}</h3>
             <p>
-              Share your local site publicly. Get a free token at{" "}
+              {t("Share your local site publicly. Get a free token at")}{" "}
               <a className="link" href="https://dashboard.ngrok.com/signup" target="_blank" rel="noopener noreferrer">ngrok.com</a>.
             </p>
           </div>
           <div className="field">
-            <label htmlFor="ngrok-token">Authtoken</label>
+            <label htmlFor="ngrok-token">{t("Authtoken")}</label>
             <PasswordInput
               id="ngrok-token"
               className="mono"
               value={settings.ngrok_authtoken || ""}
               onChange={(e) => setSettings({ ...settings, ngrok_authtoken: e.target.value })}
-              placeholder="Paste your ngrok authtoken"
+              placeholder={t("Paste your ngrok authtoken")}
             />
           </div>
         </section>
@@ -298,29 +297,29 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
       {(isInstalled(dbComponentKey) || isInstalled("postgresql")) && (
         <section className="card-section" aria-labelledby="s-db-passwords">
           <div className="card-section__head">
-            <h3 id="s-db-passwords">Database passwords</h3>
-            <p>Set a new root password. Leave a field empty to keep the current one. Applied the next time the database starts.</p>
+            <h3 id="s-db-passwords">{t("Database passwords")}</h3>
+            <p>{t("Set a new root password. Leave a field empty to keep the current one. Applied the next time the database starts.")}</p>
           </div>
           {isInstalled(dbComponentKey) && (
             <div className="field">
-              <label htmlFor="mysql-password">New {getDatabaseDisplayName()} root password</label>
+              <label htmlFor="mysql-password">{t("New {name} root password", { name: getDatabaseDisplayName() })}</label>
               <PasswordInput
                 id="mysql-password"
                 value={newMysqlPw}
                 onChange={(e) => setNewMysqlPw(e.target.value)}
-                placeholder="Leave empty to keep the current password"
+                placeholder={t("Leave empty to keep the current password")}
                 autoComplete="new-password"
               />
             </div>
           )}
           {isInstalled("postgresql") && (
             <div className="field">
-              <label htmlFor="postgres-password">New PostgreSQL root password</label>
+              <label htmlFor="postgres-password">{t("New {name} root password", { name: "PostgreSQL" })}</label>
               <PasswordInput
                 id="postgres-password"
                 value={newPgPw}
                 onChange={(e) => setNewPgPw(e.target.value)}
-                placeholder="Leave empty to keep the current password"
+                placeholder={t("Leave empty to keep the current password")}
                 autoComplete="new-password"
               />
             </div>
@@ -332,24 +331,24 @@ export function SettingsPanel({ onClose, onSettingsChanged, servicesActive = fal
       <section className="card-section card-section--danger" aria-labelledby="s-danger">
         <div className="card-section--row">
           <div className="card-section__head">
-            <h3 id="s-danger">Delete all projects and databases</h3>
-            <p>Empties the projects folder and deletes every MySQL/MariaDB and PostgreSQL database. This can't be undone, so back up first on the Backup page.</p>
+            <h3 id="s-danger">{t("Delete all projects and databases")}</h3>
+            <p>{t("Empties the projects folder and deletes every MySQL/MariaDB and PostgreSQL database. This can't be undone, so back up first on the Backup page.")}</p>
           </div>
           {!confirmingWipe && (
             <button type="button" className="btn-secondary btn-sm btn-danger" onClick={() => setConfirmingWipe(true)}>
-              Delete everything…
+              {t("Delete everything…")}
             </button>
           )}
         </div>
         {confirmingWipe && (
           <div className="danger-confirm">
-            <span>No backup is made. Anything not already in a backup is gone for good. Delete now?</span>
+            <span>{t("No backup is made. Anything not already in a backup is gone for good. Delete now?")}</span>
             <div className="main__actions">
               <button type="button" className="btn-secondary btn-xs" onClick={() => setConfirmingWipe(false)} disabled={wiping}>
-                Cancel
+                {t("Cancel")}
               </button>
               <button type="button" className="btn-danger-solid btn-xs" onClick={handleDeleteAll} disabled={wiping}>
-                {wiping ? "Deleting…" : "Yes, delete everything"}
+                {wiping ? t("Deleting…") : t("Yes, delete everything")}
               </button>
             </div>
           </div>

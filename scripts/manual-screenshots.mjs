@@ -40,6 +40,7 @@ const packages = {
   php: multi(cfg.php), mysql: multi(cfg.mysql), mariadb: multi(cfg.mariadb),
   postgresql: multi(cfg.postgresql), ngrok: multi(cfg.ngrok),
   phpmyadmin: single(cfg.phpmyadmin), adminer: single(cfg.adminer), composer: single(cfg.composer),
+  node: multi(cfg.node),
 };
 const selected = (list) => (list.find((p) => p.recommended) || list[0]);
 const ver = (key) => selected(packages[key])?.version;
@@ -47,13 +48,16 @@ const selection = {
   php: selected(packages.php).id, mysql: selected(packages.mysql).id, mariadb: selected(packages.mariadb).id,
   phpmyadmin: selected(packages.phpmyadmin).id, postgresql: selected(packages.postgresql).id,
   adminer: selected(packages.adminer).id, ngrok: selected(packages.ngrok).id,
-  composer: selected(packages.composer).id, db_engine: "mysql",
+  composer: selected(packages.composer).id, node: selected(packages.node).id, db_engine: "mysql",
 };
 const caddy = cfg.caddy.versions.find((v) => v.selected).version;
 const installed = {
   caddy, php: ver("php"), mysql: ver("mysql"), phpmyadmin: ver("phpmyadmin"),
-  postgresql: ver("postgresql"), adminer: ver("adminer"), composer: ver("composer"),
+  postgresql: ver("postgresql"), adminer: ver("adminer"), composer: ver("composer"), node: ver("node"),
 };
+// Two Node.js lines installed side by side: the default (active) one and the next older one.
+const nodeVersions = [ver("node"), packages.node[1]?.version].filter(Boolean);
+const agentPrompts = JSON.parse(readFileSync(join(root, "src-tauri/agent-prompts.json"), "utf8"));
 const base = "C:\\CAMPP";
 const now = Math.floor(Date.now() / 1000);
 
@@ -96,6 +100,20 @@ function mockData(theme, firstRun, stopped = false) {
       { name: `campp-backup-${now - 86400 * 3}-pre-restore.zip`, size: 46_901_248, created_unix: now - 86400 * 3 },
     ],
     check_system_dependencies: { all_satisfied: true, dependencies: [], platform_notes: "" },
+    get_node_versions: nodeVersions,
+    get_cli_paths: {
+      bin: `${base}\\bin`,
+      node: nodeVersions.map((v, i) => ({ version: v, dir: `${base}\\runtime\\node-v${v}-win-x64`, active: i === 0 })),
+    },
+    list_sites: {
+      projects_dir: `${base}\\projects`, web_port: 8080,
+      sites: [
+        { name: "blog", host: "blog.localhost", url: "http://blog.localhost:8080", kind: "framework", status: "ok" },
+        { name: "shop", host: "shop.localhost", url: "http://shop.localhost:8080", kind: "plain", status: "ok" },
+        { name: "my-app", host: "my-app.localhost", url: "http://my-app.localhost:8080", kind: "plain", status: "ok" },
+      ],
+    },
+    get_agent_prompts: agentPrompts,
     "plugin:app|version": appVersion,
     "plugin:event|listen": 1,
   };
@@ -144,15 +162,21 @@ const nav = (label) => async (page) => {
 for (const theme of ["light", "dark"]) {
   await capture(theme, false, "services");
   // Components can only install/uninstall with every service stopped
-  await capture(theme, false, "components", nav("Components"), { stopped: true });
+  await capture(theme, false, "components", nav("Install & update"), { stopped: true });
   await capture(theme, false, "reinstall-dialog", async (page) => {
-    await nav("Components")(page);
+    await nav("Install & update")(page);
     await page.getByRole("button", { name: "Reinstall" }).nth(1).click(); // PHP row
     await page.waitForTimeout(300);
   }, { stopped: true });
   await capture(theme, false, "settings", nav("Settings"), { stopped: true }); // editable state
   await capture(theme, false, "backup", nav("Backup"));
-  await capture(theme, false, "debug", nav("Debug"));
+  await capture(theme, false, "debug", nav("Troubleshoot"));
+  await capture(theme, false, "sites", nav("Sites"));
+  await capture(theme, false, "terminal-tools", nav("Terminal & tools"));
+  await capture(theme, false, "ai-prompt", async (page) => {
+    await nav("AI prompt")(page);
+    await page.waitForTimeout(600); // prompt list + sites load
+  });
   await capture(theme, true, "choose-components", async (page) => {
     await page.getByRole("button", { name: /get started/i }).click();
     await page.waitForTimeout(300);

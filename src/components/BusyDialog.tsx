@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { t } from "../i18n";
 
 /**
  * Blocking progress dialog for long file operations (backup, restore, delete all).
@@ -33,7 +34,7 @@ export function BusyDialog({ title, detail }: { title: string; detail: string })
         <div className="wiz-stack" aria-live="polite">
           <div className="modal__status">
             <span className="spinner" />
-            <span className="modal__status-text">Working… don't close CAMPP</span>
+            <span className="modal__status-text">{t("Working… don't close CAMPP")}</span>
             <span className="modal__pct mono">{elapsed}</span>
           </div>
           <div className="progress-container wiz-progress" role="progressbar" aria-label={title}>

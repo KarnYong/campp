@@ -18,6 +18,8 @@ pub struct PackagesConfig {
     pub composer: Vec<PhpMyAdminPackage>,
     #[serde(default)]
     pub ngrok: Vec<MySQLPackage>,
+    #[serde(default)]
+    pub node: Vec<MySQLPackage>,
 }
 
 /// PHP package with version and download URLs
@@ -103,6 +105,9 @@ pub struct PackageSelection {
     pub ngrok: String,
     #[serde(default = "default_composer")]
     pub composer: String,
+    /// Active Node.js line (several can be installed side by side; this one is on PATH).
+    #[serde(default = "default_node")]
+    pub node: String,
     /// Windows only: "mysql" (default) or "mariadb". Ignored on macOS/Linux,
     /// where the engine is fixed. Old settings files load as "mysql".
     #[serde(default = "default_db_engine")]
@@ -155,6 +160,10 @@ fn default_composer() -> String {
     "composer-2".to_string()
 }
 
+fn default_node() -> String {
+    "node-26".to_string()
+}
+
 fn default_db_engine() -> String {
     "mysql".to_string()
 }
@@ -186,6 +195,7 @@ impl Default for PackageSelection {
             adminer: "adminer-5.1".to_string(),
             ngrok: "ngrok-3".to_string(),
             composer: default_composer(),
+            node: default_node(),
             db_engine: default_db_engine(),
         }
     }
@@ -226,6 +236,9 @@ pub struct BinariesConfig {
     pub php_cli: Option<BinaryConfig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub composer: Option<PhpMyAdminConfig>,
+    /// Node.js LTS lines: CLI only (node/npm/npx in the terminal), no service.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub node: Option<BinaryConfig>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -549,6 +562,20 @@ pub fn get_available_packages() -> PackagesConfig {
                 lts: v.lts,
                 recommended: v.selected,
             }).collect()).unwrap_or_default(),
+            node: cfg.binaries.node.as_ref().map(|nc| nc.versions.iter().map(|v| MySQLPackage {
+                id: v.id.clone(),
+                version: v.version.clone(),
+                display_name: v.display_name.clone(),
+                windows_x64: v.urls.windows_x64.clone().unwrap_or_default(),
+                windows_arm64: v.urls.windows_arm64.clone().unwrap_or_default(),
+                linux_x64: v.urls.linux_x64.clone().unwrap_or_default(),
+                linux_arm64: v.urls.linux_arm64.clone().unwrap_or_default(),
+                macos_x64: v.urls.macos_x64.clone().unwrap_or_default(),
+                macos_arm64: v.urls.macos_arm64.clone().unwrap_or_default(),
+                eol: v.eol,
+                lts: v.lts,
+                recommended: v.selected,
+            }).collect()).unwrap_or_default(),
         }
     } else {
         // Fallback to hardcoded defaults
@@ -607,6 +634,9 @@ pub fn get_selected_package_ids() -> PackageSelection {
             composer: cfg.binaries.composer.as_ref()
                 .and_then(|cc| cc.versions.iter().find(|v| v.selected).map(|v| v.id.clone()))
                 .unwrap_or_else(default_composer),
+            node: cfg.binaries.node.as_ref()
+                .and_then(|nc| nc.versions.iter().find(|v| v.selected).map(|v| v.id.clone()))
+                .unwrap_or_else(default_node),
             db_engine: default_db_engine(),
         }
     } else {
@@ -666,6 +696,14 @@ pub fn get_adminer_package(id: &str) -> Option<PhpMyAdminPackage> {
 pub fn get_composer_package(id: &str) -> Option<PhpMyAdminPackage> {
     get_available_packages()
         .composer
+        .into_iter()
+        .find(|p| p.id == id)
+}
+
+/// Get Node.js package by ID
+pub fn get_node_package(id: &str) -> Option<MySQLPackage> {
+    get_available_packages()
+        .node
         .into_iter()
         .find(|p| p.id == id)
 }
@@ -839,6 +877,7 @@ fn get_default_packages() -> PackagesConfig {
             },
         ],
         composer: vec![],
+        node: vec![],
         ngrok: vec![
             MySQLPackage {
                 id: "ngrok-3".to_string(),

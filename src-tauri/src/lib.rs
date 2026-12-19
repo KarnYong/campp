@@ -1,4 +1,5 @@
 // Modules
+mod agent_prompts;
 mod backup;
 mod commands;
 mod config;
@@ -54,7 +55,7 @@ pub fn prepare_runtime(include: &[String]) -> i32 {
     };
 
     // `--include <id>` pulls an optional component in (the Laravel e2e needs composer).
-    let skip: Vec<&str> = ["postgresql", "adminer", "ngrok", "composer"]
+    let skip: Vec<&str> = ["postgresql", "adminer", "ngrok", "composer", "node"]
         .into_iter()
         .filter(|id| !include.iter().any(|i| i == id))
         .collect();
@@ -191,6 +192,8 @@ pub fn run() {
             }
             // Newer runtime catalog in the background (spec 007); never blocks or fails setup.
             crate::runtime::catalog::spawn_refresh();
+            // Keep <base>/node pointing at the active Node.js (e.g. right after an install).
+            std::thread::spawn(crate::terminal::link_active_node);
 
             #[cfg(debug_assertions)]
             {
@@ -241,7 +244,16 @@ pub fn run() {
             commands::update_db_passwords,
             commands::get_selected_package_ids,
             commands::reload_runtime_config,
+            crate::runtime::catalog::check_runtime_updates,
+            commands::open_in_vscode,
+            commands::get_cli_paths,
             commands::get_installed_versions,
+            commands::get_node_versions,
+            commands::switch_node,
+            commands::uninstall_node_version,
+            agent_prompts::get_agent_prompts,
+            agent_prompts::reload_agent_prompts,
+            set_ui_language,
             commands::check_existing_components,
             commands::get_runtime_dir,
             commands::get_download_dir,
@@ -311,6 +323,30 @@ fn handle_menu_event(app: &AppHandle, event: MenuEvent) {
     }
 }
 
+struct TrayItems {
+    show: MenuItem<tauri::Wry>,
+    hide: MenuItem<tauri::Wry>,
+    quit: MenuItem<tauri::Wry>,
+}
+
+/// Tray labels per UI language (the UI language lives in the web view; it calls this at startup).
+fn tray_labels(lang: &str) -> [&'static str; 3] {
+    match lang {
+        "th" => ["แสดง CAMPP", "ซ่อนไว้ในถาด", "ออกจาก CAMPP"],
+        _ => ["Show CAMPP", "Hide to Tray", "Quit CAMPP"],
+    }
+}
+
+#[tauri::command]
+fn set_ui_language(app: AppHandle, lang: String) -> Result<(), String> {
+    let Some(items) = app.try_state::<TrayItems>() else { return Ok(()) }; // no tray (headless)
+    let [show, hide, quit] = tray_labels(&lang);
+    for (item, text) in [(&items.show, show), (&items.hide, hide), (&items.quit, quit)] {
+        item.set_text(text).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
 fn setup_system_tray(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     // Embed the icon directly in the binary to ensure it's always available
     #[cfg(target_os = "windows")]
@@ -335,6 +371,8 @@ fn setup_system_tray(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>>
 
     // Create tray menu
     let menu = Menu::with_items(app, &[&show_item, &hide_item, &separator, &quit_item])?;
+    // Kept so the UI can relabel them in its language (set_ui_language).
+    app.manage(TrayItems { show: show_item.clone(), hide: hide_item.clone(), quit: quit_item.clone() });
 
     // Build and set tray icon
     let tray_id = TrayIconId::new("main-tray");

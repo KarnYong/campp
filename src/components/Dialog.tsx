@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
+import { t } from "../i18n";
 
 interface DialogOptions {
   title: string;
@@ -36,7 +37,7 @@ function ThemedDialog({ title, message, kind = "alert", confirmLabel, danger, on
       <footer className="modal__foot">
         {kind === "confirm" && (
           <button type="button" className="btn-secondary btn-sm" onClick={() => onDone(false)}>
-            Cancel
+            {t("Cancel")}
           </button>
         )}
         <button
@@ -45,7 +46,7 @@ function ThemedDialog({ title, message, kind = "alert", confirmLabel, danger, on
           onClick={() => onDone(true)}
           autoFocus
         >
-          {confirmLabel ?? "OK"}
+          {confirmLabel ?? t("OK")}
         </button>
       </footer>
     </dialog>

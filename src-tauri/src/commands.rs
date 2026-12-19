@@ -817,7 +817,7 @@ pub async fn get_installed_versions() -> Result<std::collections::HashMap<String
     let mut versions = std::collections::HashMap::new();
 
     // Read version from marker files
-    for component in ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer"] {
+    for component in ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer", "node"] {
         let marker_file = runtime_dir.join(format!("{}_installed.txt", component));
         if let Ok(content) = fs::read_to_string(&marker_file) {
             // Parse version from format: "version=1.2.3\ninstalled_at=..."
@@ -831,6 +831,63 @@ pub async fn get_installed_versions() -> Result<std::collections::HashMap<String
     }
 
     Ok(versions)
+}
+
+/// Installed Node.js versions (several can sit side by side), oldest first.
+#[tauri::command]
+pub async fn get_node_versions() -> Result<Vec<String>, String> {
+    let runtime_dir = RuntimeDownloader::new()?.get_runtime_dir()?;
+    Ok(crate::runtime::downloader::installed_node_dirs(&runtime_dir).into_iter().map(|(v, _)| v).collect())
+}
+
+/// Make the Node.js line `id` the active one (on the terminal's PATH). Returns false,
+/// changing nothing, when it isn't installed: the caller then installs it, which also
+/// activates it.
+#[tauri::command]
+pub async fn switch_node(id: String) -> Result<bool, String> {
+    let pkg = crate::runtime::packages::get_node_package(&id)
+        .ok_or_else(|| format!("Unknown Node.js version: {id}"))?;
+    let runtime_dir = RuntimeDownloader::new()?.get_runtime_dir()?;
+    let Some(dir) = crate::runtime::downloader::installed_node_dir(&runtime_dir, &pkg.version) else {
+        return Ok(false);
+    };
+    let mut settings = AppSettings::load();
+    settings.package_selection.node = id;
+    settings.save()?;
+    // The marker carries the active version (what the Components page shows).
+    let version = dir.file_name().and_then(|n| n.to_str())
+        .and_then(|n| n.strip_prefix("node-v")).and_then(|n| n.split('-').next())
+        .unwrap_or(&pkg.version).to_string();
+    fs::write(runtime_dir.join("node_installed.txt"), format!("version={version}\n"))
+        .map_err(|e| format!("Failed to update Node.js marker: {e}"))?;
+    crate::terminal::link_active_node();
+    Ok(true)
+}
+
+/// Remove one installed Node.js version. The active one can only go when it is the
+/// last (then it's a full Node.js uninstall); otherwise switch to another first.
+#[tauri::command]
+pub async fn uninstall_node_version(version: String) -> Result<(), String> {
+    let downloader = RuntimeDownloader::new()?;
+    let runtime_dir = downloader.get_runtime_dir()?;
+    let dirs = crate::runtime::downloader::installed_node_dirs(&runtime_dir);
+    let Some((_, dir)) = dirs.iter().find(|(v, _)| *v == version) else {
+        return Err(format!("Node.js {version} isn't installed"));
+    };
+    if dirs.len() == 1 {
+        return downloader.uninstall_component("node");
+    }
+    let major = |v: &str| v.split('.').next().unwrap_or_default().to_string();
+    let active = crate::runtime::packages::get_node_package(&AppSettings::load().package_selection.node)
+        .map(|p| major(&p.version));
+    if active.as_deref() == Some(major(&version).as_str()) {
+        return Err("This is the active Node.js. Switch to another version first.".into());
+    }
+    fs::remove_dir_all(dir).map_err(|e| {
+        format!("Couldn't remove Node.js {version} (is a node process still running?): {e}")
+    })?;
+    crate::terminal::link_active_node();
+    Ok(())
 }
 
 /// Check for existing components before download
@@ -869,6 +926,8 @@ pub async fn download_runtime_with_skip(
         }), &skip_refs)
         .await?;
 
+    // A new Node.js version may now be the active one.
+    crate::terminal::link_active_node();
     Ok("Runtime binaries installed successfully".to_string())
 }
 
@@ -982,7 +1041,7 @@ pub async fn uninstall_component(
     component: String,
     state: State<'_, AppState>,
 ) -> Result<(), String> {
-    let valid_components = ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer"];
+    let valid_components = ["caddy", "php", "mysql", "mariadb", "phpmyadmin", "postgresql", "adminer", "ngrok", "composer", "node"];
     if !valid_components.contains(&component.as_str()) {
         return Err(format!("Invalid component: {}", component));
     }
@@ -1118,6 +1177,18 @@ pub async fn get_debug_info(app: tauri::AppHandle) -> serde_json::Value {
 #[tauri::command]
 pub async fn open_terminal() -> Result<String, String> {
     crate::terminal::open_terminal()
+}
+
+/// PATH folders for the command-line runtimes (Dashboard Runtimes card).
+#[tauri::command]
+pub async fn get_cli_paths() -> Result<crate::terminal::CliPaths, String> {
+    tokio::task::spawn_blocking(crate::terminal::cli_paths).await.map_err(|e| format!("Task error: {e}"))?
+}
+
+/// Open a project folder in VS Code with CAMPP's tools on its terminals' PATH.
+#[tauri::command]
+pub async fn open_in_vscode(site: String) -> Result<Option<String>, String> {
+    crate::terminal::open_in_vscode(&site)
 }
 
 /// Project folders with their `<name>.localhost` addresses (Sites page, spec 005 US2).

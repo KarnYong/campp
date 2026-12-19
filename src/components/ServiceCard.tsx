@@ -4,6 +4,7 @@ import { ServiceType, ServiceState, SERVICE_DISPLAY_NAMES, SERVICE_DESCRIPTIONS,
 import type { AppSettings } from "../types/services";
 import { LOGOS } from "../assets/logos";
 import { buildEnvBlock } from "../lib/envBlock";
+import { t } from "../i18n";
 
 /** Copy the Laravel `.env` DB lines for CAMPP's database (spec 006 US4). Settings are
  *  read on click, so a changed port/password is always current. The password is
@@ -32,24 +33,24 @@ function CopyEnvButton() {
   return (
     <div className="env-copy">
       <button type="button" className="env-copy__btn" onClick={copy} data-testid="copy-env-button">
-        Copy .env settings
+        {t("Copy .env settings")}
       </button>
       {status === "copied" && (
         <span className="service-row__note" role="status">
-          Copied. Create the database first (e.g. in phpMyAdmin) and change DB_DATABASE.
+          {t("Copied. Create the database first (e.g. in phpMyAdmin) and change DB_DATABASE.")}
         </span>
       )}
       {status === "manual" && (
         <>
-          <span className="service-row__note">Couldn't use the clipboard. Select and copy:</span>
+          <span className="service-row__note">{t("Couldn't use the clipboard. Select and copy:")}</span>
           <textarea className="env-copy__box mono" readOnly rows={6} value={revealed ? block : masked} data-testid="env-block" />
           {password && (
             <button type="button" className="env-copy__btn" onClick={() => setRevealed((r) => !r)}>
-              {revealed ? "Hide password" : "Show password"}
+              {revealed ? t("Hide password") : t("Show password")}
             </button>
           )}
           <button type="button" className="env-copy__btn" onClick={() => { setStatus("idle"); setBlock(""); setPassword(""); }}>
-            Close
+            {t("Close")}
           </button>
         </>
       )}
@@ -66,7 +67,16 @@ const STATUS_COLOR_CLASS: Record<ServiceState, string> = {
   [ServiceState.Error]: "status-red",
 };
 
-const BUSY_LABEL = { start: "starting", stop: "stopping", restart: "restarting" } as const;
+// Status text keyed by the backend state value (shown lowercase, as before).
+const STATE_LABEL: Record<ServiceState, string> = {
+  [ServiceState.Stopped]: t("stopped"),
+  [ServiceState.Starting]: t("starting"),
+  [ServiceState.Running]: t("running"),
+  [ServiceState.Stopping]: t("stopping"),
+  [ServiceState.Error]: t("error"),
+};
+
+const BUSY_LABEL = { start: t("starting"), stop: t("stopping"), restart: t("restarting") } as const;
 
 interface ServiceCardProps {
   serviceType: ServiceType;
@@ -151,7 +161,7 @@ export function ServiceCard({
           tunnelUrl ? (
             <a className="service-row__url mono" href={tunnelUrl} target="_blank" rel="noopener noreferrer">{tunnelUrl}</a>
           ) : (
-            <span className="service-row__note">Connecting…</span>
+            <span className="service-row__note">{t("Connecting…")}</span>
           )
         )}
         {serviceType === ServiceType.MySQL && !notInstalled && <CopyEnvButton />}
@@ -169,7 +179,7 @@ export function ServiceCard({
             disabled={loading}
             data-testid={`use-port-button-${serviceType}`}
           >
-            Use port {suggestedPort}
+            {t("Use port {port}", { port: suggestedPort })}
           </button>
         )}
       </div>
@@ -181,11 +191,11 @@ export function ServiceCard({
         data-testid={`service-state-${serviceType}`}
       >
         {loading ? <span className="btn-spinner" aria-hidden="true" /> : <span className="status-dot" />}
-        {notInstalled ? "Not Installed" : busyAction ? BUSY_LABEL[busyAction] : state}
+        {notInstalled ? t("Not Installed") : busyAction ? BUSY_LABEL[busyAction] : STATE_LABEL[state] ?? state}
       </span>
 
       {notInstalled ? (
-        <span className="service-row__note">Install from Components</span>
+        <span className="service-row__note">{t("Install from Install & update")}</span>
       ) : (
         <>
           {isRunning ? (
@@ -194,8 +204,8 @@ export function ServiceCard({
               className="icon-btn"
               onClick={onRestart}
               disabled={loading}
-              aria-label={`Restart ${displayName}`}
-              title="Restart"
+              aria-label={t("Restart {name}", { name: displayName })}
+              title={t("Restart")}
               data-testid={`restart-button-${serviceType}`}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -209,7 +219,7 @@ export function ServiceCard({
             type="button"
             role="switch"
             aria-checked={isRunning}
-            aria-label={`${isRunning ? "Stop" : "Start"} ${displayName}`}
+            aria-label={isRunning ? t("Stop {name}", { name: displayName }) : t("Start {name}", { name: displayName })}
             className="switch"
             onClick={isRunning ? onStop : onStart}
             disabled={loading}

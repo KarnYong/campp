@@ -7,6 +7,7 @@ import phpmyadmin from "./phpmyadmin.svg";
 import adminer from "./adminer.svg";
 import ngrok from "./ngrok.svg";
 import composer from "./composer.svg";
+import node from "./node.svg";
 
 // Keyed by component key (same keys as get_installed_versions / check_existing_components).
 export const LOGOS: Record<string, string> = {
@@ -19,4 +20,5 @@ export const LOGOS: Record<string, string> = {
   adminer,
   ngrok,
   composer,
+  node,
 };

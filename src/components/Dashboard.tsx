@@ -1,5 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { showAlert } from "./Dialog";
+import { RuntimesPage } from "./RuntimesPage";
+import { FOOTER_ICONS, navGroups, type View } from "./nav";
 import { LOGOS } from "../assets/logos";
 import { PasswordInput } from "./PasswordInput";
 import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
@@ -11,10 +13,13 @@ import { SettingsPanel } from "./SettingsPanel";
 import { DebugPage } from "./DebugPage";
 import { BackupPage } from "./BackupPage";
 import { SitesPage } from "./SitesPage";
+import { AgentPromptDialog } from "./AgentPromptDialog";
 import { ComponentsPage } from "./ComponentsPage";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { Icon } from "./icons";
 import { detectPlatform } from "../utils/platform";
+import { t, uiLang } from "../i18n";
 import logoUrl from "../assets/melivecode-logo.png";
 import phpMyAdminLogo from "../assets/logos/phpmyadmin.svg";
 import adminerLogo from "../assets/logos/adminer.svg";
@@ -26,7 +31,8 @@ export function Dashboard() {
   // observe the transient Starting/Stopping state) — track it here so the card
   // can show a spinner immediately on click.
   const [busy, setBusy] = useState<Partial<Record<ServiceType, "start" | "stop" | "restart">>>({});
-  const [view, setView] = useState<"services" | "sites" | "components" | "settings" | "backup" | "debug">("services");
+  const [view, setView] = useState<View>("services");
+  const [promptOpen, setPromptOpen] = useState(false);
   const [projectRoot, setProjectRoot] = useState<string>("");
   const [installDir, setInstallDir] = useState<string>("");
   const [installedVersions, setInstalledVersions] = useState<Record<string, string>>({});
@@ -140,7 +146,7 @@ export function Dashboard() {
         setNgrokTokenInput("");
         setShowNgrokTokenModal(true);
       } else {
-        void showAlert(`Failed to start ${serviceType}`, String(error));
+        void showAlert(t("Failed to start {service}", { service: serviceType }), String(error));
       }
       await refreshStatuses();
     } finally {
@@ -161,7 +167,7 @@ export function Dashboard() {
       const settings = await invoke<Record<string, unknown>>("get_settings");
       await invoke("save_settings", { settings: { ...settings, [key]: port } });
     } catch (error) {
-      void showAlert("Failed to change the port", String(error));
+      void showAlert(t("Failed to change the port"), String(error));
       return;
     }
     await startService(serviceType);
@@ -181,7 +187,7 @@ export function Dashboard() {
       await invoke("start_service", { service: ServiceType.Ngrok });
       await refreshStatuses();
     } catch (error) {
-      void showAlert("Failed to save authtoken", String(error));
+      void showAlert(t("Failed to save authtoken"), String(error));
     } finally {
       setNgrokTokenSaving(false);
       clearBusy(ServiceType.Ngrok);
@@ -195,7 +201,7 @@ export function Dashboard() {
       await refreshStatuses();
     } catch (error) {
       console.error(`Failed to stop ${serviceType}:`, error);
-      void showAlert(`Failed to stop ${serviceType}`, String(error));
+      void showAlert(t("Failed to stop {service}", { service: serviceType }), String(error));
       await refreshStatuses();
     } finally {
       clearBusy(serviceType);
@@ -209,7 +215,7 @@ export function Dashboard() {
       await refreshStatuses();
     } catch (error) {
       console.error(`Failed to restart ${serviceType}:`, error);
-      void showAlert(`Failed to restart ${serviceType}`, String(error));
+      void showAlert(t("Failed to restart {service}", { service: serviceType }), String(error));
       await refreshStatuses();
     } finally {
       clearBusy(serviceType);
@@ -224,14 +230,7 @@ export function Dashboard() {
     }
   };
 
-  // Terminal in the projects folder with CAMPP's php/composer on PATH (this window only).
-  const openTerminal = async () => {
-    try {
-      await invoke<string>("open_terminal");
-    } catch (error) {
-      await showAlert("Can't open terminal", String(error));
-    }
-  };
+  // Terminal in the projects folder with CAMPP's php/composer/node on PATH (this window only).
 
   const openPhpMyAdmin = async () => {
     try {
@@ -264,16 +263,16 @@ export function Dashboard() {
 
   // ngrok is left out of "Start all": it needs an authtoken and exposes the site publicly.
   const startAll = async () => {
-    for (const t of serviceOrder) {
-      if (t !== ServiceType.Ngrok && isInstalled(t) && services[t]?.state !== ServiceState.Running) {
-        await startService(t);
+    for (const s of serviceOrder) {
+      if (s !== ServiceType.Ngrok && isInstalled(s) && services[s]?.state !== ServiceState.Running) {
+        await startService(s);
       }
     }
   };
 
   const stopAll = async () => {
-    for (const t of [...serviceOrder].reverse()) {
-      if (services[t]?.state === ServiceState.Running) await stopService(t);
+    for (const s of [...serviceOrder].reverse()) {
+      if (services[s]?.state === ServiceState.Running) await stopService(s);
     }
   };
 
@@ -282,87 +281,62 @@ export function Dashboard() {
       <div className="app-shell" data-testid="dashboard">
         <aside className="sidebar">
           <div className="sidebar__brand">
-            <img src={logoUrl} alt="meLiveCode logo" />
+            <img src={logoUrl} alt={t("meLiveCode logo")} />
             <div>
               <h1>CAMPP</h1>
-              <span>Local dev stack</span>
+              <span>{t("Local dev stack")}</span>
             </div>
           </div>
 
-          <nav className="sidebar__nav" aria-label="Main">
-            <button
-              type="button"
-              className={`nav-item${view === "services" ? " nav-item--active" : ""}`}
-              aria-current={view === "services" ? "page" : undefined}
-              onClick={() => setView("services")}
-            >
-              <Icon name="layers" size={16} />
-              Services
-            </button>
-            <button
-              type="button"
-              className={`nav-item${view === "sites" ? " nav-item--active" : ""}`}
-              aria-current={view === "sites" ? "page" : undefined}
-              onClick={() => setView("sites")}
-            >
-              <Icon name="globe" size={16} />
-              Sites
-            </button>
-            <button
-              type="button"
-              className={`nav-item${view === "components" ? " nav-item--active" : ""}`}
-              aria-current={view === "components" ? "page" : undefined}
-              onClick={() => setView("components")}
-            >
-              <Icon name="database" size={16} />
-              Components
-            </button>
-            <button
-              type="button"
-              className={`nav-item${view === "settings" ? " nav-item--active" : ""}`}
-              aria-current={view === "settings" ? "page" : undefined}
-              onClick={() => setView("settings")}
-            >
-              <Icon name="sliders" size={16} />
-              Settings
-            </button>
-            <button
-              type="button"
-              className={`nav-item${view === "backup" ? " nav-item--active" : ""}`}
-              aria-current={view === "backup" ? "page" : undefined}
-              onClick={() => setView("backup")}
-            >
-              <Icon name="archive" size={16} />
-              Backup
-            </button>
+          <nav className="sidebar__nav" aria-label={t("Main")}>
+            {navGroups().map((g) => (
+              <div key={g.id} role="group" aria-labelledby={`nav-${g.id}`} className="nav-group">
+                <span id={`nav-${g.id}`} className="nav-group__label">{g.label}</span>
+                {g.items.map((item) => {
+                  const current = !!item.view && view === item.view;
+                  return (
+                    <button
+                      key={item.label}
+                      type="button"
+                      className={`nav-item${item.className ? ` ${item.className}` : ""}${current ? " nav-item--active" : ""}`}
+                      aria-current={current ? "page" : undefined}
+                      onClick={() => (item.view ? setView(item.view) : setPromptOpen(true))}
+                      title={item.action === "prompt" ? t("Generate a ready-to-paste prompt for Claude Code or another AI agent") : undefined}
+                    >
+                      <Icon name={item.icon} size={16} />
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </nav>
+
+          <div className="sidebar__footer">
+            <StatusBar services={services} data-testid="status-bar" />
+            <ThemeSwitch />
+            <LanguageSwitch />
             <button
               type="button"
               className={`nav-item${view === "debug" ? " nav-item--active" : ""}`}
               aria-current={view === "debug" ? "page" : undefined}
               onClick={() => setView("debug")}
             >
-              <Icon name="wrench" size={16} />
-              Debug
+              <Icon name={FOOTER_ICONS.debug} size={16} />
+              {t("Troubleshoot")}
             </button>
-          </nav>
-
-          <div className="sidebar__footer">
-            <StatusBar services={services} data-testid="status-bar" />
-            <ThemeSwitch />
             <button
               type="button"
               className="nav-item"
-              onClick={async () => {
-                try {
-                  await invoke("open_manual");
-                } catch (err) {
-                  console.error("Failed to open manual:", err);
-                }
-              }}
-              title="Read User Manual"
+              // The website manual is current and localized (the bundled MANUAL.html is English-only).
+              onClick={() =>
+                openUrl(`https://campp.melivecode.com/${uiLang() === "th" ? "th/" : ""}manual`)
+                  .catch((err) => showAlert(t("Can't open the user manual"), String(err)))
+              }
+              title={t("Read User Manual")}
             >
-              <Icon name="help" size={16} />
-              User manual
+              <Icon name={FOOTER_ICONS.manual} size={16} />
+              {t("User manual")}
             </button>
           </div>
         </aside>
@@ -387,6 +361,8 @@ export function Dashboard() {
             />
           ) : view === "sites" ? (
             <SitesPage webRunning={isCaddyRunning} />
+          ) : view === "runtimes" ? (
+            <RuntimesPage php={installedVersions.php} composer={installedVersions.composer} />
           ) : view === "backup" ? (
             <BackupPage servicesActive={anyServiceActive} />
           ) : view === "debug" ? (
@@ -394,12 +370,12 @@ export function Dashboard() {
           ) : (<>
           <header className="main__header">
             <div>
-              <h2>Services</h2>
+              <h2>{t("Services")}</h2>
               <p>
                 {listenAllInterfaces ? (
-                  <>Listening on all interfaces <span className="lan-badge">LAN</span></>
+                  <>{t("Listening on all interfaces")} <span className="lan-badge">LAN</span></>
                 ) : (
-                  <>Local stack on <span className="mono">127.0.0.1</span></>
+                  <>{t("Local stack on")} <span className="mono">127.0.0.1</span></>
                 )}
               </p>
             </div>
@@ -407,22 +383,12 @@ export function Dashboard() {
               <button
                 type="button"
                 className="btn-secondary btn-sm"
-                onClick={openTerminal}
-                disabled={!installedVersions.php}
-                title={installedVersions.php ? "Terminal with CAMPP's php and composer on PATH" : "Install PHP first"}
-              >
-                <Icon name="terminal" size={15} />
-                Open terminal
-              </button>
-              <button
-                type="button"
-                className="btn-secondary btn-sm"
                 onClick={openWebServer}
                 disabled={!isCaddyRunning}
-                title={isCaddyRunning ? `Open ${webServerUrl}` : "Start Caddy to enable"}
+                title={isCaddyRunning ? t("Open {url}", { url: webServerUrl }) : t("Start Caddy to enable")}
               >
                 <Icon name="globe" size={15} />
-                Open site
+                {t("Open site")}
               </button>
               <button
                 type="button"
@@ -433,12 +399,12 @@ export function Dashboard() {
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d={anyRunning ? "M6 6h12v12H6z" : "M7 4.5v15l13-7.5z"} />
                 </svg>
-                {anyRunning ? "Stop all" : "Start all"}
+                {anyRunning ? t("Stop all") : t("Start all")}
               </button>
             </div>
           </header>
 
-          <section className="service-list" aria-label="Services">
+          <section className="service-list" aria-label={t("Services")}>
             {serviceOrder.map((serviceType) => {
               const service = services[serviceType];
               if (!service) return null;
@@ -465,17 +431,17 @@ export function Dashboard() {
             })}
           </section>
 
-          <section className="quick-grid" aria-label="Quick open">
+          <section className="quick-grid" aria-label={t("Quick open")}>
             <button
               type="button"
               className="quick-card"
               onClick={openWebServer}
               disabled={!isCaddyRunning}
-              title={isCaddyRunning ? `Open ${webServerUrl}` : "Start Caddy to enable"}
+              title={isCaddyRunning ? t("Open {url}", { url: webServerUrl }) : t("Start Caddy to enable")}
             >
               <span className="quick-card__icon"><Icon name="globe" size={16} /></span>
               <span className="quick-card__text">
-                <span>Website</span>
+                <span>{t("Website")}</span>
                 <span className="mono">{webServerUrl.replace("http://", "")}</span>
               </span>
             </button>
@@ -484,7 +450,7 @@ export function Dashboard() {
               className="quick-card"
               onClick={openPhpMyAdmin}
               disabled={!isCaddyRunning || !installedVersions.phpmyadmin}
-              title={!installedVersions.phpmyadmin ? "phpMyAdmin not installed" : isCaddyRunning ? `Open ${phpMyAdminUrl}` : "Start Caddy to enable"}
+              title={!installedVersions.phpmyadmin ? t("phpMyAdmin not installed") : isCaddyRunning ? t("Open {url}", { url: phpMyAdminUrl }) : t("Start Caddy to enable")}
             >
               <span className="logo-tile logo-tile--sm"><img src={phpMyAdminLogo} alt="" /></span>
               <span className="quick-card__text">
@@ -497,7 +463,7 @@ export function Dashboard() {
               className="quick-card"
               onClick={async () => { try { await openUrl(adminerUrl); } catch (error) { console.error("Failed to open Adminer URL:", error); } }}
               disabled={!isCaddyRunning || !installedVersions.adminer}
-              title={!installedVersions.adminer ? "Adminer not installed" : isCaddyRunning ? `Open ${adminerUrl}` : "Start Caddy to enable"}
+              title={!installedVersions.adminer ? t("Adminer not installed") : isCaddyRunning ? t("Open {url}", { url: adminerUrl }) : t("Start Caddy to enable")}
             >
               <span className="logo-tile logo-tile--sm"><img src={adminerLogo} alt="" /></span>
               <span className="quick-card__text">
@@ -510,12 +476,12 @@ export function Dashboard() {
               className="quick-card"
               onClick={openProjectRoot}
               disabled={!installDir && !projectRoot}
-              title={installDir || projectRoot ? `Open ${installDir || projectRoot}` : "Directory not set"}
+              title={installDir || projectRoot ? t("Open {url}", { url: installDir || projectRoot }) : t("Directory not set")}
             >
               <span className="quick-card__icon"><Icon name="folder" size={16} /></span>
               <span className="quick-card__text">
-                <span>Projects folder</span>
-                <span className="mono">{installDir || projectRoot || "Not set"}</span>
+                <span>{t("Projects folder")}</span>
+                <span className="mono">{installDir || projectRoot || t("Not set")}</span>
               </span>
             </button>
           </section>
@@ -535,33 +501,33 @@ export function Dashboard() {
               <header className="modal__head">
                 <span className="logo-tile"><img src={LOGOS.ngrok} alt="" /></span>
                 <div>
-                  <h3 id="ngrok-token-title">ngrok authtoken required</h3>
-                  <p>Needed once to share your local server.</p>
+                  <h3 id="ngrok-token-title">{t("ngrok authtoken required")}</h3>
+                  <p>{t("Needed once to share your local server.")}</p>
                 </div>
               </header>
               <div className="modal__body">
                 <p className="wiz-muted">
-                  Sign up free at{" "}
+                  {t("Sign up free at")}{" "}
                   <a className="link" href="https://dashboard.ngrok.com/signup" target="_blank" rel="noopener noreferrer">
                     ngrok.com
                   </a>{" "}
-                  and copy your authtoken from the{" "}
+                  {t("and copy your authtoken from the")}{" "}
                   <a
                     className="link"
                     href="https://dashboard.ngrok.com/get-started/your-authtoken"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    dashboard
+                    {t("dashboard")}
                   </a>
                   .
                 </p>
                 <PasswordInput
                   className="mono"
-                  aria-label="ngrok authtoken"
+                  aria-label={t("ngrok authtoken")}
                   value={ngrokTokenInput}
                   onChange={(e) => setNgrokTokenInput(e.target.value)}
-                  placeholder="Paste your authtoken here"
+                  placeholder={t("Paste your authtoken here")}
                   autoFocus
                   onKeyDown={(e) => {
                     if (e.key === "Enter") saveNgrokTokenAndStart();
@@ -570,7 +536,7 @@ export function Dashboard() {
               </div>
               <footer className="modal__foot">
                 <button type="button" className="btn-secondary btn-sm" onClick={() => setShowNgrokTokenModal(false)}>
-                  Cancel
+                  {t("Cancel")}
                 </button>
                 <button
                   type="button"
@@ -578,13 +544,14 @@ export function Dashboard() {
                   onClick={saveNgrokTokenAndStart}
                   disabled={!ngrokTokenInput.trim() || ngrokTokenSaving}
                 >
-                  {ngrokTokenSaving ? "Saving..." : "Save & Start ngrok"}
+                  {ngrokTokenSaving ? t("Saving...") : t("Save & Start ngrok")}
                 </button>
               </footer>
             </div>
           </div>
         )}
       </div>
+      {promptOpen && <AgentPromptDialog onClose={() => setPromptOpen(false)} />}
     </>
   );
 }
