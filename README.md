@@ -5,8 +5,8 @@ A cross-platform local web development stack desktop application. CAMPP bundles 
 **Latest version: [v0.7.1](https://github.com/KarnYong/campp/releases/latest)** · Website and user manual: [campp.melivecode.com](https://campp.melivecode.com)
 
 <p align="center">
-  <img src="docs/screenshots/dash.webp" alt="CAMPP Services page: Caddy, PHP-FPM, MySQL and PostgreSQL running" width="420">
-  <img src="docs/screenshots/dash-dark.webp" alt="CAMPP Services page in dark mode" width="420">
+  <img src="docs/screenshots/v0.7.1/dash.webp" alt="CAMPP Services page: Caddy, PHP-FPM, MySQL and PostgreSQL running" width="420">
+  <img src="docs/screenshots/v0.7.1/dash-dark.webp" alt="CAMPP Services page in dark mode" width="420">
 </p>
 
 <p align="center"><sub>Screenshots show the Thai UI; CAMPP's interface is available in English and Thai.</sub></p>
@@ -105,19 +105,19 @@ rm -rf ~/.local/share/campp
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/setup.webp" alt="Setup wizard: choose components, versions and database passwords"><br><b>Setup wizard</b>: pick components and versions, set database passwords</td>
-    <td width="50%"><img src="docs/screenshots/install.webp" alt="Install & update page with several Node.js versions"><br><b>Install & update</b>: versions, updates, several Node.js versions</td>
+    <td width="50%"><img src="docs/screenshots/v0.7.1/setup.webp" alt="Setup wizard: choose components, versions and database passwords"><br><b>Setup wizard</b>: pick components and versions, set database passwords</td>
+    <td width="50%"><img src="docs/screenshots/v0.7.1/install.webp" alt="Install & update page with several Node.js versions"><br><b>Install & update</b>: versions, updates, several Node.js versions</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/sites.webp" alt="Sites page listing projects with their .localhost addresses"><br><b>Sites</b>: every project folder at its own <code>.localhost</code> address</td>
-    <td><img src="docs/screenshots/terminal.webp" alt="Terminal & tools page with PATH copy buttons"><br><b>Terminal & tools</b>: open a terminal or VS Code with CAMPP's runtimes</td>
+    <td><img src="docs/screenshots/v0.7.1/sites.webp" alt="Sites page listing projects with their .localhost addresses"><br><b>Sites</b>: every project folder at its own <code>.localhost</code> address</td>
+    <td><img src="docs/screenshots/v0.7.1/terminal.webp" alt="Terminal & tools page with PATH copy buttons"><br><b>Terminal & tools</b>: open a terminal or VS Code with CAMPP's runtimes</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/ai.webp" alt="AI prompt dialog with a Laravel + React starter prompt"><br><b>AI prompt</b>: a starter prompt for your AI coding agent</td>
-    <td><img src="docs/screenshots/backup.webp" alt="Backup page"><br><b>Backup</b>: projects and databases in one zip</td>
+    <td><img src="docs/screenshots/v0.7.1/ai.webp" alt="AI prompt dialog with a Laravel + React starter prompt"><br><b>AI prompt</b>: a starter prompt for your AI coding agent</td>
+    <td><img src="docs/screenshots/v0.7.1/backup.webp" alt="Backup page"><br><b>Backup</b>: projects and databases in one zip</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/settings.webp" alt="Settings page: network, ports and database passwords"><br><b>Settings</b>: LAN mode, ports, database passwords</td>
+    <td><img src="docs/screenshots/v0.7.1/settings.webp" alt="Settings page: network, ports and database passwords"><br><b>Settings</b>: LAN mode, ports, database passwords</td>
     <td></td>
   </tr>
 </table>
@@ -232,7 +232,7 @@ campp/
 │   ├── runtime-config.json # Built-in copy of the signed runtime list
 │   ├── agent-prompts.json  # Built-in copy of the signed AI prompt list
 │   └── MANUAL.html         # Offline user manual (bundled resource)
-├── docs/screenshots/       # README screenshots
+├── docs/screenshots/       # README screenshots (one folder per version)
 └── .github/workflows/      # CI/CD (build & release)
 ```
 
