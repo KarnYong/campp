@@ -1,6 +1,15 @@
 # CAMPP
 
-A cross-platform local web development stack desktop application. CAMPP bundles Caddy (web server), PHP-FPM (PHP runtime), MySQL/MariaDB and PostgreSQL (databases), plus phpMyAdmin and Adminer, with no admin rights and no external dependencies after installation.
+A cross-platform local web development stack desktop application. CAMPP bundles Caddy (web server), PHP-FPM (PHP runtime), MySQL/MariaDB and PostgreSQL (databases), plus phpMyAdmin and Adminer, with no admin rights and no external dependencies after installation. Composer and Node.js are built in for modern PHP and JavaScript projects.
+
+**Latest version: [v0.7.1](https://github.com/KarnYong/campp/releases/latest)** · Website and user manual: [campp.melivecode.com](https://campp.melivecode.com)
+
+<p align="center">
+  <img src="docs/screenshots/dash.webp" alt="CAMPP Services page: Caddy, PHP-FPM, MySQL and PostgreSQL running" width="420">
+  <img src="docs/screenshots/dash-dark.webp" alt="CAMPP Services page in dark mode" width="420">
+</p>
+
+<p align="center"><sub>Screenshots show the Thai UI; CAMPP's interface is available in English and Thai.</sub></p>
 
 ## Installation
 
@@ -74,10 +83,13 @@ rm -rf ~/.local/share/campp
 - **No admin required**: uses non-default ports to avoid conflicts with system services
 - **Self-contained**: every binary lives in CAMPP's own folder, with no separate installations
 - **Version choice**: choose PHP, database, and tool versions in the setup wizard
-- **Optional components**: install only what you need (MySQL/MariaDB, PostgreSQL, phpMyAdmin, Adminer, ngrok), and add, reinstall or remove components later on the Components page
-- **Local site addresses**: every project folder gets its own address, like http://blog.localhost:8080, with no hosts file and no admin rights. The **Sites** page lists them with an Open button.
+- **Install & update**: install only what you need (MySQL/MariaDB, PostgreSQL, phpMyAdmin, Adminer, Composer, ngrok), then add, reinstall, update or remove components later. **Check for updates** fetches the latest signed runtime list, so new versions arrive without reinstalling CAMPP.
+- **Node.js (several versions side by side)**: install the LTS lines you need (26, 24, 22) and pick the active one; `node`, `npm` and `npx` are ready in CAMPP's terminal and VS Code
+- **Local site addresses**: every project folder gets its own address, like http://blog.localhost:8080, with no hosts file and no admin rights. The **Sites** page lists them with **Open** and **Open in VS Code**.
 - **Laravel and Symfony ready**: folders with `public/index.php` are served from `public/` automatically; PHP includes intl, gd and sodium; the database card has **Copy .env settings** for Laravel's `DB_*` lines
-- **Composer and Open terminal**: Composer 2 is a component, and **Open terminal** opens a terminal in your projects folder with CAMPP's `php` and `composer` ready to use
+- **Terminal & tools**: **Open terminal** opens a terminal in your projects folder with CAMPP's `php`, `composer` and `node` on PATH. **Open in VS Code** sets up the same PATH in VS Code's terminal, and each runtime has a **Copy** button with the PATH command for your own shell (PowerShell, cmd or bash).
+- **AI prompt**: builds a ready-to-paste starter prompt for Claude Code or another AI agent, with CAMPP's real paths, versions, ports and database settings plus a project template (30+: Laravel, Symfony, WordPress, Next.js, Nuxt, Express and more)
+- **English and Thai UI**: switch language from the sidebar
 - **Service management**: start, stop, and restart services individually, or all at once
 - **Port configuration**: change each service's port in Settings
 - **LAN mode**: make services reachable from other devices on your network
@@ -87,7 +99,28 @@ rm -rf ~/.local/share/campp
 - **Adminer launcher**: opens the login for your local MySQL or PostgreSQL with server and user filled in
 - **Quick open**: website, phpMyAdmin, Adminer, and projects folder are one click away
 - **Themes**: System, Light, and Dark
-- **Debug page**: paths, port checks, copyable diagnostics, and a full reset
+- **Troubleshoot page**: paths, port checks, copyable diagnostics, and a full reset
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/setup.webp" alt="Setup wizard: choose components, versions and database passwords"><br><b>Setup wizard</b>: pick components and versions, set database passwords</td>
+    <td width="50%"><img src="docs/screenshots/install.webp" alt="Install & update page with several Node.js versions"><br><b>Install & update</b>: versions, updates, several Node.js versions</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/sites.webp" alt="Sites page listing projects with their .localhost addresses"><br><b>Sites</b>: every project folder at its own <code>.localhost</code> address</td>
+    <td><img src="docs/screenshots/terminal.webp" alt="Terminal & tools page with PATH copy buttons"><br><b>Terminal & tools</b>: open a terminal or VS Code with CAMPP's runtimes</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/ai.webp" alt="AI prompt dialog with a Laravel + React starter prompt"><br><b>AI prompt</b>: a starter prompt for your AI coding agent</td>
+    <td><img src="docs/screenshots/backup.webp" alt="Backup page"><br><b>Backup</b>: projects and databases in one zip</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/settings.webp" alt="Settings page: network, ports and database passwords"><br><b>Settings</b>: LAN mode, ports, database passwords</td>
+    <td></td>
+  </tr>
+</table>
 
 ## Included Components
 
@@ -96,15 +129,17 @@ The default (recommended) version is listed first. Other versions can be picked 
 | Component | Versions | Platforms |
 |-----------|----------|-----------|
 | Caddy | **2.11.9**, 2.11.7, 2.11.4 | All |
-| PHP-FPM | **8.5**, 8.4, 8.3, 8.2 | All |
+| PHP-FPM | **8.5.13**, 8.4.28, 8.3.37, 8.2.36 | All |
+| PHP (preview) | 8.6.0 | Windows only |
 | PHP (legacy) | 7.4.33 | Windows only |
 | MySQL | **8.4.13 LTS**, 8.0.46 | Windows, macOS |
 | MariaDB | **12.3.4 LTS**, 11.8.10, 11.4.14, 10.11.20 | Linux (x64), Windows |
 | PostgreSQL | **18.7.0**, 17.12.0, 16.16.0, 15.20.0 | All (optional) |
 | phpMyAdmin | **5.2.3** | All (optional) |
 | Adminer | **5.5.1**, 6.3.2 | All (optional) |
-| Composer | **2.11.3** | All (optional) |
-| ngrok | **3.39.13** | Windows (optional) |
+| Composer | **2.11.4** | All (optional) |
+| Node.js | **26.15.0 LTS**, 24.24.0 LTS, 22.24.0 LTS | All (optional, several at once) |
+| ngrok | **3.39.14** | Windows (optional) |
 
 On Linux and macOS, the PHP 8.5 package is a static build from static-php-cli.
 
@@ -119,9 +154,11 @@ On Linux and macOS, the PHP 8.5 package is a static build from static-php-cli.
 | PostgreSQL | [theseus-rs/postgresql-binaries](https://github.com/theseus-rs/postgresql-binaries) |
 | phpMyAdmin | [campp-runtime-binaries](https://github.com/KarnYong/campp-runtime-binaries) (from [phpMyAdmin](https://www.phpmyadmin.net/)) |
 | Adminer | [vrana/adminer](https://github.com/vrana/adminer) |
+| Composer | [getcomposer.org](https://getcomposer.org/) |
+| Node.js | [nodejs.org](https://nodejs.org/dist/) |
 | ngrok | [ngrok.com](https://ngrok.com/) |
 
-Versions and download URLs are defined in `src-tauri/runtime-config.json`.
+Versions and download URLs come from the signed runtime list in [campp-runtime-binaries](https://github.com/KarnYong/campp-runtime-binaries) (`runtime-config.json`), which CAMPP checks at startup. `src-tauri/runtime-config.json` is the copy built into the app, used when offline.
 
 ## Default Configuration
 
@@ -145,8 +182,9 @@ Versions and download URLs are defined in `src-tauri/runtime-config.json`.
 3. **Start services**: click **Start all** on the dashboard, or start services one at a time.
 4. **Build sites**: put your files in the projects folder (**Quick open → Projects folder**), then open the **Sites** page. A folder named `blog` is at http://blog.localhost:8080 (or http://localhost:8080/blog/).
 5. **Manage databases**: use phpMyAdmin or Adminer from **Quick open**.
+6. **Write code**: use **Terminal & tools** to open a terminal or VS Code with `php`, `composer` and `node` ready, or **AI prompt** to start a project with an AI coding agent.
 
-The full user manual (`src-tauri/MANUAL.html`) ships with the app. Open it with **User manual** in the sidebar.
+The full user manual is at [campp.melivecode.com/manual](https://campp.melivecode.com/manual) (in 17 languages). **User manual** in the sidebar opens it.
 
 ## Development
 
@@ -169,14 +207,16 @@ cargo clean    # Remove build output (target/ grows to several GB)
 
 ### Releasing
 
-Bump the version in `package.json`, `src-tauri/tauri.conf.json`, and `src-tauri/Cargo.toml` (CI checks that they match), then push a `v*` tag. GitHub Actions builds the Windows, macOS, and Linux installers and portable packages. See `github-workflow-guide.md`.
+Run `npm run bump -- X.Y.Z` (updates `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `Cargo.lock`), commit, then push a `vX.Y.Z` tag. GitHub Actions runs the tests on Windows, macOS and Linux, then builds the installers and portable packages into a draft release. See `github-workflow-guide.md`.
 
 ## Project Structure
 
 ```
 campp/
 ├── src/                    # React + TypeScript frontend
-│   ├── components/         # UI components (Dashboard, Settings, Debug, wizard)
+│   ├── components/         # UI components (Dashboard, Sites, Terminal & tools, Install & update, Settings, wizard)
+│   ├── i18n/               # English/Thai UI text (th/*.json)
+│   ├── lib/                # AI prompt builder, helpers
 │   ├── assets/logos/       # Component logos
 │   ├── hooks/              # Custom React hooks
 │   └── types/              # TypeScript definitions
@@ -186,9 +226,13 @@ campp/
 │   │   ├── config/         # Config generation (Caddyfile, php.ini, my.ini, Adminer)
 │   │   ├── runtime/        # Package list, download & locate binaries
 │   │   ├── database/       # MySQL/MariaDB & PostgreSQL init
+│   │   ├── terminal.rs     # Open terminal / VS Code, php/composer launchers, Node.js
+│   │   ├── sites.rs        # Sites page (project folders)
 │   │   └── commands.rs     # Tauri IPC commands
-│   ├── runtime-config.json # Runtime versions, URLs, checksums
-│   └── MANUAL.html         # User manual (bundled resource)
+│   ├── runtime-config.json # Built-in copy of the signed runtime list
+│   ├── agent-prompts.json  # Built-in copy of the signed AI prompt list
+│   └── MANUAL.html         # Offline user manual (bundled resource)
+├── docs/screenshots/       # README screenshots
 └── .github/workflows/      # CI/CD (build & release)
 ```
 
