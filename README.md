@@ -5,8 +5,7 @@ A cross-platform local web development stack desktop application. CAMPP bundles 
 **Latest version: [v0.7.1](https://github.com/KarnYong/campp/releases/latest)** · Website and user manual: [campp.melivecode.com](https://campp.melivecode.com)
 
 <p align="center">
-  <img src="docs/screenshots/v0.7.1/dash.webp" alt="CAMPP Services page: Caddy, PHP-FPM, MySQL and PostgreSQL running" width="420">
-  <img src="docs/screenshots/v0.7.1/dash-dark.webp" alt="CAMPP Services page in dark mode" width="420">
+  <img src="docs/screenshots/v0.7.1/dash.webp" alt="CAMPP Services page: Caddy, PHP-FPM, MySQL and PostgreSQL running" width="720">
 </p>
 
 <p align="center"><sub>Screenshots show the Thai UI; CAMPP's interface is available in English and Thai.</sub></p>
