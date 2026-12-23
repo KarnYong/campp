@@ -128,19 +128,19 @@ The default (recommended) version is listed first. Other versions can be picked 
 | Component | Versions | Platforms |
 |-----------|----------|-----------|
 | Caddy | **2.11.9**, 2.11.7, 2.11.4 | All |
-| PHP-FPM | **8.5.13**, 8.4.28, 8.3.37, 8.2.36 | All |
-| PHP (preview) | 8.6.0 | Windows only |
+| PHP-FPM | **8.5.14**, 8.4.29, 8.3.38, 8.2.37 | All |
+| PHP (preview) | 8.6.1 | Windows only |
 | PHP (legacy) | 7.4.33 | Windows only |
 | MySQL | **8.4.13 LTS**, 8.0.46 | Windows, macOS |
 | MariaDB | **12.3.4 LTS**, 11.8.10, 11.4.14, 10.11.20 | Linux (x64), Windows |
 | PostgreSQL | **18.7.0**, 17.12.0, 16.16.0, 15.20.0 | All (optional) |
 | phpMyAdmin | **5.2.3** | All (optional) |
-| Adminer | **5.5.1**, 6.3.2 | All (optional) |
+| Adminer | **5.5.1**, 6.3.3 | All (optional) |
 | Composer | **2.11.4** | All (optional) |
-| Node.js | **26.15.0 LTS**, 24.24.0 LTS, 22.24.0 LTS | All (optional, several at once) |
-| ngrok | **3.39.14** | Windows (optional) |
+| Node.js | **26.15.1 LTS**, 24.24.0 LTS, 22.24.0 LTS | All (optional, several at once) |
+| ngrok | **3.39.17** | Windows (optional) |
 
-On Linux and macOS, the PHP 8.5 package is a static build from static-php-cli.
+The PHP numbers above are for Windows. Linux and macOS use static builds from static-php-cli, which are released later (currently 8.5.8, 8.4.23, 8.3.32 and 8.2.32). PostgreSQL on Linux is one minor release behind, to keep working on Ubuntu 22.04.
 
 ### Runtime Sources
 
